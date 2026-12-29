@@ -1,0 +1,318 @@
+@font-face {
+  font-family: "IWT Fraunces";
+  src: url("assets/fonts/fraunces-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IWT Instrument Sans";
+  src: url("assets/fonts/instrument-sans-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IWT Plex Mono";
+  src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IWT Plex Mono";
+  src: url("assets/fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.iwt-ss,
+.iwt-ss *,
+.iwt-ss *::before,
+.iwt-ss *::after {
+  box-sizing: border-box;
+}
+
+.iwt-ss {
+  --iwt-ss-bg: #111c2a;
+  --iwt-ss-panel: #182739;
+  --iwt-ss-text: #eef2f4;
+  --iwt-ss-muted: #aeb9c2;
+  --iwt-ss-accent: #c67a4d;
+  --iwt-ss-accent-light: #efc09d;
+  --iwt-ss-line: rgb(238 242 244 / 0.16);
+  background: var(--iwt-ss-bg);
+  color: var(--iwt-ss-text);
+  font-family: "IWT Instrument Sans", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.iwt-ss__intro {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 7rem) clamp(1.2rem, 4vw, 3rem) clamp(2rem, 4vw, 4rem);
+  text-align: center;
+}
+
+.iwt-ss__eyebrow,
+.iwt-ss__number {
+  margin: 0;
+  color: var(--iwt-ss-accent-light);
+  font-family: "IWT Plex Mono", monospace;
+  font-size: clamp(0.7rem, 0.66rem + 0.18vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.iwt-ss__title {
+  margin: 0.8rem 0 0;
+  font-family: "IWT Fraunces", Georgia, serif;
+  font-size: clamp(2.4rem, 1.55rem + 3.6vw, 5.1rem);
+  font-weight: 430;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.iwt-ss__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr);
+  max-width: 1680px;
+  margin-inline: auto;
+  border-top: 1px solid var(--iwt-ss-line);
+}
+
+.iwt-ss__visual {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: clip;
+  border-inline-end: 1px solid var(--iwt-ss-line);
+  background: var(--iwt-ss-panel);
+}
+
+.iwt-ss__media-stack,
+.iwt-ss__image,
+.iwt-ss__image picture,
+.iwt-ss__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.iwt-ss__media-stack {
+  z-index: 1;
+  margin: 0;
+}
+
+.iwt-ss__image {
+  margin: 0;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 620ms ease, transform 900ms ease;
+}
+
+.iwt-ss__image.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.iwt-ss__image img {
+  display: block;
+  object-fit: cover;
+}
+
+.iwt-ss__media-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgb(17 28 42 / 0.08), transparent 45%, rgb(17 28 42 / 0.68));
+  pointer-events: none;
+}
+
+.iwt-ss__nav {
+  position: absolute;
+  z-index: 3;
+  inset-inline: clamp(1rem, 3vw, 2.6rem);
+  inset-block-end: clamp(1rem, 3vw, 2.6rem);
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+}
+
+.iwt-ss__nav a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(238 242 244 / 0.22);
+  border-radius: 0.65rem;
+  background: rgb(17 28 42 / 0.74);
+  color: var(--iwt-ss-text);
+  font-family: "IWT Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.iwt-ss__nav a span {
+  color: var(--iwt-ss-accent-light);
+  font-weight: 500;
+}
+
+.iwt-ss__nav a:hover {
+  border-color: rgb(238 242 244 / 0.52);
+  background: rgb(17 28 42 / 0.84);
+}
+
+.iwt-ss__nav a[aria-current="location"] {
+  border-color: rgb(239 192 157 / 0.78);
+  background: rgb(17 28 42 / 0.9);
+}
+
+.iwt-ss__nav a:focus-visible,
+.iwt-ss__link:focus-visible {
+  outline: 3px solid var(--iwt-ss-accent-light);
+  outline-offset: 4px;
+}
+
+.iwt-ss__chapters {
+  min-width: 0;
+}
+
+.iwt-ss__chapter {
+  display: flex;
+  min-height: 92dvh;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 8vw, 8rem) clamp(1.5rem, 5vw, 6rem);
+  border-bottom: 1px solid var(--iwt-ss-line);
+  scroll-margin-top: 1rem;
+}
+
+.iwt-ss__chapter:last-child {
+  border-bottom: 0;
+}
+
+.iwt-ss__mobile-image {
+  display: none;
+  margin: 0 0 1.6rem;
+  overflow: clip;
+  border-radius: 1.2rem;
+}
+
+.iwt-ss__mobile-image picture,
+.iwt-ss__mobile-image img {
+  display: block;
+  width: 100%;
+}
+
+.iwt-ss__mobile-image img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.iwt-ss__chapter h3 {
+  margin: 0.75rem 0 0;
+  font-family: "IWT Fraunces", Georgia, serif;
+  font-size: clamp(2.2rem, 1.55rem + 3vw, 4.7rem);
+  font-weight: 430;
+  letter-spacing: -0.042em;
+  line-height: 0.96;
+}
+
+.iwt-ss__chapter p:not(.iwt-ss__number) {
+  max-width: 35rem;
+  margin: clamp(1rem, 2vw, 1.5rem) 0 0;
+  color: var(--iwt-ss-muted);
+  font-size: clamp(1rem, 0.95rem + 0.24vw, 1.13rem);
+  line-height: 1.72;
+}
+
+.iwt-ss__link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  margin-top: clamp(1.4rem, 2.3vw, 2rem);
+  padding: 0.4rem 0.15rem;
+  color: var(--iwt-ss-accent-light);
+  font-size: 0.91rem;
+  font-weight: 680;
+  letter-spacing: 0.055em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.iwt-ss__link::after {
+  content: "→";
+  margin-inline-start: 0.55rem;
+  transition: transform 180ms ease;
+}
+
+.iwt-ss__link:hover::after {
+  transform: translateX(0.28rem);
+}
+
+@media (max-width: 1023px) {
+  .iwt-ss__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+  }
+
+  .iwt-ss__chapter {
+    padding-inline: clamp(1.3rem, 4vw, 3rem);
+  }
+}
+
+@media (max-width: 820px) {
+  .iwt-ss__intro {
+    text-align: start;
+  }
+
+  .iwt-ss__layout {
+    display: block;
+    border-top: 0;
+  }
+
+  .iwt-ss__visual {
+    display: none;
+  }
+
+  .iwt-ss__chapter {
+    min-height: 0;
+    padding: clamp(2.2rem, 8vw, 4rem) clamp(1.1rem, 5vw, 2rem);
+  }
+
+  .iwt-ss__mobile-image {
+    display: block;
+  }
+
+  .iwt-ss__chapter h3 {
+    font-size: clamp(2.25rem, 10vw, 3.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iwt-ss__image,
+  .iwt-ss__nav a,
+  .iwt-ss__link::after {
+    transition-duration: 0.01ms;
+  }
+
+  .iwt-ss__image,
+  .iwt-ss__image.is-active {
+    transform: none;
+  }
+}

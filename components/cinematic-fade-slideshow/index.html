@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematic Fade — Standalone Preview</title>
+  <meta name="description" content="Standalone preview of the Cinematic Fade slideshow component.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* preview baseline only — the component itself needs nothing here */
+    body { margin: 0; }
+    .preview-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="preview-visually-hidden">Cinematic Fade component preview</h1>
+
+<!-- ==========================================================================
+     CINEMATIC FADE SLIDESHOW — copy everything inside this file.
+     Requires style.css (and script.js for interactivity).
+     Content position: change hs-fade--pos-bottom-left to any of
+     hs-fade--pos-{top|middle|bottom}-{left|center|right}
+     ========================================================================== -->
+<section class="hs-fade hs-fade--pos-bottom-left" data-hs-fade aria-roledescription="carousel" aria-label="Featured campaigns">
+  <div class="hs-fade__viewport">
+
+    <!-- Slide 1 -->
+    <article class="hs-fade__slide is-active" data-hs-fade-slide role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <picture class="hs-fade__picture">
+        <source media="(max-width: 767px)" type="image/webp"
+                srcset="assets/images/scarlet-mobile-750x938.webp 750w, assets/images/scarlet-mobile-1080x1350.webp 1080w"
+                sizes="100vw">
+        <source media="(max-width: 767px)" type="image/jpeg"
+                srcset="assets/images/scarlet-mobile-750x938.jpg 750w, assets/images/scarlet-mobile-1080x1350.jpg 1080w"
+                sizes="100vw">
+        <source type="image/webp"
+                srcset="assets/images/scarlet-1080x608.webp 1080w, assets/images/scarlet-1440x810.webp 1440w, assets/images/scarlet-1920x1080.webp 1920w"
+                sizes="100vw">
+        <img class="hs-fade__img"
+             src="assets/images/scarlet-1440x810.jpg"
+             srcset="assets/images/scarlet-1080x608.jpg 1080w, assets/images/scarlet-1440x810.jpg 1440w, assets/images/scarlet-1920x1080.jpg 1920w"
+             sizes="100vw"
+             width="1440" height="810"
+             alt="Model in a scarlet polka-dot dress standing in a golden field"
+             fetchpriority="high" loading="eager" decoding="async">
+      </picture>
+      <div class="hs-fade__scrim" aria-hidden="true"></div>
+      <div class="hs-fade__content">
+        <p class="hs-fade__eyebrow">Autumn Campaign · N° 01</p>
+        <h2 class="hs-fade__heading">The Scarlet Hour</h2>
+        <p class="hs-fade__description">A red dress in a golden field. Occasionwear that needs no occasion, photographed at the hour everything glows.</p>
+        <div class="hs-fade__actions">
+          <a class="hs-fade__btn hs-fade__btn--primary" href="#scarlet-edit"><span class="hs-fade__btn-label">Explore the Edit</span></a>
+          <a class="hs-fade__btn hs-fade__btn--link" href="#campaign-film"><span class="hs-fade__btn-label">Watch the Film</span><span class="hs-fade__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 2 -->
+    <article class="hs-fade__slide" data-hs-fade-slide role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
+      <picture class="hs-fade__picture">
+        <source media="(max-width: 767px)" type="image/webp"
+                srcset="assets/images/azure-mobile-750x938.webp 750w, assets/images/azure-mobile-1080x1350.webp 1080w"
+                sizes="100vw">
+        <source media="(max-width: 767px)" type="image/jpeg"
+                srcset="assets/images/azure-mobile-750x938.jpg 750w, assets/images/azure-mobile-1080x1350.jpg 1080w"
+                sizes="100vw">
+        <source type="image/webp"
+                srcset="assets/images/azure-1080x608.webp 1080w, assets/images/azure-1440x810.webp 1440w, assets/images/azure-1920x1080.webp 1920w"
+                sizes="100vw">
+        <img class="hs-fade__img"
+             src="assets/images/azure-1440x810.jpg"
+             srcset="assets/images/azure-1080x608.jpg 1080w, assets/images/azure-1440x810.jpg 1440w, assets/images/azure-1920x1080.jpg 1920w"
+             sizes="100vw"
+             width="1440" height="810"
+             alt="Model in a tailored teal jumpsuit against a deep studio backdrop"
+             loading="lazy" decoding="async">
+      </picture>
+      <div class="hs-fade__scrim" aria-hidden="true"></div>
+      <div class="hs-fade__content">
+        <p class="hs-fade__eyebrow">The Tailoring Edit · N° 02</p>
+        <h2 class="hs-fade__heading">Cut in Azure</h2>
+        <p class="hs-fade__description">One jumpsuit, zero compromise. Sharp lapels, fluid legs and a color borrowed from deep water.</p>
+        <div class="hs-fade__actions">
+          <a class="hs-fade__btn hs-fade__btn--primary" href="#tailoring-edit"><span class="hs-fade__btn-label">Shop the Capsule</span></a>
+          <a class="hs-fade__btn hs-fade__btn--link" href="#lookbook"><span class="hs-fade__btn-label">The Lookbook</span><span class="hs-fade__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 3 -->
+    <article class="hs-fade__slide" data-hs-fade-slide role="group" aria-roledescription="slide" aria-label="3 of 3" hidden>
+      <picture class="hs-fade__picture">
+        <source media="(max-width: 767px)" type="image/webp"
+                srcset="assets/images/rouge-mobile-750x938.webp 750w, assets/images/rouge-mobile-1080x1350.webp 1080w"
+                sizes="100vw">
+        <source media="(max-width: 767px)" type="image/jpeg"
+                srcset="assets/images/rouge-mobile-750x938.jpg 750w, assets/images/rouge-mobile-1080x1350.jpg 1080w"
+                sizes="100vw">
+        <source type="image/webp"
+                srcset="assets/images/rouge-1080x608.webp 1080w, assets/images/rouge-1440x810.webp 1440w, assets/images/rouge-1920x1080.webp 1920w"
+                sizes="100vw">
+        <img class="hs-fade__img"
+             src="assets/images/rouge-1440x810.jpg"
+             srcset="assets/images/rouge-1080x608.jpg 1080w, assets/images/rouge-1440x810.jpg 1440w, assets/images/rouge-1920x1080.jpg 1920w"
+             sizes="100vw"
+             width="1440" height="810"
+             alt="Editorial portrait in a scarlet top against a saturated teal backdrop"
+             loading="lazy" decoding="async">
+      </picture>
+      <div class="hs-fade__scrim" aria-hidden="true"></div>
+      <div class="hs-fade__content">
+        <p class="hs-fade__eyebrow">The Color Story · N° 03</p>
+        <h2 class="hs-fade__heading">Rouge, Unapologetic</h2>
+        <p class="hs-fade__description">Red on teal, worn like a statement. The season's color story is not for the quiet.</p>
+        <div class="hs-fade__actions">
+          <a class="hs-fade__btn hs-fade__btn--primary" href="#color-story"><span class="hs-fade__btn-label">Shop Eveningwear</span></a>
+          <a class="hs-fade__btn hs-fade__btn--link" href="#atelier"><span class="hs-fade__btn-label">Inside the Atelier</span><span class="hs-fade__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Prev / next -->
+  <button class="hs-fade__arrow hs-fade__arrow--prev" type="button" data-hs-fade-prev aria-label="Previous slide">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="hs-fade__arrow hs-fade__arrow--next" type="button" data-hs-fade-next aria-label="Next slide">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m8.5 4.5 7.5 7.5-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Bottom furniture: progress segments + autoplay control -->
+  <div class="hs-fade__furniture">
+    <div class="hs-fade__progress" data-hs-fade-progress role="tablist" aria-label="Choose slide">
+      <button class="hs-fade__segment is-active" type="button" data-hs-fade-goto="0" role="tab" aria-selected="true" aria-label="Slide 1: The Scarlet Hour"><span class="hs-fade__segment-fill"></span></button>
+      <button class="hs-fade__segment" type="button" data-hs-fade-goto="1" role="tab" aria-selected="false" aria-label="Slide 2: Cut in Azure"><span class="hs-fade__segment-fill"></span></button>
+      <button class="hs-fade__segment" type="button" data-hs-fade-goto="2" role="tab" aria-selected="false" aria-label="Slide 3: Rouge, Unapologetic"><span class="hs-fade__segment-fill"></span></button>
+    </div>
+    <button class="hs-fade__rotator" type="button" data-hs-fade-rotator aria-pressed="false" aria-label="Start autoplay">
+      <svg class="hs-fade__rotator-icon hs-fade__rotator-icon--play" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.86l10.2-6.5a1 1 0 0 0 0-1.72L9.52 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>
+      <svg class="hs-fade__rotator-icon hs-fade__rotator-icon--pause" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <!-- Screen-reader announcements -->
+  <p class="hs-fade__visually-hidden" data-hs-fade-live aria-live="polite"></p>
+</section>
+
+  <script src="script.js" defer></script>
+  </main>
+</body>
+</html>

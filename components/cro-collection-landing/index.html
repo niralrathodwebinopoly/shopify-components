@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO Collection Landing | Standalone Demo</title>
+<meta name="description" content="Conversion-focused fashion landing — five sections, dependency-free.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231d1a16'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<!-- Demo page chrome only — NOT part of the component -->
+<style>
+    /* demo page baseline — the component itself needs nothing here */
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f1e9; }
+  </style>
+</head>
+<body>
+  <main>
+
+<!-- ============ COMPONENT START — copy everything inside .hc-cro ============ -->
+<div class="hc-cro">
+
+  <!-- ===== Section 1 — Hero (exactly one viewport tall) ===== -->
+  <section class="hc-cro-hero" aria-labelledby="hc-cro-hero-heading">
+    <div class="hc-cro-hero__content">
+      <p class="hc-cro-hero__eyebrow" data-hc-cro-reveal>The Autumn Edit, Now Live</p>
+      <h1 class="hc-cro-hero__heading" id="hc-cro-hero-heading" data-hc-cro-reveal style="--hc-cro-d: 1">
+        <span class="hc-cro-hero__line">Wear the</span>
+        <span class="hc-cro-hero__line hc-cro-hero__line--accent">Exceptional</span>
+      </h1>
+      <p class="hc-cro-hero__sub" data-hc-cro-reveal style="--hc-cro-d: 2">
+        Considered pieces in enduring fabrics, cut for movement and made to be
+        worn on repeat. Thousands of five-star wardrobes agree.
+      </p>
+      <div class="hc-cro-hero__actions" data-hc-cro-reveal style="--hc-cro-d: 3">
+        <a class="hc-cro-btn hc-cro-btn--primary" href="#hc-cro-collections" data-hc-cro-ripple>
+          <span class="hc-cro-btn__label">Shop New Arrivals</span>
+          <svg class="hc-cro-btn__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="hc-cro-btn hc-cro-btn--ghost" href="#hc-cro-final" data-hc-cro-ripple>
+          <span class="hc-cro-btn__label">Get 10% Off</span>
+        </a>
+      </div>
+      <ul class="hc-cro-hero__trust" data-hc-cro-reveal style="--hc-cro-d: 4">
+        <li>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free shipping over $75
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          30-day returns
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Secure checkout
+        </li>
+      </ul>
+    </div>
+
+    <div class="hc-cro-hero__media">
+      <picture>
+        <source type="image/webp"
+                srcset="assets/hero-fashion-800x1000.webp 800w, assets/hero-fashion-1200x1500.webp 1200w, assets/hero-fashion-1600x2000.webp 1600w"
+                sizes="(max-width: 767px) 100vw, 55vw">
+        <source type="image/jpeg"
+                srcset="assets/hero-fashion-800x1000.jpg 800w, assets/hero-fashion-1200x1500.jpg 1200w, assets/hero-fashion-1600x2000.jpg 1600w"
+                sizes="(max-width: 767px) 100vw, 55vw">
+        <img class="hc-cro-hero__img" src="assets/hero-fashion-1200x1500.jpg"
+             alt="Model in a pale blue tailored coat and scarf standing before Milan Cathedral"
+             width="1200" height="1500" fetchpriority="high" loading="eager" decoding="async">
+      </picture>
+      <div class="hc-cro-hero__badge" data-hc-cro-reveal style="--hc-cro-d: 5">
+        <span class="hc-cro-hero__badge-stars" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 1.5 10 6l4.9.4-3.7 3.1 1.1 4.8L8 11.6l-4.3 2.7 1.1-4.8L1.1 6.4 6 6z" fill="currentColor"/></svg>
+          4.9
+        </span>
+        <span class="hc-cro-hero__badge-text">2,300+ verified reviews</span>
+      </div>
+    </div>
+
+    <a class="hc-cro-hero__scrollcue" href="#hc-cro-collections" aria-label="Scroll to collections">
+      <span class="hc-cro-hero__scrollcue-line" aria-hidden="true"></span>
+      <span class="hc-cro-hero__scrollcue-text">Scroll</span>
+    </a>
+  </section>
+
+  <!-- ===== Section 2 — USP strip ===== -->
+  <section class="hc-cro-usps" aria-label="Why shop with us">
+    <ul class="hc-cro-usps__list">
+      <li class="hc-cro-usps__item" data-hc-cro-reveal>
+        <svg class="hc-cro-usps__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3v3.5h-7zM6 18.5a1.8 1.8 0 1 0 0-.01M17 18.5a1.8 1.8 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <div>
+          <h2 class="hc-cro-usps__title">Free Shipping</h2>
+          <p class="hc-cro-usps__text">On every order over $75, no code needed.</p>
+        </div>
+      </li>
+      <li class="hc-cro-usps__item" data-hc-cro-reveal style="--hc-cro-d: 1">
+        <svg class="hc-cro-usps__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14.2-2.3M20 15a8 8 0 0 1-14.2 2.3M18.5 2.5v4.3h-4.3M5.5 21.5v-4.3h4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h2 class="hc-cro-usps__title">30-Day Returns</h2>
+          <p class="hc-cro-usps__text">Changed your mind? Easy, free returns.</p>
+        </div>
+      </li>
+      <li class="hc-cro-usps__item" data-hc-cro-reveal style="--hc-cro-d: 2">
+        <svg class="hc-cro-usps__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6zM8.8 11.8l2.3 2.3 4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h2 class="hc-cro-usps__title">Secure Checkout</h2>
+          <p class="hc-cro-usps__text">Encrypted payments you can trust.</p>
+        </div>
+      </li>
+      <li class="hc-cro-usps__item" data-hc-cro-reveal style="--hc-cro-d: 3">
+        <svg class="hc-cro-usps__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c0-8 4.5-13.5 14-14-.5 9.5-6 14-14 14zM5 19c3-3.5 6.5-6.5 10-8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h2 class="hc-cro-usps__title">Sustainably Made</h2>
+          <p class="hc-cro-usps__text">Certified fabrics, smaller footprint.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== Section 3 — Shop by Collection ===== -->
+  <section class="hc-cro-collections" id="hc-cro-collections" aria-labelledby="hc-cro-collections-heading">
+    <header class="hc-cro-collections__head">
+      <div>
+        <p class="hc-cro-eyebrow" data-hc-cro-reveal>Curated for the season</p>
+        <h2 class="hc-cro-section-heading" id="hc-cro-collections-heading" data-hc-cro-reveal style="--hc-cro-d: 1">Shop by Collection</h2>
+      </div>
+      <a class="hc-cro-textlink" href="#hc-cro-final" data-hc-cro-reveal style="--hc-cro-d: 2">
+        View everything
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </header>
+
+    <div class="hc-cro-collections__grid">
+      <a class="hc-cro-card" href="#hc-cro-final" data-hc-cro-reveal>
+        <span class="hc-cro-card__index" aria-hidden="true">01</span>
+        <span class="hc-cro-card__media">
+          <picture>
+            <source type="image/webp" srcset="assets/collection-women-600x800.webp 600w, assets/collection-women-900x1200.webp 900w" sizes="(max-width: 767px) 82vw, 31vw">
+            <source type="image/jpeg" srcset="assets/collection-women-600x800.jpg 600w, assets/collection-women-900x1200.jpg 900w" sizes="(max-width: 767px) 82vw, 31vw">
+            <img src="assets/collection-women-600x800.jpg" alt="Rail of soft white and neutral linen women's garments on wooden hangers" width="600" height="800" loading="lazy" decoding="async">
+          </picture>
+        </span>
+        <span class="hc-cro-card__scrim" aria-hidden="true"></span>
+        <span class="hc-cro-card__body">
+          <span class="hc-cro-card__title">Women's Collection</span>
+          <span class="hc-cro-card__cta">
+            Shop Women
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+      </a>
+
+      <a class="hc-cro-card" href="#hc-cro-final" data-hc-cro-reveal style="--hc-cro-d: 1">
+        <span class="hc-cro-card__index" aria-hidden="true">02</span>
+        <span class="hc-cro-card__media">
+          <picture>
+            <source type="image/webp" srcset="assets/collection-men-600x800.webp 600w, assets/collection-men-900x1200.webp 900w" sizes="(max-width: 767px) 82vw, 31vw">
+            <source type="image/jpeg" srcset="assets/collection-men-600x800.jpg 600w, assets/collection-men-900x1200.jpg 900w" sizes="(max-width: 767px) 82vw, 31vw">
+            <img src="assets/collection-men-600x800.jpg" alt="Man in a black leather jacket seated inside a circular concrete opening" width="600" height="800" loading="lazy" decoding="async">
+          </picture>
+        </span>
+        <span class="hc-cro-card__scrim" aria-hidden="true"></span>
+        <span class="hc-cro-card__body">
+          <span class="hc-cro-card__title">Men's Collection</span>
+          <span class="hc-cro-card__cta">
+            Shop Men
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+      </a>
+
+      <a class="hc-cro-card" href="#hc-cro-final" data-hc-cro-reveal style="--hc-cro-d: 2">
+        <span class="hc-cro-card__index" aria-hidden="true">03</span>
+        <span class="hc-cro-card__media">
+          <picture>
+            <source type="image/webp" srcset="assets/collection-new-600x800.webp 600w, assets/collection-new-900x1200.webp 900w" sizes="(max-width: 767px) 82vw, 31vw">
+            <source type="image/jpeg" srcset="assets/collection-new-600x800.jpg 600w, assets/collection-new-900x1200.jpg 900w" sizes="(max-width: 767px) 82vw, 31vw">
+            <img src="assets/collection-new-600x800.jpg" alt="Close detail of richly textured fabrics in warm neutrals hanging in a row" width="600" height="800" loading="lazy" decoding="async">
+          </picture>
+        </span>
+        <span class="hc-cro-card__scrim" aria-hidden="true"></span>
+        <span class="hc-cro-card__body">
+          <span class="hc-cro-card__title">New Arrivals</span>
+          <span class="hc-cro-card__cta">
+            Shop New In
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Section 4 — Social proof ===== -->
+  <section class="hc-cro-proof" aria-labelledby="hc-cro-proof-heading">
+    <header class="hc-cro-proof__head">
+      <p class="hc-cro-eyebrow hc-cro-eyebrow--light" data-hc-cro-reveal>Worn on repeat</p>
+      <h2 class="hc-cro-section-heading hc-cro-section-heading--light" id="hc-cro-proof-heading" data-hc-cro-reveal style="--hc-cro-d: 1">2,300+ five-star wardrobes</h2>
+      <p class="hc-cro-proof__rating" data-hc-cro-reveal style="--hc-cro-d: 2">
+        <span class="hc-cro-stars" role="img" aria-label="Rated 4.9 out of 5 stars">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5 10 6l4.9.4-3.7 3.1 1.1 4.8L8 11.6l-4.3 2.7 1.1-4.8L1.1 6.4 6 6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5 10 6l4.9.4-3.7 3.1 1.1 4.8L8 11.6l-4.3 2.7 1.1-4.8L1.1 6.4 6 6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5 10 6l4.9.4-3.7 3.1 1.1 4.8L8 11.6l-4.3 2.7 1.1-4.8L1.1 6.4 6 6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5 10 6l4.9.4-3.7 3.1 1.1 4.8L8 11.6l-4.3 2.7 1.1-4.8L1.1 6.4 6 6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5 10 6l4.9.4-3.7 3.1 1.1 4.8L8 11.6l-4.3 2.7 1.1-4.8L1.1 6.4 6 6z" fill="currentColor"/></svg>
+        </span>
+        <strong>4.9/5</strong> average from verified orders
+      </p>
+    </header>
+
+    <div class="hc-cro-proof__grid">
+      <blockquote class="hc-cro-quote" data-hc-cro-reveal>
+        <p class="hc-cro-quote__text">The coat is the single best thing in my wardrobe. The cut, the weight, the way it moves, I get asked about it constantly.</p>
+        <footer class="hc-cro-quote__meta">
+          <span class="hc-cro-quote__avatar" aria-hidden="true">EM</span>
+          <span><strong>Elena M.</strong><br>Verified buyer, Milan</span>
+        </footer>
+      </blockquote>
+      <blockquote class="hc-cro-quote" data-hc-cro-reveal style="--hc-cro-d: 1">
+        <p class="hc-cro-quote__text">Ordered Tuesday night, wearing it Friday. Quality feels twice the price. This is my third order this year.</p>
+        <footer class="hc-cro-quote__meta">
+          <span class="hc-cro-quote__avatar" aria-hidden="true">JK</span>
+          <span><strong>James K.</strong><br>Verified buyer, London</span>
+        </footer>
+      </blockquote>
+      <blockquote class="hc-cro-quote" data-hc-cro-reveal style="--hc-cro-d: 2">
+        <p class="hc-cro-quote__text">Finally, pieces that look editorial and survive actual life. Washed beautifully, zero fading after months.</p>
+        <footer class="hc-cro-quote__meta">
+          <span class="hc-cro-quote__avatar" aria-hidden="true">AS</span>
+          <span><strong>Amara S.</strong><br>Verified buyer, New York</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== Section 5 — Final conversion CTA ===== -->
+  <section class="hc-cro-final" id="hc-cro-final" aria-labelledby="hc-cro-final-heading">
+    <div class="hc-cro-final__inner">
+      <p class="hc-cro-eyebrow hc-cro-eyebrow--accent" data-hc-cro-reveal>First order perk</p>
+      <h2 class="hc-cro-final__heading" id="hc-cro-final-heading" data-hc-cro-reveal style="--hc-cro-d: 1">
+        Take 10% off your first order
+      </h2>
+      <p class="hc-cro-final__sub" data-hc-cro-reveal style="--hc-cro-d: 2">
+        Join the list for early access to drops, styling notes and your welcome
+        code. No noise: one or two emails a month.
+      </p>
+      <form class="hc-cro-final__form" data-hc-cro-reveal style="--hc-cro-d: 3" novalidate>
+        <label class="hc-cro-visually-hidden" for="hc-cro-email">Email address</label>
+        <input class="hc-cro-final__input" id="hc-cro-email" type="email" name="email"
+               placeholder="your@email.com" autocomplete="email" required>
+        <button class="hc-cro-btn hc-cro-btn--accent" type="submit" data-hc-cro-ripple>
+          <span class="hc-cro-btn__label">Claim 10% Off</span>
+          <svg class="hc-cro-btn__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="hc-cro-final__note" data-hc-cro-reveal style="--hc-cro-d: 4">
+        Unsubscribe anytime. We never share your details.
+      </p>
+    </div>
+  </section>
+
+</div>
+<!-- ============ COMPONENT END ============ -->
+
+  </main>
+</body>
+</html>

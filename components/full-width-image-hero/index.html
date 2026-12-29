@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERO-01 — Full-Width Image Hero | Standalone Demo</title>
+  <meta name="description" content="Standalone demonstration of the Full-Width Image Hero component.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232e2a24'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Demo page chrome only — NOT part of the component -->
+  <style>
+    /* demo page baseline — the component itself needs nothing here */
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f2ed; }
+  </style>
+</head>
+<body>
+  <main>
+
+  <!-- ============================================================
+       HERO-01: FULL-WIDTH IMAGE HERO — copy from here
+       ============================================================ -->
+  <section class="hc-image hc-image--height-full" aria-label="Linen collection hero">
+    <div class="hc-image__media" aria-hidden="true">
+      <picture class="hc-image__picture">
+        <source media="(max-width: 767px)" type="image/webp"
+                srcset="assets/linen-hero-mobile-750x938.webp 750w, assets/linen-hero-mobile-1080x1350.webp 1080w"
+                sizes="100vw">
+        <source media="(max-width: 767px)" type="image/jpeg"
+                srcset="assets/linen-hero-mobile-750x938.jpg 750w, assets/linen-hero-mobile-1080x1350.jpg 1080w"
+                sizes="100vw">
+        <source type="image/webp"
+                srcset="assets/linen-hero-desktop-1080x675.webp 1080w, assets/linen-hero-desktop-1600x1000.webp 1600w, assets/linen-hero-desktop-2400x1500.webp 2400w"
+                sizes="100vw">
+        <img class="hc-image__img"
+             src="assets/linen-hero-desktop-1600x1000.jpg"
+             srcset="assets/linen-hero-desktop-1080x675.jpg 1080w, assets/linen-hero-desktop-1600x1000.jpg 1600w, assets/linen-hero-desktop-2400x1500.jpg 2400w"
+             sizes="100vw"
+             alt="Garment-washed linen pieces on wooden hangers against a sunlit wall"
+             width="1600" height="1000"
+             fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hc-image__scrim" aria-hidden="true"></div>
+
+    <!-- frame furniture: editorial corner details -->
+    <div class="hc-image__frame" aria-hidden="true">
+      <span class="hc-image__frame-left">The Linen Collection</span>
+      <span class="hc-image__frame-right">SS26 · N° 01</span>
+    </div>
+
+    <div class="hc-image__inner">
+      <div class="hc-image__content">
+        <p class="hc-image__eyebrow">Garment-washed European flax</p>
+        <h1 class="hc-image__heading">
+          <span class="hc-image__line hc-image__line--one">Effortless</span>
+          <span class="hc-image__line hc-image__line--two">by Nature</span>
+        </h1>
+        <div class="hc-image__row">
+          <p class="hc-image__description">Breathable European flax, garment-washed for softness. Pieces designed to be lived in, season after season.</p>
+          <div class="hc-image__actions">
+            <a class="hc-image__btn hc-image__btn--primary" href="#shop"><span class="hc-image__btn-label">Explore Collection</span></a>
+            <a class="hc-image__btn hc-image__btn--link" href="#story"><span class="hc-image__btn-label">Our Story</span><span class="hc-image__btn-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============================================================
+       copy to here — everything else on this page is demo chrome
+       ============================================================ -->
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,485 @@
+/* ==========================================================================
+   HERO-03 — Hero Video Banner — "Expedition"
+   Prefix: hc-video- | Zero dependencies | Scoped to .hc-video
+   Utilitarian alpine voice: heavy uppercase sans, sharp geometry, signal
+   orange, technical frame furniture. Deliberately outside the editorial lane.
+   ========================================================================== */
+
+.hc-video {
+  /* ---- Configuration variables (edit these) ---- */
+  --hero-height: 42rem;
+  --hero-mobile-height: 34rem;
+  --hero-header-height: 0px;          /* set to your theme header height in production */
+  --hero-max-width: none;
+  --hero-background: #121519;
+  --hero-text-color: #f4f5f3;
+  --hero-text-soft: rgba(244, 245, 243, 0.78);
+  --hero-accent: #ff5c1f;             /* expedition signal orange */
+  --hero-heading-size: clamp(2.6rem, min(9vw, 12svh), 7.5rem);
+  --hero-heading-weight: 800;
+  --hero-description-size: clamp(0.9rem, min(1.1vw, 2svh), 1.05rem);
+  --hero-content-width: 100%;
+  --hero-overlay-color: 10, 12, 15;
+  --hero-overlay-opacity: 0.42;
+  --hero-padding: clamp(1.25rem, min(4vw, 4.5svh), 4rem);
+  --hero-gap: clamp(0.65rem, 2.2svh, 1.3rem);
+  --hero-border-radius: 0px;
+  --hero-video-position: 50% 50%;
+  --hero-button-background: #ff5c1f;
+  --hero-button-color: #12100e;
+  --hero-button-border-radius: 0px;   /* sharp geometry — utilitarian voice */
+  --hero-animation-duration: 0.9s;
+  --hero-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --hero-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---- Structure ---- */
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background: var(--hero-background);
+  color: var(--hero-text-color);
+  border-radius: var(--hero-border-radius);
+  min-height: var(--hero-height);
+  font-family: var(--hero-font-body);
+  line-height: 1.5;
+}
+
+/* ---------- Scoped portability hardening ---------- */
+.hc-video,
+.hc-video *,
+.hc-video *::before,
+.hc-video *::after {
+  box-sizing: border-box;
+}
+
+.hc-video :where(h1, h2, h3, h4, p, figure, figcaption, blockquote) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.hc-video :where(a) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hc-video :where(img, video, picture, svg) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hc-video :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---------- Media layers ---------- */
+.hc-video__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hc-video__poster,
+.hc-video__poster-img,
+.hc-video__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-video-position);
+}
+
+.hc-video__poster-img {
+  display: block;
+}
+
+/* the video element is naturally transparent until frame data arrives —
+   the poster layer beneath shows through, then the video covers it.
+   No class hooks needed. */
+.hc-video--video-error .hc-video__video {
+  display: none;
+}
+
+/* ---------- Overlay: directional field, not generic center dim ---------- */
+.hc-video__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(var(--hero-overlay-color), calc(var(--hero-overlay-opacity) + 0.3)) 0%,
+      rgba(var(--hero-overlay-color), calc(var(--hero-overlay-opacity) * 0.5)) 38%,
+      rgba(var(--hero-overlay-color), 0) 68%
+    ),
+    linear-gradient(
+      105deg,
+      rgba(var(--hero-overlay-color), calc(var(--hero-overlay-opacity) * 0.65)) 0%,
+      rgba(var(--hero-overlay-color), 0) 46%
+    );
+}
+
+/* ---------- Technical frame furniture ---------- */
+.hc-video__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--hero-text-color);
+  opacity: 0.85;
+}
+
+.hc-video__frame-item {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* registration tick before each label — instrument-panel language */
+.hc-video__frame-item::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+}
+
+.hc-video__frame-item--tl { top: clamp(0.9rem, 2.2svh, 1.6rem); left: var(--hero-padding); }
+.hc-video__frame-item--tr { top: clamp(0.9rem, 2.2svh, 1.6rem); right: var(--hero-padding); }
+.hc-video__frame-item--br { bottom: calc(clamp(1.6rem, 5svh, 4rem) + 3.25rem); right: var(--hero-padding); }
+
+/* ---------- Content: bottom-anchored, left-aligned ---------- */
+.hc-video__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--hero-max-width);
+  margin-inline: auto;
+  padding: 0 var(--hero-padding) clamp(1.6rem, 5svh, 4rem);
+}
+
+.hc-video__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-gap);
+  max-width: var(--hero-content-width);
+}
+
+.hc-video__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--hero-text-color);
+}
+
+/* signal-orange index tick — the accent used surgically */
+.hc-video__eyebrow-tick {
+  width: 1.6rem;
+  height: 3px;
+  background: var(--hero-accent);
+  flex: none;
+}
+
+/* ---------- The heavy uppercase display ---------- */
+.hc-video__heading {
+  margin: 0;
+  font-family: var(--hero-font-heading);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.hc-video__line {
+  display: block;
+}
+
+.hc-video__line + .hc-video__line {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--hero-text-color);
+  text-stroke: 1.5px var(--hero-text-color);
+}
+
+/* fallback: if stroke unsupported, keep solid text */
+@supports not (-webkit-text-stroke: 1px white) {
+  .hc-video__line + .hc-video__line {
+    color: var(--hero-text-color);
+  }
+}
+
+/* ---------- Row: description + actions baseline band ---------- */
+.hc-video__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-top: clamp(0.25rem, 1svh, 0.75rem);
+}
+
+.hc-video__description {
+  margin: 0;
+  font-size: var(--hero-description-size);
+  line-height: 1.6;
+  max-width: 40ch;
+  color: var(--hero-text-soft);
+}
+
+.hc-video__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 0.2rem;
+}
+
+/* ---------- Buttons: sharp rectangles, instrument language ---------- */
+.hc-video__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1em 1.9em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--hero-button-border-radius);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.hc-video__btn--primary {
+  background: var(--hero-button-background);
+  color: var(--hero-button-color);
+  border: 1px solid var(--hero-button-background);
+}
+
+.hc-video__btn--primary:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--hero-button-background) 85%, white);
+  border-color: color-mix(in srgb, var(--hero-button-background) 85%, white);
+}
+
+.hc-video__btn--secondary {
+  background: transparent;
+  color: var(--hero-text-color);
+  border: 1px solid rgba(244, 245, 243, 0.55);
+}
+
+.hc-video__btn--secondary:hover {
+  border-color: var(--hero-text-color);
+  background: rgba(244, 245, 243, 0.08);
+}
+
+.hc-video__btn:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Play/pause control: square instrument chip ---------- */
+.hc-video__control {
+  position: absolute;
+  z-index: 3;
+  right: var(--hero-padding);
+  bottom: clamp(1.6rem, 5svh, 4rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgba(18, 21, 25, 0.55);
+  color: var(--hero-text-color);
+  border: 1px solid rgba(244, 245, 243, 0.35);
+  border-radius: 0;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.hc-video__control:hover {
+  background: rgba(18, 21, 25, 0.8);
+  border-color: var(--hero-text-color);
+}
+
+.hc-video__control:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+
+/* icon visibility is driven by aria-pressed (set by script.js) */
+.hc-video__icon--play { display: none; }
+.hc-video__control[aria-pressed="false"] .hc-video__icon--play { display: block; }
+.hc-video__control[aria-pressed="false"] .hc-video__icon--pause { display: none; }
+
+/* without JS the control is meaningless — hide it */
+.hc-video:not(.hc-video--js) .hc-video__control {
+  display: none;
+}
+
+.hc-video--video-error .hc-video__control {
+  display: none;
+}
+
+/* ---------- Alignment modifiers ---------- */
+.hc-video--top-left .hc-video__inner,
+.hc-video--middle-left .hc-video__inner,
+.hc-video--bottom-left .hc-video__inner { align-items: flex-start; }
+
+.hc-video--top-center .hc-video__inner,
+.hc-video--middle-center .hc-video__inner,
+.hc-video--bottom-center .hc-video__inner { align-items: center; text-align: center; }
+
+.hc-video--top-right .hc-video__inner,
+.hc-video--middle-right .hc-video__inner,
+.hc-video--bottom-right .hc-video__inner { align-items: flex-end; text-align: right; }
+
+.hc-video--top-center .hc-video__content,
+.hc-video--middle-center .hc-video__content,
+.hc-video--bottom-center .hc-video__content { align-items: center; }
+
+.hc-video--top-center .hc-video__row,
+.hc-video--middle-center .hc-video__row,
+.hc-video--bottom-center .hc-video__row { justify-content: center; }
+
+.hc-video--top-right .hc-video__row,
+.hc-video--middle-right .hc-video__row,
+.hc-video--bottom-right .hc-video__row { justify-content: flex-end; }
+
+.hc-video--top-left .hc-video__inner,
+.hc-video--top-center .hc-video__inner,
+.hc-video--top-right .hc-video__inner { justify-content: flex-start; padding-top: clamp(3.5rem, 9svh, 6rem); padding-bottom: var(--hero-padding); }
+
+.hc-video--middle-left .hc-video__inner,
+.hc-video--middle-center .hc-video__inner,
+.hc-video--middle-right .hc-video__inner { justify-content: center; padding-block: var(--hero-padding); }
+
+/* ---------- Height modes ---------- */
+.hc-video--height-full {
+  min-height: 100vh;
+  min-height: calc(100svh - var(--hero-header-height));
+}
+
+.hc-video--height-fixed {
+  min-height: calc(var(--hero-height) - var(--hero-header-height));
+}
+
+.hc-video--height-adaptive {
+  min-height: 0;
+}
+
+.hc-video--height-adaptive .hc-video__inner {
+  padding-block: calc(var(--hero-padding) * 2.5);
+}
+
+/* ---------- Entrance choreography ---------- */
+@keyframes hc-video-rise {
+  from { opacity: 0; transform: translateY(1.75rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hc-video-tick-in {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hc-video__eyebrow,
+  .hc-video__line,
+  .hc-video__row,
+  .hc-video__frame-item {
+    animation: hc-video-rise var(--hero-animation-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hc-video__frame-item { animation-delay: 0.1s; }
+  .hc-video__line:nth-of-type(2) { animation-delay: 0.12s; }
+  .hc-video__row { animation-delay: 0.3s; }
+
+  .hc-video__eyebrow-tick {
+    transform-origin: left;
+    animation: hc-video-tick-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.05s;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .hc-video--height-fixed { min-height: calc(var(--hero-mobile-height) - var(--hero-header-height)); }
+
+  .hc-video__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--hero-gap);
+  }
+
+  .hc-video__actions {
+    width: 100%;
+  }
+
+  .hc-video__actions .hc-video__btn {
+    flex: 1 1 auto;
+  }
+
+  .hc-video__frame-item--tr,
+  .hc-video__frame-item--br {
+    display: none;
+  }
+
+  /* mobile: the control joins the instrument cluster at the top right —
+     content-dependent bottom positioning would collide with the CTAs */
+  .hc-video__control {
+    right: var(--hero-padding);
+    bottom: auto;
+    top: clamp(0.9rem, 2.2svh, 1.6rem);
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hc-video__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hc-video__video {
+    transition: none;
+  }
+
+  .hc-video__btn {
+    transition: none;
+  }
+}

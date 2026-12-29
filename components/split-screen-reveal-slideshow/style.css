@@ -1,0 +1,420 @@
+/* ==========================================================================
+   COMPONENT 02 — Split-Screen Reveal Slideshow
+   Prefix: hs-split- | Zero dependencies | Scoped to .hs-split
+   Editorial split: slide-colored content pane + synchronized image wipe.
+   Numbered digit navigation, optional autoplay (off by default).
+   ========================================================================== */
+
+.hs-split {
+  /* ---- Configuration variables (edit these) ---- */
+  --slide-height: clamp(30rem, 84svh, 50rem);
+  --slide-mobile-height: auto;
+  --slide-transition: 0.75s;
+  --slide-autoplay-delay: 6s;
+  --slide-max-width: 100%;
+  --slide-heading-size: clamp(2.2rem, min(4.6vw, 7.5svh), 4.2rem);
+  --slide-heading-weight: 400;
+  --slide-description-size: clamp(0.9rem, min(1.05vw, 1.8svh), 1.02rem);
+  --slide-padding: clamp(1.6rem, min(4.5vw, 6svh), 4.5rem);
+  --slide-content-ratio: 0.46;         /* content column share (0–1) */
+  --slide-button-radius: 999px;
+  --slide-image-position: 50% 50%;
+  --slide-font-heading: "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --slide-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: relative;
+  max-width: var(--slide-max-width);
+  margin-inline: auto;
+  font-family: var(--slide-font-body);
+  overflow: clip;
+  background: #17150f;
+}
+
+.hs-split *,
+.hs-split *::before,
+.hs-split *::after { box-sizing: border-box; }
+
+.hs-split :where(h1, h2, h3, p, figure) { margin: 0; }
+.hs-split :where(img) { border: 0; display: block; max-width: 100%; }
+.hs-split :where(a) { text-decoration: none; color: inherit; }
+.hs-split :where(button) { font-family: inherit; }
+
+.hs-split__visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* ==========================================================================
+   Stage
+   ========================================================================== */
+
+.hs-split__stage {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--slide-content-ratio) * 100%)) minmax(0, 1fr);
+  height: var(--slide-height);
+  max-height: var(--slide-height);
+}
+
+.hs-split--reverse .hs-split__contentcol { order: 2; }
+.hs-split--reverse .hs-split__imagecol { order: 1; }
+
+/* ==========================================================================
+   Content column — stacked colored panes crossfade
+   ========================================================================== */
+
+.hs-split__contentcol {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hs-split__pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--slide-padding);
+  padding-bottom: calc(var(--slide-padding) + 4.6rem);   /* clear the nav row */
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--slide-transition) ease,
+              visibility 0s linear var(--slide-transition);
+}
+
+.hs-split__pane.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--slide-transition) ease;
+  z-index: 1;
+}
+
+.hs-split__pane-inner { max-width: 30rem; }
+
+/* staggered entrance of the pane's type */
+.hs-split__eyebrow,
+.hs-split__heading,
+.hs-split__description,
+.hs-split__actions {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hs-split__pane.is-active .hs-split__eyebrow     { opacity: 1; transform: none; transition-delay: 0.2s; }
+.hs-split__pane.is-active .hs-split__heading     { opacity: 1; transform: none; transition-delay: 0.32s; }
+.hs-split__pane.is-active .hs-split__description { opacity: 1; transform: none; transition-delay: 0.44s; }
+.hs-split__pane.is-active .hs-split__actions     { opacity: 1; transform: none; transition-delay: 0.56s; }
+
+.hs-split__eyebrow {
+  margin: 0 0 clamp(0.5rem, 1.4svh, 0.9rem);
+  font-size: clamp(0.62rem, 0.78vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--panel-accent);
+}
+
+.hs-split__heading {
+  margin: 0;
+  font-family: var(--slide-font-heading);
+  font-size: var(--slide-heading-size);
+  font-weight: var(--slide-heading-weight);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.hs-split__heading em {
+  font-style: italic;
+  color: var(--panel-accent);
+}
+
+.hs-split__description {
+  margin: clamp(0.7rem, 1.8svh, 1.2rem) 0 0;
+  font-size: var(--slide-description-size);
+  line-height: 1.62;
+  opacity: 0.82;
+  max-width: 40ch;
+}
+
+.hs-split__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  margin-top: clamp(1.1rem, 2.8svh, 1.8rem);
+}
+
+/* ---- buttons ---- */
+
+.hs-split__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.68rem, 0.82vw, 0.77rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.hs-split__btn--primary {
+  padding: 1em 1.8em;
+  border-radius: var(--slide-button-radius);
+  background: var(--panel-ink);
+  color: var(--panel-bg);
+}
+
+.hs-split__btn--primary:hover {
+  background: var(--panel-accent);
+  color: var(--panel-bg);
+  transform: translateY(-1px);
+}
+
+.hs-split__btn--link {
+  position: relative;
+  padding: 0.35em 0;
+}
+
+.hs-split__btn--link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.hs-split__btn--link:hover::after { transform: scaleX(1); }
+
+.hs-split__arrow { transition: transform 0.3s ease; }
+.hs-split__btn--link:hover .hs-split__arrow { transform: translateX(4px); }
+
+.hs-split__btn:focus-visible,
+.hs-split__arrowbtn:focus-visible,
+.hs-split__digit:focus-visible,
+.hs-split__rotator:focus-visible {
+  outline: 2px solid var(--panel-accent, #8a5a2e);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Navigation cluster — bottom of the content column, floats over panes
+   ========================================================================== */
+
+.hs-split__nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+  padding: 0 var(--slide-padding) clamp(1.1rem, 2.6svh, 1.8rem);
+  /* the nav inherits the active pane's palette through CSS vars set by JS */
+  color: var(--nav-ink, #2c2620);
+  transition: color var(--slide-transition) ease;
+}
+
+.hs-split__digits {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.6rem, 1.4vw, 1.1rem);
+  margin-right: auto;
+}
+
+.hs-split__digit {
+  position: relative;
+  padding: 0.3rem 0.1rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--slide-font-heading);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-style: italic;
+  color: inherit;
+  opacity: 0.42;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hs-split__digit::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hs-split__digit.is-active {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.hs-split__digit.is-active::after { transform: scaleX(1); }
+
+.hs-split__digit:hover { opacity: 0.85; }
+
+.hs-split__arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hs-split__arrowbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.3rem, 2.8vw, 2.7rem);
+  height: clamp(2.3rem, 2.8vw, 2.7rem);
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+}
+
+.hs-split__arrowbtn:hover { opacity: 1; }
+.hs-split__arrowbtn:active { transform: scale(0.93); }
+
+.hs-split__rotator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+.hs-split__rotator:hover { opacity: 1; }
+.hs-split__rotator-pause { display: none; }
+.hs-split__rotator[aria-pressed="true"] .hs-split__rotator-play { display: none; }
+.hs-split__rotator[aria-pressed="true"] .hs-split__rotator-pause { display: block; }
+
+.hs-split--no-arrows .hs-split__arrows { display: none; }
+
+/* ==========================================================================
+   Image column — stacked plates, clip-path wipe reveal
+   ========================================================================== */
+
+.hs-split__imagecol {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hs-split__plate {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  clip-path: inset(0 100% 0 0);
+  visibility: hidden;
+  transition: clip-path var(--slide-transition) cubic-bezier(0.65, 0, 0.35, 1),
+              visibility 0s linear var(--slide-transition);
+}
+
+.hs-split__plate.is-active {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path var(--slide-transition) cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 1;
+}
+
+.hs-split--reverse .hs-split__plate { clip-path: inset(0 0 0 100%); }
+.hs-split--reverse .hs-split__plate.is-active { clip-path: inset(0 0 0 0); }
+
+.hs-split__plate picture,
+.hs-split__img {
+  width: 100%;
+  height: 100%;
+}
+
+.hs-split__img {
+  object-fit: cover;
+  object-position: var(--slide-image-position);
+  transform: scale(1.04);
+  transition: transform 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hs-split__plate.is-active .hs-split__img { transform: scale(1); }
+
+/* ==========================================================================
+   Responsive — stacked: image on top, content below
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .hs-split__stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: auto;
+    max-height: none;
+  }
+
+  .hs-split--reverse .hs-split__contentcol { order: 2; }
+  .hs-split--reverse .hs-split__imagecol { order: 1; }
+
+  .hs-split__imagecol {
+    aspect-ratio: 5 / 4;
+    min-height: 15rem;
+  }
+
+  .hs-split__contentcol {
+    /* fixed proportion so pane height never jumps between slides */
+    min-height: clamp(21rem, 58svh, 26rem);
+  }
+
+  .hs-split__pane {
+    padding: clamp(1.3rem, 5vw, 2rem);
+    padding-bottom: calc(clamp(1.3rem, 5vw, 2rem) + 3.6rem);
+    align-items: flex-start;
+    padding-top: clamp(1.6rem, 4svh, 2.4rem);
+  }
+
+  .hs-split__heading { font-size: clamp(1.8rem, min(8vw, 5svh), 2.6rem); }
+
+  .hs-split__description { max-width: none; }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-split__pane,
+  .hs-split__plate,
+  .hs-split__img,
+  .hs-split__eyebrow,
+  .hs-split__heading,
+  .hs-split__description,
+  .hs-split__actions,
+  .hs-split__btn,
+  .hs-split__btn--link::after,
+  .hs-split__arrow,
+  .hs-split__digit,
+  .hs-split__digit::after,
+  .hs-split__nav {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+
+  .hs-split__img { transform: none; }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Benefits Showcase — Image with Text Component</title>
+  <meta name="description" content="Standalone offline prototype preview of the Product Benefits Showcase image-with-text component.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; }
+    .iwt-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .iwt-preview-note {
+      padding: .68rem clamp(1rem, 3vw, 2rem);
+      background: #171813;
+      color: #f4f1e8;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .84rem;
+      line-height: 1.45;
+    }
+    .iwt-preview-note p { max-width: 1100px; margin: 0 auto; }
+    .iwt-preview-note strong { color: #efc98d; }
+  </style>
+</head>
+<body>
+<header class="iwt-preview-note">
+    <p><strong>Prototype preview.</strong> Demo copy, product claims, industry details, imagery, links, and proof statements are fictional presentation content. Replace them with merchant source-of-truth content before production.</p>
+  </header>
+  <main>
+    <h1 class="iwt-visually-hidden">Product Benefits Showcase component preview</h1>
+<!-- PROTOTYPE CONTENT: copy, product claims, industry details, imagery, links, and proof statements are fictional presentation content. Replace with merchant source-of-truth content before production. Missing production proof: [PLACEHOLDER: real review needed]. Missing merchant URLs/facts: [PLACEHOLDER: merchant product or collection URL]. -->
+<section class="iwt-pb iwt-pb--image-center iwt-pb--benefits-start" aria-labelledby="iwt-pb-heading">
+  <div class="iwt-pb__inner">
+    <header class="iwt-pb__header">
+      <p class="iwt-pb__eyebrow">Formula benefits</p>
+      <h2 class="iwt-pb__heading" id="iwt-pb-heading">A daily ritual, distilled to what skin actually needs.</h2>
+      <p class="iwt-pb__intro">Purposeful benefits without an inflated routine or feature dump: a balanced formula designed around comfort, barrier support, and repeatable daily care.</p>
+    </header>
+
+    <div class="iwt-pb__composition">
+      <figure class="iwt-pb__visual">
+        <picture>
+          <source type="image/webp" srcset="assets/images/benefits-ritual-480w.webp 480w, assets/images/benefits-ritual-768w.webp 768w, assets/images/benefits-ritual-1280w.webp 1280w" sizes="(min-width: 1024px) 34vw, 88vw">
+          <img src="assets/images/benefits-ritual-768w.jpg" srcset="assets/images/benefits-ritual-480w.jpg 480w, assets/images/benefits-ritual-768w.jpg 768w, assets/images/benefits-ritual-1280w.jpg 1280w" sizes="(min-width: 1024px) 34vw, 88vw" width="768" height="960" alt="Minimal white pump bottle with a towel, candle, and pink tulips" fetchpriority="high">
+        </picture>
+      </figure>
+
+      <ul class="iwt-pb__benefits" role="list">
+        <li class="iwt-pb__benefit iwt-pb__benefit--one">
+          <span class="iwt-pb__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5c0-5 4-9 10-10.5 1 5.5-1.5 11-6.5 12.5-1.8.5-3.5-.5-3.5-2Z"/><path d="M7 17c2.5-4 5.5-7 9-9.5"/></svg>
+          </span>
+          <div>
+            <h3>Botanical comfort</h3>
+            <p>Softening plant-derived emollients help reduce the tight, over-cleansed feeling without leaving a heavy finish.</p>
+          </div>
+        </li>
+
+        <li class="iwt-pb__benefit iwt-pb__benefit--two">
+          <span class="iwt-pb__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8c3.2 4 5.7 7.1 5.7 10.2a5.7 5.7 0 1 1-11.4 0c0-3.1 2.5-6.2 5.7-10.2Z"/><path d="M9.5 14.2a2.7 2.7 0 0 0 2.1 2.8"/></svg>
+          </span>
+          <div>
+            <h3>Weightless hydration</h3>
+            <p>Humectants draw in water while a breathable finish keeps the routine comfortable through changing weather.</p>
+          </div>
+        </li>
+
+        <li class="iwt-pb__benefit iwt-pb__benefit--three">
+          <span class="iwt-pb__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 18.5 6v5.3c0 4.2-2.7 7.2-6.5 8.7-3.8-1.5-6.5-4.5-6.5-8.7V6L12 3.5Z"/><path d="m9.2 11.8 1.9 1.9 3.7-3.8"/></svg>
+          </span>
+          <div>
+            <h3>Barrier-aware support</h3>
+            <p>A measured blend of ceramide-inspired lipids supports the skin barrier instead of chasing an aggressive active load.</p>
+          </div>
+        </li>
+
+        <li class="iwt-pb__benefit iwt-pb__benefit--four">
+          <span class="iwt-pb__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2M6.7 6.7l1.4 1.4M15.9 15.9l1.4 1.4M17.3 6.7l-1.4 1.4M8.1 15.9l-1.4 1.4"/></svg>
+          </span>
+          <div>
+            <h3>Quiet radiance</h3>
+            <p>Skin looks rested and naturally luminous — never glossy, glittery, or dependent on a ten-step routine.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="iwt-pb__footer">
+      <a class="iwt-pb__button" href="/products/daily-ritual-cream">Discover the daily ritual</a>
+    </div>
+  </div>
+</section>
+  </main>
+</body>
+</html>

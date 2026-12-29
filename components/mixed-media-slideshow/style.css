@@ -1,0 +1,577 @@
+/* ==========================================================================
+   COMPONENT 05 — Mixed-Media Slideshow
+   Prefix: hs-mixed- | Zero dependencies | Scoped to .hs-mixed
+   Editorial collage slideshow: atmospheric full-bleed photography, crisp
+   print-like vertical image cards, oversized numbering and staggered reveals.
+   Optional autoplay is off by default.
+   ========================================================================== */
+
+.hs-mixed {
+  /* ---- Configuration variables (edit these) ---- */
+  --slide-height: clamp(31rem, 86svh, 50rem);
+  --slide-mobile-height: clamp(30rem, 86svh, 44rem);
+  --slide-transition: 0.78s;
+  --slide-autoplay-delay: 6.2s;
+  --slide-max-width: 100%;
+  --slide-background: #111713;
+  --slide-ink-on-image: #f7f1e5;
+  --slide-heading-size: clamp(2.1rem, min(5.2vw, 7.2svh), 4.8rem);
+  --slide-heading-weight: 420;
+  --slide-description-size: clamp(0.9rem, min(1.05vw, 1.7svh), 1rem);
+  --slide-padding: clamp(1.2rem, min(4vw, 5.4svh), 4rem);
+  --slide-content-width: 34rem;
+  --slide-card-width: clamp(13rem, 23vw, 22rem);
+  --slide-button-radius: 999px;
+  --slide-font-heading: Georgia, "Times New Roman", serif;
+  --slide-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: relative;
+  max-width: var(--slide-max-width);
+  margin-inline: auto;
+  color: var(--slide-ink-on-image);
+  font-family: var(--slide-font-body);
+  background: var(--slide-background);
+  overflow: clip;
+}
+
+.hs-mixed *,
+.hs-mixed *::before,
+.hs-mixed *::after { box-sizing: border-box; }
+
+.hs-mixed :where(h1, h2, h3, p, figure) { margin: 0; }
+.hs-mixed :where(img) { border: 0; display: block; max-width: 100%; }
+.hs-mixed :where(a) { text-decoration: none; color: inherit; }
+.hs-mixed :where(button) { font-family: inherit; }
+
+.hs-mixed__visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* ==========================================================================
+   Viewport and slides — editorial wipe plus staggered collage entrance
+   ========================================================================== */
+
+.hs-mixed__viewport {
+  position: relative;
+  height: var(--slide-height);
+  max-height: var(--slide-height);
+  overflow: hidden;
+}
+
+.hs-mixed__slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 0 12%);
+  transition: opacity calc(var(--slide-transition) * 0.7) ease,
+              clip-path var(--slide-transition) cubic-bezier(0.65, 0, 0.35, 1),
+              visibility 0s linear var(--slide-transition);
+  isolation: isolate;
+}
+
+.hs-mixed__slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: opacity calc(var(--slide-transition) * 0.7) ease,
+              clip-path var(--slide-transition) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hs-mixed__backdrop-picture,
+.hs-mixed__backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hs-mixed__backdrop-img {
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: scale(1.055);
+  filter: saturate(0.8) contrast(0.92) brightness(0.72);
+  transition: transform calc(var(--slide-transition) * 1.5) cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hs-mixed__slide.is-active .hs-mixed__backdrop-img {
+  transform: scale(1);
+}
+
+/* color wash and paper-grain-like vignette, generated without extra assets */
+.hs-mixed__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.12), transparent 28%),
+    linear-gradient(90deg, rgba(11, 17, 13, 0.62) 0%, rgba(11, 17, 13, 0.24) 45%, rgba(11, 17, 13, 0.52) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 4px);
+}
+
+/* ==========================================================================
+   Collage composition
+   ========================================================================== */
+
+.hs-mixed__composition {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: var(--slide-padding);
+  padding-bottom: calc(var(--slide-padding) + 3.4rem);
+}
+
+.hs-mixed__slide--reverse .hs-mixed__composition {
+  flex-direction: row-reverse;
+}
+
+.hs-mixed__content {
+  position: relative;
+  z-index: 3;
+  width: min(var(--slide-content-width), 54%);
+  padding: clamp(1.15rem, 2.4vw, 2.2rem);
+  background: var(--scene-paper, rgba(247, 241, 229, 0.94));
+  color: var(--scene-ink, #243222);
+  border: 1px solid rgba(36, 50, 34, 0.12);
+  box-shadow: 0 1.8rem 4rem rgba(5, 10, 8, 0.32);
+  opacity: 0;
+  transform: translateY(1.4rem);
+  transition: opacity 0.55s ease, transform 0.68s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hs-mixed__slide.is-active .hs-mixed__content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.hs-mixed__eyebrow {
+  margin: 0 0 clamp(0.45rem, 1.2svh, 0.8rem);
+  font-size: clamp(0.6rem, 0.75vw, 0.72rem);
+  font-weight: 720;
+  letter-spacing: 0.27em;
+  text-transform: uppercase;
+  color: var(--scene-accent, #d97f4a);
+}
+
+.hs-mixed__heading {
+  margin: 0;
+  font-family: var(--slide-font-heading);
+  font-size: var(--slide-heading-size);
+  font-weight: var(--slide-heading-weight);
+  line-height: 0.98;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.hs-mixed__description {
+  margin: clamp(0.7rem, 1.7svh, 1.1rem) 0 0;
+  max-width: 43ch;
+  color: var(--scene-muted, rgba(36, 50, 34, 0.68));
+  font-size: var(--slide-description-size);
+  line-height: 1.6;
+}
+
+.hs-mixed__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.85rem, 1.8vw, 1.4rem);
+  margin-top: clamp(1rem, 2.5svh, 1.55rem);
+}
+
+/* print-card photograph — a second crop of the same scene, treated as media */
+.hs-mixed__photo-card {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 var(--slide-card-width);
+  width: var(--slide-card-width);
+  padding: clamp(0.45rem, 0.8vw, 0.7rem) clamp(0.45rem, 0.8vw, 0.7rem) clamp(1.7rem, 2.6vw, 2.4rem);
+  background: #fbf7ed;
+  color: #293329;
+  box-shadow: 0 1.6rem 3.5rem rgba(5, 10, 8, 0.38);
+  transform: rotate(-2deg) translateY(1.7rem);
+  opacity: 0;
+  transition: opacity 0.55s ease, transform 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hs-mixed__slide--reverse .hs-mixed__photo-card {
+  transform: rotate(2deg) translateY(1.7rem);
+}
+
+.hs-mixed__slide.is-active .hs-mixed__photo-card {
+  opacity: 1;
+  transform: rotate(-2deg) translateY(0);
+  transition-delay: 0.34s;
+}
+
+.hs-mixed__slide--reverse.is-active .hs-mixed__photo-card {
+  transform: rotate(2deg) translateY(0);
+}
+
+.hs-mixed__photo-card picture {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #d7ded3;
+}
+
+.hs-mixed__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hs-mixed__caption {
+  position: absolute;
+  left: clamp(0.6rem, 1vw, 0.9rem);
+  right: clamp(0.6rem, 1vw, 0.9rem);
+  bottom: clamp(0.35rem, 0.7vw, 0.6rem);
+  overflow: hidden;
+  font-size: clamp(0.58rem, 0.72vw, 0.68rem);
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* oversized slide number, part typography part image treatment */
+.hs-mixed__index {
+  position: absolute;
+  right: clamp(0.6rem, 2vw, 2rem);
+  bottom: clamp(2.9rem, 7svh, 5.5rem);
+  z-index: 1;
+  color: rgba(247, 241, 229, 0.1);
+  -webkit-text-stroke: 1px rgba(247, 241, 229, 0.38);
+  font-family: var(--slide-font-heading);
+  font-size: clamp(7rem, 20vw, 18rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.72;
+  letter-spacing: -0.08em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hs-mixed__slide--reverse .hs-mixed__index {
+  right: auto;
+  left: clamp(0.6rem, 2vw, 2rem);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.hs-mixed__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  font-size: clamp(0.66rem, 0.8vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.hs-mixed__btn--primary {
+  padding: 0.95em 1.75em;
+  border-radius: var(--slide-button-radius);
+  background: var(--scene-ink, #243222);
+  color: var(--scene-paper, #f7f1e5);
+}
+
+.hs-mixed__btn--primary:hover {
+  background: var(--scene-accent, #d97f4a);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hs-mixed__btn--link {
+  position: relative;
+  padding: 0.4em 0;
+  color: var(--scene-ink, #243222);
+}
+
+.hs-mixed__btn--link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.32s ease;
+}
+
+.hs-mixed__btn--link:hover::after { transform: scaleX(1); }
+.hs-mixed__btn-arrow { transition: transform 0.25s ease; }
+.hs-mixed__btn--link:hover .hs-mixed__btn-arrow { transform: translateX(4px); }
+.hs-mixed__btn:active { transform: translateY(1px); }
+
+.hs-mixed__btn:focus-visible,
+.hs-mixed__ctrl:focus-visible,
+.hs-mixed__segment:focus-visible,
+.hs-mixed__rotator:focus-visible {
+  outline: 2px solid #f0c36d;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Controls — floating editorial progress rail
+   ========================================================================== */
+
+.hs-mixed__controls {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.85rem, 2.4svh, 1.6rem);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 1.5vw, 1rem);
+  padding: 0.55rem clamp(0.7rem, 1.4vw, 1rem);
+  border: 1px solid rgba(247, 241, 229, 0.2);
+  border-radius: 999px;
+  background: rgba(11, 17, 13, 0.58);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  transform: translateX(-50%);
+}
+
+.hs-mixed__ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.35rem, 2.8vw, 2.7rem);
+  height: clamp(2.35rem, 2.8vw, 2.7rem);
+  border: 1px solid rgba(247, 241, 229, 0.28);
+  border-radius: 50%;
+  background: transparent;
+  color: #f7f1e5;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  touch-action: manipulation;
+}
+
+.hs-mixed__ctrl:hover {
+  background: rgba(247, 241, 229, 0.12);
+  border-color: rgba(247, 241, 229, 0.62);
+}
+
+.hs-mixed__ctrl:active { transform: scale(0.94); }
+
+.hs-mixed__segments {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline: 0.15rem;
+}
+
+.hs-mixed__segment {
+  position: relative;
+  width: clamp(1.8rem, 3vw, 2.8rem);
+  height: 1.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hs-mixed__segment span {
+  display: block;
+  width: 100%;
+  height: 0.24rem;
+  border-radius: 999px;
+  background: rgba(247, 241, 229, 0.3);
+  transition: background-color 0.25s ease, height 0.25s ease;
+}
+
+.hs-mixed__segment.is-active span {
+  height: 0.42rem;
+  background: #f0c36d;
+}
+
+.hs-mixed__rotator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(247, 241, 229, 0.28);
+  border-radius: 50%;
+  background: transparent;
+  color: #f7f1e5;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.hs-mixed__rotator:hover { border-color: rgba(247, 241, 229, 0.62); }
+.hs-mixed__rotator-pause { display: none; }
+.hs-mixed__rotator[aria-pressed="true"] .hs-mixed__rotator-play { display: none; }
+.hs-mixed__rotator[aria-pressed="true"] .hs-mixed__rotator-pause { display: block; }
+
+.hs-mixed--no-controls .hs-mixed__controls { display: none; }
+
+/* ==========================================================================
+   Responsive — print card becomes a small tipped-in plate above the content
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hs-mixed__content {
+    width: min(var(--slide-content-width), 62%);
+  }
+
+  .hs-mixed__photo-card {
+    flex-basis: clamp(10rem, 24vw, 16rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .hs-mixed__viewport {
+    height: var(--slide-mobile-height);
+    max-height: var(--slide-mobile-height);
+  }
+
+  .hs-mixed__composition,
+  .hs-mixed__slide--reverse .hs-mixed__composition {
+    display: block;
+    padding: clamp(0.8rem, 4vw, 1.25rem);
+  }
+
+  .hs-mixed__content {
+    position: absolute;
+    left: clamp(0.8rem, 4vw, 1.25rem);
+    right: clamp(0.8rem, 4vw, 1.25rem);
+    bottom: clamp(4.6rem, 12svh, 5.8rem);
+    width: auto;
+    padding: clamp(0.95rem, 4.4vw, 1.3rem);
+  }
+
+  .hs-mixed__photo-card,
+  .hs-mixed__slide--reverse .hs-mixed__photo-card {
+    position: absolute;
+    top: clamp(0.8rem, 3svh, 1.4rem);
+    right: clamp(0.8rem, 4vw, 1.25rem);
+    width: clamp(7rem, 31vw, 10rem);
+    flex-basis: auto;
+    padding: 0.35rem 0.35rem 1.25rem;
+    transform: rotate(2deg) translateY(1rem);
+  }
+
+  .hs-mixed__slide.is-active .hs-mixed__photo-card,
+  .hs-mixed__slide--reverse.is-active .hs-mixed__photo-card {
+    transform: rotate(2deg) translateY(0);
+  }
+
+  .hs-mixed__caption {
+    font-size: 0.52rem;
+    letter-spacing: 0.1rem;
+  }
+
+  .hs-mixed__index,
+  .hs-mixed__slide--reverse .hs-mixed__index {
+    left: auto;
+    right: 0.4rem;
+    bottom: 4.1rem;
+    font-size: clamp(5.5rem, 30vw, 9rem);
+    opacity: 0.55;
+  }
+
+  .hs-mixed__heading {
+    font-size: clamp(1.8rem, min(9vw, 6svh), 2.75rem);
+  }
+
+  .hs-mixed__description {
+    max-width: 36ch;
+    font-size: clamp(0.82rem, 3.3vw, 0.92rem);
+  }
+
+  .hs-mixed__controls {
+    width: calc(100% - 1.6rem);
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 0.45rem;
+  }
+
+  .hs-mixed__segment {
+    width: 1.6rem;
+  }
+}
+
+@media (max-height: 640px) {
+  .hs-mixed__description {
+    display: none;
+  }
+
+  .hs-mixed__actions {
+    margin-top: 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hs-mixed__caption {
+    visibility: hidden;
+  }
+
+  .hs-mixed__photo-card,
+  .hs-mixed__slide--reverse .hs-mixed__photo-card {
+    padding-bottom: 0.35rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hs-mixed__btn--link {
+    display: none;
+  }
+
+  .hs-mixed__rotator {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion — crossfade only, no travel or rotation choreography
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-mixed__slide,
+  .hs-mixed__backdrop-img,
+  .hs-mixed__content,
+  .hs-mixed__photo-card,
+  .hs-mixed__btn,
+  .hs-mixed__ctrl,
+  .hs-mixed__segment span {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .hs-mixed__slide,
+  .hs-mixed__slide.is-active {
+    clip-path: none;
+  }
+
+  .hs-mixed__backdrop-img,
+  .hs-mixed__photo-card,
+  .hs-mixed__slide--reverse .hs-mixed__photo-card,
+  .hs-mixed__slide.is-active .hs-mixed__photo-card,
+  .hs-mixed__slide--reverse.is-active .hs-mixed__photo-card {
+    transform: none;
+  }
+}

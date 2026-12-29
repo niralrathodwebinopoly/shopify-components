@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Panel Interactive — Standalone Preview</title>
+  <meta name="description" content="Standalone preview of the Multi-Panel Interactive slideshow component.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* preview baseline only — the component itself needs nothing here */
+    body { margin: 0; }
+    .preview-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="preview-visually-hidden">Multi-Panel Interactive component preview</h1>
+
+<!-- ==========================================================================
+     MULTI-PANEL INTERACTIVE SLIDESHOW — copy everything inside this file.
+     Requires style.css (and script.js for interactivity).
+     Click a compressed panel, use the arrows/dots, swipe, or keyboard navigate.
+     ========================================================================== -->
+<section class="hs-panelshow" data-hs-panelshow aria-roledescription="carousel" aria-label="Expedition outerwear campaigns">
+  <div class="hs-panelshow__stage">
+
+    <!-- Slide 1 -->
+    <article class="hs-panelshow__slide is-active" data-hs-panelshow-slide role="group" aria-roledescription="slide" aria-label="1 of 4" style="--panel-accent: #e9b949; --panel-ink: #f7f2e7;">
+      <picture class="hs-panelshow__picture">
+        <source type="image/webp"
+                srcset="assets/images/cloudline-panel-400x600.webp 400w, assets/images/cloudline-panel-560x840.webp 560w, assets/images/cloudline-panel-800x1200.webp 800w"
+                sizes="(max-width: 767px) 100vw, 54vw">
+        <img class="hs-panelshow__img"
+             src="assets/images/cloudline-panel-560x840.jpg"
+             srcset="assets/images/cloudline-panel-400x600.jpg 400w, assets/images/cloudline-panel-560x840.jpg 560w, assets/images/cloudline-panel-800x1200.jpg 800w"
+             sizes="(max-width: 767px) 100vw, 54vw"
+             width="560" height="840"
+             alt="Alpine peaks rising through a sea of evening clouds"
+             fetchpriority="high" loading="eager" decoding="async">
+      </picture>
+      <div class="hs-panelshow__scrim" aria-hidden="true"></div>
+      <button class="hs-panelshow__paneltab" type="button" data-hs-panelshow-goto="0" aria-current="true" aria-label="Show slide 1: Above the Cloudline">
+        <span class="hs-panelshow__paneltab-label">Cloudline</span>
+      </button>
+      <div class="hs-panelshow__content">
+        <p class="hs-panelshow__eyebrow">Expedition Series · N° 01</p>
+        <h2 class="hs-panelshow__heading">Above the Cloudline</h2>
+        <p class="hs-panelshow__description">Insulation mapped for the cold, silence and shifting weather of high ridgelines.</p>
+        <div class="hs-panelshow__actions">
+          <a class="hs-panelshow__btn hs-panelshow__btn--primary" href="#cloudline-kit"><span>Shop Alpine Layers</span></a>
+          <a class="hs-panelshow__btn hs-panelshow__btn--link" href="#expedition-guide"><span>Read the Field Notes</span><span class="hs-panelshow__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 2 -->
+    <article class="hs-panelshow__slide" data-hs-panelshow-slide role="group" aria-roledescription="slide" aria-label="2 of 4" style="--panel-accent: #b9d8ef; --panel-ink: #f4f8fb;" hidden>
+      <picture class="hs-panelshow__picture">
+        <source type="image/webp"
+                srcset="assets/images/summit-panel-400x600.webp 400w, assets/images/summit-panel-560x840.webp 560w, assets/images/summit-panel-800x1200.webp 800w"
+                sizes="(max-width: 767px) 100vw, 54vw">
+        <img class="hs-panelshow__img"
+             src="assets/images/summit-panel-560x840.jpg"
+             srcset="assets/images/summit-panel-400x600.jpg 400w, assets/images/summit-panel-560x840.jpg 560w, assets/images/summit-panel-800x1200.jpg 800w"
+             sizes="(max-width: 767px) 100vw, 54vw"
+             width="560" height="840"
+             alt="Snow-covered summit beneath a bright alpine sky"
+             loading="lazy" decoding="async">
+      </picture>
+      <div class="hs-panelshow__scrim" aria-hidden="true"></div>
+      <button class="hs-panelshow__paneltab" type="button" data-hs-panelshow-goto="1" aria-current="false" aria-label="Show slide 2: Built for the Summit">
+        <span class="hs-panelshow__paneltab-label">Summit</span>
+      </button>
+      <div class="hs-panelshow__content">
+        <p class="hs-panelshow__eyebrow">Expedition Series · N° 02</p>
+        <h2 class="hs-panelshow__heading">Built for the Summit</h2>
+        <p class="hs-panelshow__description">Storm shells, sealed seams and packable warmth for the final push through whiteout conditions.</p>
+        <div class="hs-panelshow__actions">
+          <a class="hs-panelshow__btn hs-panelshow__btn--primary" href="#summit-kit"><span>Shop Storm Shells</span></a>
+          <a class="hs-panelshow__btn hs-panelshow__btn--link" href="#fabric-story"><span>The Fabric Story</span><span class="hs-panelshow__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 3 -->
+    <article class="hs-panelshow__slide" data-hs-panelshow-slide role="group" aria-roledescription="slide" aria-label="3 of 4" style="--panel-accent: #9fbe74; --panel-ink: #f2f6ea;" hidden>
+      <picture class="hs-panelshow__picture">
+        <source type="image/webp"
+                srcset="assets/images/forest-panel-400x600.webp 400w, assets/images/forest-panel-560x840.webp 560w, assets/images/forest-panel-800x1200.webp 800w"
+                sizes="(max-width: 767px) 100vw, 54vw">
+        <img class="hs-panelshow__img"
+             src="assets/images/forest-panel-560x840.jpg"
+             srcset="assets/images/forest-panel-400x600.jpg 400w, assets/images/forest-panel-560x840.jpg 560w, assets/images/forest-panel-800x1200.jpg 800w"
+             sizes="(max-width: 767px) 100vw, 54vw"
+             width="560" height="840"
+             alt="Sunlight filtering through a dense evergreen forest"
+             loading="lazy" decoding="async">
+      </picture>
+      <div class="hs-panelshow__scrim" aria-hidden="true"></div>
+      <button class="hs-panelshow__paneltab" type="button" data-hs-panelshow-goto="2" aria-current="false" aria-label="Show slide 3: Into the Treeline">
+        <span class="hs-panelshow__paneltab-label">Treeline</span>
+      </button>
+      <div class="hs-panelshow__content">
+        <p class="hs-panelshow__eyebrow">Expedition Series · N° 03</p>
+        <h2 class="hs-panelshow__heading">Into the Treeline</h2>
+        <p class="hs-panelshow__description">Quiet fleece and breathable midlayers made for long miles under the canopy.</p>
+        <div class="hs-panelshow__actions">
+          <a class="hs-panelshow__btn hs-panelshow__btn--primary" href="#treeline-kit"><span>Shop Midlayers</span></a>
+          <a class="hs-panelshow__btn hs-panelshow__btn--link" href="#layering-guide"><span>Layering Guide</span><span class="hs-panelshow__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 4 -->
+    <article class="hs-panelshow__slide" data-hs-panelshow-slide role="group" aria-roledescription="slide" aria-label="4 of 4" style="--panel-accent: #f0a66d; --panel-ink: #fff7ee;" hidden>
+      <picture class="hs-panelshow__picture">
+        <source type="image/webp"
+                srcset="assets/images/coast-panel-400x600.webp 400w, assets/images/coast-panel-560x840.webp 560w, assets/images/coast-panel-800x1200.webp 800w"
+                sizes="(max-width: 767px) 100vw, 54vw">
+        <img class="hs-panelshow__img"
+             src="assets/images/coast-panel-560x840.jpg"
+             srcset="assets/images/coast-panel-400x600.jpg 400w, assets/images/coast-panel-560x840.jpg 560w, assets/images/coast-panel-800x1200.jpg 800w"
+             sizes="(max-width: 767px) 100vw, 54vw"
+             width="560" height="840"
+             alt="Golden sunset over a calm coastal shoreline"
+             loading="lazy" decoding="async">
+      </picture>
+      <div class="hs-panelshow__scrim" aria-hidden="true"></div>
+      <button class="hs-panelshow__paneltab" type="button" data-hs-panelshow-goto="3" aria-current="false" aria-label="Show slide 4: Where the Trail Ends">
+        <span class="hs-panelshow__paneltab-label">Coast</span>
+      </button>
+      <div class="hs-panelshow__content">
+        <p class="hs-panelshow__eyebrow">Expedition Series · N° 04</p>
+        <h2 class="hs-panelshow__heading">Where the Trail Ends</h2>
+        <p class="hs-panelshow__description">Lightweight wind protection for salt air, exposed headlands and the last mile home.</p>
+        <div class="hs-panelshow__actions">
+          <a class="hs-panelshow__btn hs-panelshow__btn--primary" href="#coast-kit"><span>Shop Wind Layers</span></a>
+          <a class="hs-panelshow__btn hs-panelshow__btn--link" href="#coastal-route"><span>Plan the Route</span><span class="hs-panelshow__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="hs-panelshow__controls">
+    <button class="hs-panelshow__ctrl" type="button" data-hs-panelshow-prev aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hs-panelshow__dots" role="tablist" aria-label="Choose slide">
+      <button class="hs-panelshow__dot is-active" type="button" data-hs-panelshow-goto="0" role="tab" aria-selected="true" aria-label="Slide 1: Above the Cloudline"></button>
+      <button class="hs-panelshow__dot" type="button" data-hs-panelshow-goto="1" role="tab" aria-selected="false" aria-label="Slide 2: Built for the Summit"></button>
+      <button class="hs-panelshow__dot" type="button" data-hs-panelshow-goto="2" role="tab" aria-selected="false" aria-label="Slide 3: Into the Treeline"></button>
+      <button class="hs-panelshow__dot" type="button" data-hs-panelshow-goto="3" role="tab" aria-selected="false" aria-label="Slide 4: Where the Trail Ends"></button>
+    </div>
+    <button class="hs-panelshow__ctrl" type="button" data-hs-panelshow-next aria-label="Next slide">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m8.5 4.5 7.5 7.5-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="hs-panelshow__rotator" type="button" data-hs-panelshow-rotator aria-pressed="false" aria-label="Start autoplay">
+      <svg class="hs-panelshow__rotator-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.86l10.2-6.5a1 1 0 0 0 0-1.72L9.52 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>
+      <svg class="hs-panelshow__rotator-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <p class="hs-panelshow__visually-hidden" data-hs-panelshow-live aria-live="polite"></p>
+</section>
+
+  <script src="script.js" defer></script>
+  </main>
+</body>
+</html>

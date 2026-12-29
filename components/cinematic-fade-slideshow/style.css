@@ -1,0 +1,499 @@
+/* ==========================================================================
+   COMPONENT 01 — Cinematic Fade Slideshow
+   Prefix: hs-fade- | Zero dependencies | Scoped to .hs-fade
+   Full-bleed crossfade slideshow with Ken Burns zoom, segmented progress,
+   configurable content position and optional autoplay (off by default).
+   ========================================================================== */
+
+.hs-fade {
+  /* ---- Configuration variables (edit these) ---- */
+  --slide-height: clamp(30rem, 88svh, 54rem);
+  --slide-mobile-height: clamp(28rem, 92svh, 42rem);
+  --slide-transition: 0.9s;            /* crossfade duration */
+  --slide-zoom-duration: 7s;           /* Ken Burns zoom time per slide */
+  --slide-autoplay-delay: 6s;          /* used only when autoplay is enabled */
+  --slide-max-width: 100%;
+  --slide-ink: #f4efe6;                /* content text (light, over scrim) */
+  --slide-ink-soft: rgba(244, 239, 230, 0.78);
+  --slide-accent: #c98e4a;             /* warm bronze */
+  --slide-scrim-strength: 0.55;        /* 0–1 */
+  --slide-heading-size: clamp(2.4rem, min(6.5vw, 9svh), 5.2rem);
+  --slide-heading-weight: 400;
+  --slide-description-size: clamp(0.9rem, min(1.1vw, 1.9svh), 1.05rem);
+  --slide-padding: clamp(1.4rem, min(4.5vw, 6svh), 4.5rem);
+  --slide-content-width: 34rem;
+  --slide-button-background: #f4efe6;
+  --slide-button-color: #16130f;
+  --slide-button-radius: 999px;
+  --slide-image-position: 50% 50%;
+  --slide-font-heading: "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --slide-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: relative;
+  max-width: var(--slide-max-width);
+  margin-inline: auto;
+  color: var(--slide-ink);
+  font-family: var(--slide-font-body);
+  background: #16130f;
+  overflow: clip;
+}
+
+.hs-fade *,
+.hs-fade *::before,
+.hs-fade *::after { box-sizing: border-box; }
+
+/* scoped normalization — neutralize hostile host styles with zero specificity */
+.hs-fade :where(h1, h2, h3, p, figure, blockquote) { margin: 0; }
+.hs-fade :where(img, video) { border: 0; display: block; max-width: 100%; }
+.hs-fade :where(a) { text-decoration: none; color: inherit; }
+.hs-fade :where(button) { font-family: inherit; }
+
+.hs-fade__visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* ==========================================================================
+   Viewport & slides
+   ========================================================================== */
+
+.hs-fade__viewport {
+  position: relative;
+  height: var(--slide-height);
+  max-height: var(--slide-height);
+  overflow: hidden;
+}
+
+.hs-fade__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--slide-transition) ease,
+              visibility 0s linear var(--slide-transition);
+}
+
+.hs-fade__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--slide-transition) ease;
+  z-index: 1;
+}
+
+.hs-fade__picture,
+.hs-fade__img {
+  width: 100%;
+  height: 100%;
+}
+
+.hs-fade__picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hs-fade__img {
+  object-fit: cover;
+  object-position: var(--slide-image-position);
+  transform: scale(1.001);
+}
+
+/* Ken Burns — only on the active slide, compositor-only */
+.hs-fade__slide.is-active .hs-fade__img {
+  animation: hs-fade-zoom var(--slide-zoom-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes hs-fade-zoom {
+  from { transform: scale(1.001); }
+  to   { transform: scale(1.07); }
+}
+
+/* ==========================================================================
+   Scrim — cinematic gradient, bottom-weighted
+   ========================================================================== */
+
+.hs-fade__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top,
+      rgba(14, 11, 8, calc(var(--slide-scrim-strength) + 0.15)) 0%,
+      rgba(14, 11, 8, calc(var(--slide-scrim-strength) * 0.45)) 34%,
+      rgba(14, 11, 8, 0) 62%),
+    linear-gradient(to bottom,
+      rgba(14, 11, 8, calc(var(--slide-scrim-strength) * 0.35)) 0%,
+      rgba(14, 11, 8, 0) 26%);
+}
+
+/* position modifiers tune which way the scrim leans */
+.hs-fade--pos-top-left .hs-fade__scrim,
+.hs-fade--pos-top-center .hs-fade__scrim,
+.hs-fade--pos-top-right .hs-fade__scrim {
+  background:
+    linear-gradient(to bottom,
+      rgba(14, 11, 8, calc(var(--slide-scrim-strength) + 0.15)) 0%,
+      rgba(14, 11, 8, calc(var(--slide-scrim-strength) * 0.45)) 34%,
+      rgba(14, 11, 8, 0) 62%);
+}
+
+/* ==========================================================================
+   Content — positions configurable via modifier classes
+   ========================================================================== */
+
+.hs-fade__content {
+  position: absolute;
+  z-index: 2;
+  max-width: var(--slide-content-width);
+  padding: var(--slide-padding);
+  /* keep clear of the edge arrows: their offset + width + breathing room */
+  padding-inline: max(var(--slide-padding), calc(clamp(0.7rem, 2vw, 1.6rem) + clamp(2.5rem, 3.4vw, 3.2rem) + 1rem));
+  opacity: 0;
+  transform: translateY(1.4rem);
+  transition: opacity 0.7s ease 0.25s, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s;
+}
+
+.hs-fade__slide.is-active .hs-fade__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 9-position matrix */
+.hs-fade--pos-bottom-left   .hs-fade__content { left: 0; bottom: 0; text-align: left; }
+.hs-fade--pos-bottom-center .hs-fade__content { left: 50%; bottom: 0; transform: translateX(-50%) translateY(1.4rem); text-align: center; }
+.hs-fade--pos-bottom-right  .hs-fade__content { right: 0; bottom: 0; text-align: right; }
+.hs-fade--pos-middle-left   .hs-fade__content { left: 0; top: 50%; translate: 0 -50%; text-align: left; }
+.hs-fade--pos-middle-center .hs-fade__content { left: 50%; top: 50%; translate: -50% -50%; text-align: center; }
+.hs-fade--pos-middle-right  .hs-fade__content { right: 0; top: 50%; translate: 0 -50%; text-align: right; }
+.hs-fade--pos-top-left      .hs-fade__content { left: 0; top: 0; text-align: left; }
+.hs-fade--pos-top-center    .hs-fade__content { left: 50%; top: 0; transform: translateX(-50%) translateY(1.4rem); text-align: center; }
+.hs-fade--pos-top-right     .hs-fade__content { right: 0; top: 0; text-align: right; }
+
+.hs-fade--pos-bottom-center .hs-fade__slide.is-active .hs-fade__content,
+.hs-fade--pos-top-center .hs-fade__slide.is-active .hs-fade__content {
+  transform: translateX(-50%) translateY(0);
+}
+
+.hs-fade--pos-bottom-center .hs-fade__content,
+.hs-fade--pos-middle-center .hs-fade__content,
+.hs-fade--pos-top-center .hs-fade__content { padding-inline: var(--slide-padding); }
+
+/* centered variants center the action row too */
+.hs-fade--pos-bottom-center .hs-fade__actions,
+.hs-fade--pos-middle-center .hs-fade__actions,
+.hs-fade--pos-top-center .hs-fade__actions { justify-content: center; }
+.hs-fade--pos-bottom-right .hs-fade__actions,
+.hs-fade--pos-middle-right .hs-fade__actions,
+.hs-fade--pos-top-right .hs-fade__actions { justify-content: flex-end; }
+
+.hs-fade__eyebrow {
+  margin: 0 0 clamp(0.5rem, 1.4svh, 0.9rem);
+  font-size: clamp(0.62rem, 0.8vw, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--slide-accent);
+}
+
+.hs-fade__heading {
+  margin: 0;
+  font-family: var(--slide-font-heading);
+  font-size: var(--slide-heading-size);
+  font-weight: var(--slide-heading-weight);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.hs-fade__description {
+  margin: clamp(0.7rem, 1.8svh, 1.2rem) 0 0;
+  font-size: var(--slide-description-size);
+  line-height: 1.6;
+  color: var(--slide-ink-soft);
+  max-width: 44ch;
+}
+
+.hs-fade--pos-bottom-center .hs-fade__description,
+.hs-fade--pos-middle-center .hs-fade__description,
+.hs-fade--pos-top-center .hs-fade__description { margin-inline: auto; }
+
+.hs-fade__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.6rem);
+  margin-top: clamp(1.1rem, 2.8svh, 1.8rem);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.hs-fade__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.hs-fade__btn--primary {
+  padding: 1em 1.9em;
+  background: var(--slide-button-background);
+  color: var(--slide-button-color);
+  border-radius: var(--slide-button-radius);
+}
+
+.hs-fade__btn--primary:hover {
+  background: var(--slide-accent);
+  color: #16130f;
+  transform: translateY(-1px);
+}
+
+.hs-fade__btn--link {
+  position: relative;
+  padding: 0.4em 0;
+  color: var(--slide-ink);
+}
+
+.hs-fade__btn--link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.hs-fade--pos-bottom-right .hs-fade__btn--link::after,
+.hs-fade--pos-middle-right .hs-fade__btn--link::after,
+.hs-fade--pos-top-right .hs-fade__btn--link::after { transform-origin: right; }
+
+.hs-fade__btn--link:hover::after { transform: scaleX(1); }
+
+.hs-fade__btn-arrow { transition: transform 0.3s ease; }
+.hs-fade__btn--link:hover .hs-fade__btn-arrow { transform: translateX(4px); }
+
+.hs-fade__btn:active { transform: translateY(1px); }
+
+.hs-fade__btn:focus-visible,
+.hs-fade__arrow:focus-visible,
+.hs-fade__segment:focus-visible,
+.hs-fade__rotator:focus-visible {
+  outline: 2px solid var(--slide-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Prev / next arrows — slim circles at the edges
+   ========================================================================== */
+
+.hs-fade__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.5rem, 3.4vw, 3.2rem);
+  height: clamp(2.5rem, 3.4vw, 3.2rem);
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 230, 0.4);
+  background: rgba(14, 11, 8, 0.25);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--slide-ink);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.hs-fade__arrow--prev { left: clamp(0.7rem, 2vw, 1.6rem); }
+.hs-fade__arrow--next { right: clamp(0.7rem, 2vw, 1.6rem); }
+
+.hs-fade__arrow:hover {
+  opacity: 1;
+  background: rgba(14, 11, 8, 0.55);
+  border-color: rgba(244, 239, 230, 0.85);
+}
+
+.hs-fade__arrow:active { transform: scale(0.94); }
+
+/* navigation hidden variant */
+.hs-fade--no-arrows .hs-fade__arrow { display: none; }
+
+/* ==========================================================================
+   Bottom furniture — segmented progress + rotator control
+   ========================================================================== */
+
+.hs-fade__furniture {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(0.9rem, 2.4svh, 1.6rem) var(--slide-padding);
+  pointer-events: none;
+}
+
+.hs-fade__furniture > * { pointer-events: auto; }
+
+.hs-fade__progress {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.hs-fade__segment {
+  position: relative;
+  width: clamp(2.2rem, 4vw, 3.4rem);
+  height: 1.1rem;                   /* generous hit area */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hs-fade__segment::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  translate: 0 -50%;
+  background: rgba(244, 239, 230, 0.32);
+}
+
+.hs-fade__segment-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  translate: 0 -50%;
+  background: var(--slide-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+
+.hs-fade__segment.is-active .hs-fade__segment-fill { transform: scaleX(1); }
+
+/* when autoplay runs, the active segment fills with the rotation timing */
+.hs-fade[data-autoplay="running"] .hs-fade__segment.is-active .hs-fade__segment-fill {
+  animation: hs-fade-fill var(--slide-autoplay-delay) linear forwards;
+}
+
+@keyframes hs-fade-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.hs-fade__rotator {
+  position: absolute;
+  right: var(--slide-padding);
+  bottom: clamp(0.9rem, 2.4svh, 1.6rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 230, 0.4);
+  background: rgba(14, 11, 8, 0.25);
+  color: var(--slide-ink);
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.hs-fade__rotator:hover { border-color: rgba(244, 239, 230, 0.85); }
+
+.hs-fade__rotator-icon--pause { display: none; }
+.hs-fade__rotator[aria-pressed="true"] .hs-fade__rotator-icon--play { display: none; }
+.hs-fade__rotator[aria-pressed="true"] .hs-fade__rotator-icon--pause { display: block; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .hs-fade__viewport {
+    height: var(--slide-mobile-height);
+    max-height: var(--slide-mobile-height);
+  }
+
+  .hs-fade__content {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    translate: none;
+    max-width: none;
+    text-align: left;
+    padding-bottom: clamp(3.4rem, 9svh, 4.5rem);   /* clear the furniture row */
+  }
+
+  .hs-fade__content,
+  .hs-fade__slide.is-active .hs-fade__content {
+    transform: translateY(0);
+  }
+
+  .hs-fade__actions { justify-content: flex-start; }
+
+  .hs-fade__arrow {
+    /* arrows move out of the image area on small screens: smaller, lower profile */
+    width: 2.3rem;
+    height: 2.3rem;
+    opacity: 0.9;
+  }
+
+  .hs-fade__description { max-width: 34ch; }
+
+  .hs-fade__content {
+    padding-inline: max(var(--slide-padding), 4rem);
+  }
+}
+
+/* very short viewports: compress furniture so nothing clips */
+@media (max-height: 640px) {
+  .hs-fade__description { display: none; }
+  .hs-fade__actions { margin-top: clamp(0.7rem, 2svh, 1.1rem); }
+}
+
+/* ==========================================================================
+   Reduced motion — no zoom, no fill animation, instant crossfades
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-fade__slide,
+  .hs-fade__content,
+  .hs-fade__slide.is-active .hs-fade__img,
+  .hs-fade__btn,
+  .hs-fade__btn--link::after,
+  .hs-fade__btn-arrow,
+  .hs-fade__arrow,
+  .hs-fade__segment-fill {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hs-fade[data-autoplay="running"] .hs-fade__segment.is-active .hs-fade__segment-fill {
+    animation: none !important;
+    transform: scaleX(1);
+  }
+}

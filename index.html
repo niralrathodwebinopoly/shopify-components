@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storefront Component Library Index</title>
+  <meta name="description" content="Unified preview index for sixteen self-contained storefront component prototypes.">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: oklch(0.968 0.012 90);
+      --surface: oklch(0.988 0.006 92);
+      --surface-soft: oklch(0.945 0.014 90);
+      --ink: oklch(0.285 0.018 72);
+      --muted: oklch(0.47 0.022 76);
+      --line: oklch(0.86 0.018 86);
+      --accent: oklch(0.49 0.105 45);
+      --accent-dark: oklch(0.39 0.09 43);
+      --focus: oklch(0.55 0.14 45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 10;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--surface);
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-180%);
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .header-inner,
+    .page-main,
+    .site-footer {
+      width: min(100% - 2rem, 1480px);
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.7rem;
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p {
+      margin-block-start: 0;
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin-block-end: 1rem;
+      font-size: clamp(2.35rem, 1.7rem + 3.2vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+    }
+
+    .lede {
+      max-width: 68ch;
+      margin-block-end: 1.8rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+    }
+
+    .library-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .library-nav a,
+    .component-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .library-nav a {
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--line);
+      background: var(--page);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .library-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .page-main {
+      padding-block: clamp(2rem, 5vw, 4rem);
+    }
+
+    .library-section {
+      margin-block-end: clamp(3rem, 7vw, 5.5rem);
+      scroll-margin-top: 1rem;
+    }
+
+    .library-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-block-end: 1.25rem;
+      border-bottom: 1px solid var(--line);
+      padding-block-end: 1rem;
+    }
+
+    .library-heading h2 {
+      margin-block-end: 0.25rem;
+      font-size: clamp(1.65rem, 1.35rem + 1.3vw, 2.65rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .library-heading p {
+      margin-block-end: 0;
+      color: var(--muted);
+    }
+
+    .component-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .component-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: var(--surface);
+      box-shadow: 0 1rem 2.5rem rgb(39 32 22 / 0.06);
+    }
+
+    .component-card__header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1rem 0.85rem;
+    }
+
+    .component-card h3 {
+      margin-block-end: 0.25rem;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .component-card p {
+      margin-block-end: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .component-badge {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      padding: 0.32rem 0.58rem;
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .preview-frame {
+      display: block;
+      width: 100%;
+      height: clamp(21rem, 42vw, 34rem);
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .component-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem 1rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .component-path {
+      overflow: hidden;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.78rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .component-link {
+      flex: 0 0 auto;
+      padding: 0.45rem 0.78rem;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 0.88rem;
+    }
+
+    .component-link:hover {
+      background: var(--accent-dark);
+    }
+
+    .site-footer {
+      padding-block: 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 760px) {
+      .library-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .preview-frame {
+        height: 24rem;
+      }
+
+      .component-card__footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .component-path {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to component previews</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Shopify prototype workspace</p>
+      <h1>Storefront component previews</h1>
+      <p class="lede">Sixteen dependency-free, self-contained storefront component previews. Each component lives in its own portable folder inside the unified components directory.</p>
+      <nav class="library-nav" aria-label="Component types">
+        <ul>
+          <li><a href="#hero-library">Hero components</a></li>
+          <li><a href="#slideshow-library">Homepage slideshows</a></li>
+          <li><a href="#image-text-library">Image with text</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main-content" tabindex="-1">
+    <section class="library-section" id="hero-library" aria-labelledby="hero-library-title">
+      <div class="library-heading">
+        <div>
+          <h2 id="hero-library-title">Hero and landing components</h2>
+          <p>Five hero banners plus one separate landing composition.</p>
+        </div>
+      </div>
+
+      <ul class="component-list">
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>01 Full-Width Image Hero</h3>
+                <p>Immersive full-bleed photography with configurable alignment and overlay.</p>
+              </div>
+              <span class="component-badge">Hero</span>
+            </header>
+            <iframe class="preview-frame" src="components/full-width-image-hero/index.html" title="Full-Width Image Hero live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/full-width-image-hero/</span>
+              <a class="component-link" href="components/full-width-image-hero/index.html">Open component <span class="visually-hidden">01 Full-Width Image Hero</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>02 Split-Screen Hero</h3>
+                <p>Two-column editorial hero with reversible sides and flexible ratios.</p>
+              </div>
+              <span class="component-badge">Hero</span>
+            </header>
+            <iframe class="preview-frame" src="components/split-screen-hero/index.html" title="Split-Screen Hero live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/split-screen-hero/</span>
+              <a class="component-link" href="components/split-screen-hero/index.html">Open component <span class="visually-hidden">02 Split-Screen Hero</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>03 Hero Video Banner</h3>
+                <p>Native video hero with accessible playback control and poster fallback.</p>
+              </div>
+              <span class="component-badge">Hero</span>
+            </header>
+            <iframe class="preview-frame" src="components/hero-video-banner/index.html" title="Hero Video Banner live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/hero-video-banner/</span>
+              <a class="component-link" href="components/hero-video-banner/index.html">Open component <span class="visually-hidden">03 Hero Video Banner</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>04 Multi-Panel Hero</h3>
+                <p>Static grid composition with asymmetric panels and editorial hover states.</p>
+              </div>
+              <span class="component-badge">Hero</span>
+            </header>
+            <iframe class="preview-frame" src="components/multi-panel-hero/index.html" title="Multi-Panel Hero live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/multi-panel-hero/</span>
+              <a class="component-link" href="components/multi-panel-hero/index.html">Open component <span class="visually-hidden">04 Multi-Panel Hero</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>05 Editorial Hero</h3>
+                <p>Magazine-inspired composition with oversized typography and layered imagery.</p>
+              </div>
+              <span class="component-badge">Hero</span>
+            </header>
+            <iframe class="preview-frame" src="components/editorial-hero/index.html" title="Editorial Hero live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/editorial-hero/</span>
+              <a class="component-link" href="components/editorial-hero/index.html">Open component <span class="visually-hidden">05 Editorial Hero</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>06 CRO Collection Landing</h3>
+                <p>Separate conversion-focused landing composition with hero, collections, proof, and email sections.</p>
+              </div>
+              <span class="component-badge">Landing</span>
+            </header>
+            <iframe class="preview-frame" src="components/cro-collection-landing/index.html" title="CRO Collection Landing live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/cro-collection-landing/</span>
+              <a class="component-link" href="components/cro-collection-landing/index.html">Open component <span class="visually-hidden">06 CRO Collection Landing</span></a>
+            </footer>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="library-section" id="slideshow-library" aria-labelledby="slideshow-library-title">
+      <div class="library-heading">
+        <div>
+          <h2 id="slideshow-library-title">Homepage slideshow components</h2>
+          <p>Five independent slideshow and campaign-story components.</p>
+        </div>
+      </div>
+
+      <ul class="component-list">
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>01 Cinematic Fade</h3>
+                <p>Immersive crossfade slideshow for campaign storytelling.</p>
+              </div>
+              <span class="component-badge">Slideshow</span>
+            </header>
+            <iframe class="preview-frame" src="components/cinematic-fade-slideshow/index.html" title="Cinematic Fade live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/cinematic-fade-slideshow/</span>
+              <a class="component-link" href="components/cinematic-fade-slideshow/index.html">Open component <span class="visually-hidden">01 Cinematic Fade</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>02 Split-Screen Reveal</h3>
+                <p>Editorial split-layout slideshow with strong text and image contrast.</p>
+              </div>
+              <span class="component-badge">Slideshow</span>
+            </header>
+            <iframe class="preview-frame" src="components/split-screen-reveal-slideshow/index.html" title="Split-Screen Reveal live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/split-screen-reveal-slideshow/</span>
+              <a class="component-link" href="components/split-screen-reveal-slideshow/index.html">Open component <span class="visually-hidden">02 Split-Screen Reveal</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>03 Horizontal Peek</h3>
+                <p>High-energy carousel where the next slide remains visible as a teaser.</p>
+              </div>
+              <span class="component-badge">Slideshow</span>
+            </header>
+            <iframe class="preview-frame" src="components/horizontal-peek-slideshow/index.html" title="Horizontal Peek live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/horizontal-peek-slideshow/</span>
+              <a class="component-link" href="components/horizontal-peek-slideshow/index.html">Open component <span class="visually-hidden">03 Horizontal Peek</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>04 Multi-Panel Interactive</h3>
+                <p>Compressed vertical panels for lookbook and collection stories.</p>
+              </div>
+              <span class="component-badge">Slideshow</span>
+            </header>
+            <iframe class="preview-frame" src="components/multi-panel-slideshow/index.html" title="Multi-Panel Interactive live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/multi-panel-slideshow/</span>
+              <a class="component-link" href="components/multi-panel-slideshow/index.html">Open component <span class="visually-hidden">04 Multi-Panel Interactive</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>05 Mixed-Media</h3>
+                <p>Editorial mixed-media sequence combining atmosphere imagery with print-style cards.</p>
+              </div>
+              <span class="component-badge">Slideshow</span>
+            </header>
+            <iframe class="preview-frame" src="components/mixed-media-slideshow/index.html" title="Mixed-Media live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/mixed-media-slideshow/</span>
+              <a class="component-link" href="components/mixed-media-slideshow/index.html">Open component <span class="visually-hidden">05 Mixed-Media</span></a>
+            </footer>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="library-section" id="image-text-library" aria-labelledby="image-text-library-title">
+      <div class="library-heading">
+        <div>
+          <h2 id="image-text-library-title">Image with text components</h2>
+          <p>Five image-and-content ecommerce section patterns.</p>
+        </div>
+      </div>
+
+      <ul class="component-list">
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>01 Editorial Split</h3>
+                <p>Fashion editorial split with configurable ratio, alignment, and image side.</p>
+              </div>
+              <span class="component-badge">Image text</span>
+            </header>
+            <iframe class="preview-frame" src="components/editorial-split/index.html" title="Editorial Split live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/editorial-split/</span>
+              <a class="component-link" href="components/editorial-split/index.html">Open component <span class="visually-hidden">01 Editorial Split</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>02 Overlapping Editorial</h3>
+                <p>Skincare editorial composition with controlled overlap and panel hierarchy.</p>
+              </div>
+              <span class="component-badge">Image text</span>
+            </header>
+            <iframe class="preview-frame" src="components/overlapping-editorial/index.html" title="Overlapping Editorial live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/overlapping-editorial/</span>
+              <a class="component-link" href="components/overlapping-editorial/index.html">Open component <span class="visually-hidden">02 Overlapping Editorial</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>03 Layered Image Collage</h3>
+                <p>Asymmetric three-image collage with resilient content-card layout.</p>
+              </div>
+              <span class="component-badge">Image text</span>
+            </header>
+            <iframe class="preview-frame" src="components/layered-image-collage/index.html" title="Layered Image Collage live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/layered-image-collage/</span>
+              <a class="component-link" href="components/layered-image-collage/index.html">Open component <span class="visually-hidden">03 Layered Image Collage</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>04 Product Benefits Showcase</h3>
+                <p>Icon-led benefits composition with resilient variable item-count layout.</p>
+              </div>
+              <span class="component-badge">Image text</span>
+            </header>
+            <iframe class="preview-frame" src="components/product-benefits-showcase/index.html" title="Product Benefits Showcase live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/product-benefits-showcase/</span>
+              <a class="component-link" href="components/product-benefits-showcase/index.html">Open component <span class="visually-hidden">04 Product Benefits Showcase</span></a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="component-card">
+            <header class="component-card__header">
+              <div>
+                <h3>05 Sticky Scroll Storytelling</h3>
+                <p>Sticky desktop media story with sequential mobile chapters.</p>
+              </div>
+              <span class="component-badge">Image text</span>
+            </header>
+            <iframe class="preview-frame" src="components/sticky-scroll-storytelling/index.html" title="Sticky Scroll Storytelling live preview" loading="lazy"></iframe>
+            <footer class="component-card__footer">
+              <span class="component-path">components/sticky-scroll-storytelling/</span>
+              <a class="component-link" href="components/sticky-scroll-storytelling/index.html">Open component <span class="visually-hidden">05 Sticky Scroll Storytelling</span></a>
+            </footer>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Static prototype previews. Demo copy, imagery, links, product claims, and proof statements are illustrative presentation content. Replace them with merchant-owned source-of-truth content before production or Shopify conversion.</p>
+  </footer>
+</body>
+</html>

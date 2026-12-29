@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERO-05 — Editorial Hero | Standalone Demo</title>
+  <meta name="description" content="Standalone demonstration of the Editorial Hero component.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23231f1c'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Demo page chrome only — NOT part of the component -->
+  <style>
+    /* demo page baseline — the component itself needs nothing here */
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f3efe9; }
+  </style>
+</head>
+<body>
+  <main>
+
+  <!-- ============================================================
+       HERO-05: EDITORIAL HERO — copy from here
+       A magazine-cover composition: masthead, oversized serif headline
+       breaking the grid, cover lines, layered framed photography.
+       ============================================================ -->
+  <section class="hc-editorial" aria-labelledby="hc-editorial-demo-title">
+    <div class="hc-editorial__stage">
+
+      <!-- Masthead -->
+      <div class="hc-editorial__masthead">
+        <span class="hc-editorial__masthead-item">Vol. VII · Autumn 2026</span>
+        <span class="hc-editorial__masthead-brand">Aurelia</span>
+        <span class="hc-editorial__masthead-item hc-editorial__masthead-item--right">Est. 1962</span>
+      </div>
+
+      <!-- Cover lines -->
+      <ul class="hc-editorial__coverlines" role="list">
+        <li class="hc-editorial__coverline">
+          <span class="hc-editorial__coverline-no">024</span>
+          <span class="hc-editorial__coverline-text">The archive edit, twelve heirlooms reissued</span>
+        </li>
+        <li class="hc-editorial__coverline">
+          <span class="hc-editorial__coverline-no">031</span>
+          <span class="hc-editorial__coverline-text">Inside the atelier: hands that set the stones</span>
+        </li>
+        <li class="hc-editorial__coverline">
+          <span class="hc-editorial__coverline-no">046</span>
+          <span class="hc-editorial__coverline-text">A brief history of the crescent motif</span>
+        </li>
+      </ul>
+
+      <!-- Headline -->
+      <h1 class="hc-editorial__heading" id="hc-editorial-demo-title">
+        <span class="hc-editorial__line hc-editorial__line--one">The Art of</span>
+        <span class="hc-editorial__line hc-editorial__line--two">Timeless</span>
+      </h1>
+
+      <!-- Intro + actions -->
+      <div class="hc-editorial__intro">
+        <p class="hc-editorial__description">High jewelry handcrafted in our atelier. Heirlooms for the moments that become memory.</p>
+        <div class="hc-editorial__actions">
+          <a class="hc-editorial__btn hc-editorial__btn--primary" href="#collection">View the Collection</a>
+          <a class="hc-editorial__btn hc-editorial__btn--secondary" href="#atelier">The Atelier</a>
+        </div>
+      </div>
+
+      <!-- Primary figure -->
+      <figure class="hc-editorial__figure hc-editorial__figure--primary">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/editorial-primary-700x1050.webp 700w, assets/editorial-primary-1000x1500.webp 1000w"
+                  sizes="(max-width: 767px) 62vw, 30vw">
+          <img class="hc-editorial__img"
+               src="assets/editorial-primary-700x1050.jpg"
+               srcset="assets/editorial-primary-700x1050.jpg 700w, assets/editorial-primary-1000x1500.jpg 1000w"
+               sizes="(max-width: 767px) 62vw, 30vw"
+               width="700" height="1050"
+               alt="Layered gold necklaces with a faceted crystal pendant and crescent moon charm against warm light"
+               fetchpriority="high" loading="eager" decoding="async">
+        </picture>
+        <figcaption class="hc-editorial__caption">N° 01 · The Crescent Layers</figcaption>
+      </figure>
+
+      <!-- Secondary figure -->
+      <figure class="hc-editorial__figure hc-editorial__figure--secondary">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/editorial-secondary-600x400.webp 600w, assets/editorial-secondary-900x600.webp 900w"
+                  sizes="(max-width: 767px) 44vw, 22vw">
+          <img class="hc-editorial__img"
+               src="assets/editorial-secondary-600x400.jpg"
+               srcset="assets/editorial-secondary-600x400.jpg 600w, assets/editorial-secondary-900x600.jpg 900w"
+               sizes="(max-width: 767px) 44vw, 22vw"
+               width="600" height="400"
+               alt="Diamond ring with a pavé halo resting on a black jewelry box"
+               loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="hc-editorial__caption">N° 02 · The Halo Ring</figcaption>
+      </figure>
+
+      <!-- Pull quote -->
+      <blockquote class="hc-editorial__quote">
+        <p>“Jewelry is the memory we choose to wear.”</p>
+        <cite>Elena Aurelia, founder</cite>
+      </blockquote>
+
+    </div>
+  </section>
+  <!-- ============================================================
+       HERO-05 — copy end (requires style.css)
+       ============================================================ -->
+
+  </main>
+</body>
+</html>

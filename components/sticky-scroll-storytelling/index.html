@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Scroll Storytelling — Image with Text Component</title>
+  <meta name="description" content="Standalone offline prototype preview of the Sticky Scroll Storytelling image-with-text component.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; }
+    .iwt-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .iwt-preview-note {
+      padding: .68rem clamp(1rem, 3vw, 2rem);
+      background: #171813;
+      color: #f4f1e8;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .84rem;
+      line-height: 1.45;
+    }
+    .iwt-preview-note p { max-width: 1100px; margin: 0 auto; }
+    .iwt-preview-note strong { color: #efc98d; }
+  </style>
+</head>
+<body>
+<header class="iwt-preview-note">
+    <p><strong>Prototype preview.</strong> Demo copy, product claims, industry details, imagery, links, and proof statements are fictional presentation content. Replace them with merchant source-of-truth content before production.</p>
+  </header>
+  <main>
+    <h1 class="iwt-visually-hidden">Sticky Scroll Storytelling component preview</h1>
+<!-- PROTOTYPE CONTENT: copy, product claims, industry details, imagery, links, and proof statements are fictional presentation content. Replace with merchant source-of-truth content before production. Missing production proof: [PLACEHOLDER: real review needed]. Missing merchant URLs/facts: [PLACEHOLDER: merchant product or collection URL]. -->
+<section class="iwt-ss" aria-labelledby="iwt-ss-title" data-iwt-ss>
+  <div class="iwt-ss__intro">
+    <p class="iwt-ss__eyebrow">Layer performance story</p>
+    <h2 class="iwt-ss__title" id="iwt-ss-title">Four chapters in the life of a weatherproof layer.</h2>
+  </div>
+
+  <div class="iwt-ss__layout">
+    <div class="iwt-ss__visual" data-iwt-ss-visual>
+      <div class="iwt-ss__media-stack" aria-hidden="true">
+        <figure class="iwt-ss__image is-active" data-iwt-ss-image="chapter-01">
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-ascent-480w.webp 480w, assets/images/chapter-ascent-768w.webp 768w, assets/images/chapter-ascent-1280w.webp 1280w" sizes="50vw">
+            <img src="assets/images/chapter-ascent-768w.jpg" srcset="assets/images/chapter-ascent-480w.jpg 480w, assets/images/chapter-ascent-768w.jpg 768w, assets/images/chapter-ascent-1280w.jpg 1280w" sizes="50vw" width="768" height="960" alt="" fetchpriority="high">
+          </picture>
+        </figure>
+        <figure class="iwt-ss__image" data-iwt-ss-image="chapter-02">
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-stillness-480w.webp 480w, assets/images/chapter-stillness-768w.webp 768w, assets/images/chapter-stillness-1280w.webp 1280w" sizes="50vw">
+            <img src="assets/images/chapter-stillness-768w.jpg" srcset="assets/images/chapter-stillness-480w.jpg 480w, assets/images/chapter-stillness-768w.jpg 768w, assets/images/chapter-stillness-1280w.jpg 1280w" sizes="50vw" width="768" height="960" alt="" loading="lazy" fetchpriority="low">
+          </picture>
+        </figure>
+        <figure class="iwt-ss__image" data-iwt-ss-image="chapter-03">
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-crossing-480w.webp 480w, assets/images/chapter-crossing-768w.webp 768w, assets/images/chapter-crossing-1280w.webp 1280w" sizes="50vw">
+            <img src="assets/images/chapter-crossing-768w.jpg" srcset="assets/images/chapter-crossing-480w.jpg 480w, assets/images/chapter-crossing-768w.jpg 768w, assets/images/chapter-crossing-1280w.jpg 1280w" sizes="50vw" width="768" height="960" alt="" loading="lazy" fetchpriority="low">
+          </picture>
+        </figure>
+        <figure class="iwt-ss__image" data-iwt-ss-image="chapter-04">
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-return-480w.webp 480w, assets/images/chapter-return-768w.webp 768w, assets/images/chapter-return-1280w.webp 1280w" sizes="50vw">
+            <img src="assets/images/chapter-return-768w.jpg" srcset="assets/images/chapter-return-480w.jpg 480w, assets/images/chapter-return-768w.jpg 768w, assets/images/chapter-return-1280w.jpg 1280w" sizes="50vw" width="768" height="960" alt="" loading="lazy" fetchpriority="low">
+          </picture>
+        </figure>
+      </div>
+
+      <nav class="iwt-ss__nav" aria-label="Story chapters">
+        <a href="#iwt-ss-chapter-01" data-iwt-ss-nav="chapter-01" aria-current="location"><span>01</span> Ascent</a>
+        <a href="#iwt-ss-chapter-02" data-iwt-ss-nav="chapter-02"><span>02</span> Stillness</a>
+        <a href="#iwt-ss-chapter-03" data-iwt-ss-nav="chapter-03"><span>03</span> Crossing</a>
+        <a href="#iwt-ss-chapter-04" data-iwt-ss-nav="chapter-04"><span>04</span> Return</a>
+      </nav>
+    </div>
+
+    <div class="iwt-ss__chapters">
+      <article class="iwt-ss__chapter" id="iwt-ss-chapter-01" data-iwt-ss-chapter="chapter-01">
+        <figure class="iwt-ss__mobile-image" data-iwt-ss-mobile-image>
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-ascent-480w.webp 480w, assets/images/chapter-ascent-768w.webp 768w" sizes="100vw">
+            <img src="assets/images/chapter-ascent-768w.jpg" srcset="assets/images/chapter-ascent-480w.jpg 480w, assets/images/chapter-ascent-768w.jpg 768w" sizes="100vw" width="768" height="960" alt="Snow-covered mountain peaks under a bright alpine sky" fetchpriority="high">
+          </picture>
+        </figure>
+        <p class="iwt-ss__number">Chapter 01</p>
+        <h3>The ascent</h3>
+        <p>Windproof face fabric and a helmet-aware hood meet the first cold ridge line, where weather changes faster than the plan.</p>
+        <a class="iwt-ss__link" href="/collections/alpine-shells">Shop alpine shells</a>
+      </article>
+
+      <article class="iwt-ss__chapter" id="iwt-ss-chapter-02" data-iwt-ss-chapter="chapter-02">
+        <figure class="iwt-ss__mobile-image" data-iwt-ss-mobile-image>
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-stillness-480w.webp 480w, assets/images/chapter-stillness-768w.webp 768w" sizes="100vw">
+            <img src="assets/images/chapter-stillness-768w.jpg" srcset="assets/images/chapter-stillness-480w.jpg 480w, assets/images/chapter-stillness-768w.jpg 768w" sizes="100vw" width="768" height="960" alt="Still alpine lake reflecting rose-colored mountains at sunset" loading="lazy">
+          </picture>
+        </figure>
+        <p class="iwt-ss__number">Chapter 02</p>
+        <h3>The stillness</h3>
+        <p>Quiet insulation holds warmth without bulk when the pace slows and the temperature drops after sunset.</p>
+        <a class="iwt-ss__link" href="/collections/insulated-layers">Explore insulated layers</a>
+      </article>
+
+      <article class="iwt-ss__chapter" id="iwt-ss-chapter-03" data-iwt-ss-chapter="chapter-03">
+        <figure class="iwt-ss__mobile-image" data-iwt-ss-mobile-image>
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-crossing-480w.webp 480w, assets/images/chapter-crossing-768w.webp 768w" sizes="100vw">
+            <img src="assets/images/chapter-crossing-768w.jpg" srcset="assets/images/chapter-crossing-480w.jpg 480w, assets/images/chapter-crossing-768w.jpg 768w" sizes="100vw" width="768" height="960" alt="Small boat crossing turquoise water beneath steep mountains" loading="lazy">
+          </picture>
+        </figure>
+        <p class="iwt-ss__number">Chapter 03</p>
+        <h3>The crossing</h3>
+        <p>Sealed seams, water-shedding zips, and packable construction keep the layer ready for crossings that were never on the itinerary.</p>
+        <a class="iwt-ss__link" href="/collections/packable-rainwear">Discover packable rainwear</a>
+      </article>
+
+      <article class="iwt-ss__chapter" id="iwt-ss-chapter-04" data-iwt-ss-chapter="chapter-04">
+        <figure class="iwt-ss__mobile-image" data-iwt-ss-mobile-image>
+          <picture>
+            <source type="image/webp" srcset="assets/images/chapter-return-480w.webp 480w, assets/images/chapter-return-768w.webp 768w" sizes="100vw">
+            <img src="assets/images/chapter-return-768w.jpg" srcset="assets/images/chapter-return-480w.jpg 480w, assets/images/chapter-return-768w.jpg 768w" sizes="100vw" width="768" height="960" alt="Soft sunrise light across a quiet beach and rolling waves" loading="lazy">
+          </picture>
+        </figure>
+        <p class="iwt-ss__number">Chapter 04</p>
+        <h3>The return</h3>
+        <p>Back at sea level, the same piece reads clean and considered — technical where it matters, quiet everywhere else.</p>
+        <a class="iwt-ss__link" href="/collections/expedition-edit">Shop the expedition edit</a>
+      </article>
+    </div>
+  </div>
+</section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

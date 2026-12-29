@@ -1,0 +1,399 @@
+/* ==========================================================================
+   HERO-02 — Split-Screen Hero — "Apothecary Gallery"
+   Prefix: hc-split- | Zero dependencies | Scoped to .hc-split
+   Deep apothecary green panel, gallery-matted photography, ghost numeral,
+   vertical rail typography. Committed color strategy.
+   ========================================================================== */
+
+.hc-split {
+  /* ---- Configuration variables (edit these) ---- */
+  --hero-height: 100vh;
+  --hero-height: 100svh;
+  --hero-mobile-height: 100vh;
+  --hero-mobile-height: 100svh;
+  --hero-header-height: 0px;          /* set to your theme header height in production */
+  --hero-max-width: none;
+  --hero-background: #22352a;         /* deep apothecary green — the committed color */
+  --hero-text-color: #f0ebdd;         /* warm cream */
+  --hero-text-soft: rgba(240, 235, 221, 0.72);
+  --hero-accent: #c9a15c;             /* apothecary brass */
+  --hero-panel-background: #ece5d4;   /* media panel mat color — warm bone */
+  --hero-heading-size: clamp(2.2rem, min(4.6vw, 8svh), 4.4rem);
+  --hero-heading-weight: 400;
+  --hero-description-size: clamp(0.9rem, min(1.15vw, 2.1svh), 1.1rem);
+  --hero-content-width: 30rem;
+  --hero-padding: clamp(1.5rem, min(5vw, 6svh), 5.5rem);
+  --hero-gap: 0rem;
+  --hero-border-radius: 0px;
+  --hero-image-position: 50% 50%;
+  --hero-image-inset: clamp(0.9rem, 2.2vw, 2.5rem);  /* the gallery mat */
+  --hero-button-background: #f0ebdd;
+  --hero-button-color: #22352a;
+  --hero-button-border-radius: 999px;
+  --hero-animation-duration: 0.9s;
+  --hero-font-heading: "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --hero-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---- Structure ---- */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hero-gap);
+  min-height: calc(var(--hero-height) - var(--hero-header-height));
+  max-width: var(--hero-max-width);
+  margin-inline: auto;
+  background: var(--hero-background);
+  color: var(--hero-text-color);
+  font-family: var(--hero-font-body);
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* ---------- Scoped portability hardening ---------- */
+.hc-split,
+.hc-split *,
+.hc-split *::before,
+.hc-split *::after {
+  box-sizing: border-box;
+}
+
+.hc-split :where(h1, h2, h3, h4, p, figure, figcaption, blockquote) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.hc-split :where(a) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hc-split :where(img, video, picture, svg) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hc-split :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---------- Column ratios (first figure = text column) ---------- */
+.hc-split--ratio-50-50 { grid-template-columns: 1fr 1fr; }
+.hc-split--ratio-40-60 { grid-template-columns: 2fr 3fr; }
+.hc-split--ratio-60-40 { grid-template-columns: 3fr 2fr; }
+
+/* ---------- Text column ---------- */
+.hc-split__content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: var(--hero-padding);
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ghost numeral — oversized translucent serial, apothecary-drawer label */
+.hc-split__numeral {
+  position: absolute;
+  top: clamp(0.5rem, 2svh, 2rem);
+  right: clamp(0.75rem, 2vw, 2rem);
+  font-family: var(--hero-font-heading);
+  font-size: clamp(5rem, min(11vw, 22svh), 11rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--hero-text-color);
+  opacity: 0.07;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* vertical rail — the apothecary shelf label */
+.hc-split__rail {
+  position: absolute;
+  left: clamp(0.5rem, 1.2vw, 1.1rem);
+  bottom: clamp(0.9rem, 2.4svh, 1.8rem);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--hero-text-soft);
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hc-split__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 2svh, 1.15rem);
+  max-width: var(--hero-content-width);
+}
+
+.hc-split__eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
+}
+
+.hc-split__heading {
+  margin: 0;
+  font-family: var(--hero-font-heading);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.hc-split__heading em {
+  font-style: italic;
+  color: var(--hero-accent);
+  font-size: 0.62em;
+  letter-spacing: 0;
+}
+
+.hc-split__description {
+  margin: 0;
+  font-size: var(--hero-description-size);
+  line-height: 1.65;
+  max-width: 42ch;
+  color: var(--hero-text-soft);
+}
+
+.hc-split__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: clamp(0.3rem, 1.4svh, 0.9rem);
+}
+
+/* ---------- Buttons ---------- */
+.hc-split__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.hc-split__btn--primary {
+  padding: 0.95em 2em;
+  background: var(--hero-button-background);
+  color: var(--hero-button-color);
+  border-radius: var(--hero-button-border-radius);
+}
+
+.hc-split__btn--primary:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.hc-split__btn--link {
+  position: relative;
+  padding: 0.4em 0;
+  color: var(--hero-text-color);
+}
+
+.hc-split__btn--link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hc-split__btn--link:hover::after {
+  transform: scaleX(1);
+}
+
+.hc-split__btn-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hc-split__btn--link:hover .hc-split__btn-arrow {
+  transform: translateX(4px);
+}
+
+.hc-split__btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Media column: the gallery-matted frame ---------- */
+.hc-split__media {
+  position: relative;
+  min-height: 20rem;
+  padding: var(--hero-image-inset);
+  background: var(--hero-panel-background);
+}
+
+/* absolute positioning breaks the grid row-sizing circularity: the media
+   column contributes zero intrinsic height, so the hero stays exactly one
+   viewport tall instead of growing to the image's natural aspect height */
+.hc-split__picture {
+  position: absolute;
+  inset: var(--hero-image-inset);
+  display: block;
+  box-shadow: 0 1.5rem 3.5rem rgba(20, 28, 22, 0.22);
+}
+
+.hc-split__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-image-position);
+  border-radius: var(--hero-border-radius);
+}
+
+/* ---------- Reverse (image left, text right) ---------- */
+.hc-split--reverse .hc-split__content { order: 2; }
+.hc-split--reverse .hc-split__media   { order: 1; }
+
+/* ---------- Entrance choreography ---------- */
+@keyframes hc-split-fade {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hc-split-mat-in {
+  from { opacity: 0; transform: scale(0.965); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hc-split__eyebrow,
+  .hc-split__heading,
+  .hc-split__description,
+  .hc-split__actions,
+  .hc-split__rail {
+    animation: hc-split-fade var(--hero-animation-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hc-split__heading     { animation-delay: 0.08s; }
+  .hc-split__description { animation-delay: 0.16s; }
+  .hc-split__actions     { animation-delay: 0.24s; }
+  .hc-split__rail        { animation-delay: 0.4s; }
+
+  .hc-split__picture {
+    animation: hc-split-mat-in calc(var(--hero-animation-duration) * 1.3) cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.15s;
+  }
+}
+
+/* ---------- Responsive stacking ---------- */
+@media (max-width: 767px) {
+  .hc-split,
+  .hc-split--ratio-50-50,
+  .hc-split--ratio-40-60,
+  .hc-split--ratio-60-40 {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 2fr) minmax(0, 3fr);
+    min-height: calc(var(--hero-mobile-height) - var(--hero-header-height));
+  }
+
+  /* default mobile order: image first, text second */
+  .hc-split__media    { order: 1; }
+  .hc-split__content  { order: 2; }
+
+  /* opt-out: text first on mobile */
+  .hc-split--mobile-text-first .hc-split__media   { order: 2; }
+  .hc-split--mobile-text-first .hc-split__content { order: 1; }
+
+  .hc-split__media {
+    min-height: 0;
+    padding: clamp(0.7rem, 2.5vw, 1.1rem);
+  }
+
+  .hc-split__picture {
+    inset: clamp(0.7rem, 2.5vw, 1.1rem);
+    box-shadow: 0 0.8rem 2rem rgba(20, 28, 22, 0.2);
+  }
+
+  .hc-split__content {
+    min-height: 0;
+    padding: clamp(0.9rem, 2.6svh, 1.6rem) clamp(1.25rem, 5vw, 2rem) clamp(1rem, 3svh, 2rem);
+  }
+
+  .hc-split__numeral {
+    font-size: clamp(3.5rem, 16vw, 6rem);
+    top: 0.5rem;
+  }
+
+  .hc-split__rail {
+    display: none;
+  }
+
+  .hc-split__description {
+    line-height: 1.5;
+  }
+}
+
+/* ---------- Very short mobile viewports (e.g. 320x568) ----------
+   compress type, spacing and buttons so every CTA stays visible ---------- */
+@media (max-width: 767px) and (max-height: 640px) {
+  .hc-split {
+    --hero-heading-size: clamp(1.55rem, min(7vw, 5.6svh), 2rem);
+    --hero-description-size: 0.82rem;
+  }
+
+  .hc-split__text { gap: clamp(0.35rem, 1.2svh, 0.6rem); }
+
+  .hc-split__content {
+    padding: clamp(0.55rem, 1.8svh, 0.9rem) clamp(1.1rem, 5vw, 1.6rem) clamp(0.65rem, 2svh, 1rem);
+  }
+
+  .hc-split__description { line-height: 1.45; }
+
+  .hc-split__actions { gap: 0.9rem; margin-top: clamp(0.15rem, 0.8svh, 0.4rem); }
+
+  .hc-split__btn { font-size: 0.68rem; }
+
+  .hc-split__btn--primary { padding: 0.65em 1.2em; }
+
+  .hc-split__eyebrow { font-size: 0.6rem; letter-spacing: 0.22em; }
+
+  .hc-split__numeral { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hc-split__btn,
+  .hc-split__btn::after,
+  .hc-split__btn-arrow {
+    transition: none;
+  }
+}

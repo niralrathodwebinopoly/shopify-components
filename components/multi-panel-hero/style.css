@@ -1,0 +1,376 @@
+/* ==========================================================================
+   HERO-04 — Collection Index Hero
+   Prefix: hc-panel- | Zero dependencies | Scoped to .hc-panel
+   A typographic collection index: oversized rows, hover/focus crossfades
+   the preview plate. Vanilla-only, multi-instance safe.
+   ========================================================================== */
+
+.hc-panel {
+  /* ---- Configuration variables (edit these) ---- */
+  --hero-height: 100vh;               /* fallback for older browsers */
+  --hero-height: calc(100svh - var(--hero-header-height, 0px));
+  --hero-mobile-height: 100vh;
+  --hero-mobile-height: calc(100svh - var(--hero-header-height, 0px));
+  --hero-max-width: 100%;
+  --hero-background: #f6f2ea;          /* warm paper */
+  --hero-text-color: #171410;
+  --hero-accent: #b3401f;              /* lacquer red */
+  --hero-hairline: rgba(23, 20, 15, 0.16);
+  --hero-heading-size: clamp(2rem, min(6.2vw, 9.5svh), 4.6rem);
+  --hero-heading-weight: 500;
+  --hero-description-size: 1rem;
+  --hero-padding: clamp(1rem, min(4vw, 5svh), 3.5rem);
+  --hero-gap: clamp(0.5rem, 1vw, 1rem);
+  --hero-image-position: 50% 50%;
+  --hero-animation-duration: 0.6s;
+  --hero-font-heading: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --hero-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --hero-font-serif: Georgia, "Times New Roman", serif;
+
+  /* ---- Structure ---- */
+  position: relative;
+  max-width: var(--hero-max-width);
+  margin-inline: auto;
+  background: var(--hero-background);
+  color: var(--hero-text-color);
+  font-family: var(--hero-font-body);
+  overflow: clip;
+}
+
+.hc-panel *,
+.hc-panel *::before,
+.hc-panel *::after { box-sizing: border-box; }
+
+.hc-panel__visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* ==========================================================================
+   Stage — fills the viewport exactly
+   ========================================================================== */
+
+.hc-panel__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  min-height: var(--hero-height);
+  max-height: var(--hero-height);
+}
+
+/* ==========================================================================
+   Index column — masthead, rows, footer share the height proportionally
+   ========================================================================== */
+
+.hc-panel__index {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--hero-hairline);
+}
+
+.hc-panel__masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.8rem, 2.2svh, 1.6rem) var(--hero-padding) clamp(0.6rem, 1.6svh, 1.1rem);
+  border-bottom: 1px solid var(--hero-hairline);
+}
+
+.hc-panel__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: clamp(0.62rem, 0.8vw, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.hc-panel__eyebrow-rule {
+  width: clamp(1.4rem, 3vw, 2.6rem);
+  height: 2px;
+  background: var(--hero-accent);
+}
+
+.hc-panel__season {
+  margin: 0;
+  font-size: clamp(0.6rem, 0.75vw, 0.72rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+/* ---- Rows: share remaining height evenly ---- */
+
+.hc-panel__rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-panel__row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  border-bottom: 1px solid var(--hero-hairline);
+}
+
+.hc-panel__row:last-child { border-bottom: 0; }
+
+.hc-panel__link {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.8rem);
+  padding: clamp(0.5rem, 1.6svh, 1.2rem) var(--hero-padding);
+  color: inherit;
+  text-decoration: none;
+  isolation: isolate;
+  transition: color 0.35s ease;
+}
+
+/* hover wash — slides up behind the type */
+.hc-panel__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-text-color);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hc-panel__link:hover,
+.hc-panel__link:focus-visible { color: var(--hero-background); }
+
+.hc-panel__link:hover::before,
+.hc-panel__link:focus-visible::before { transform: scaleY(1); }
+
+.hc-panel__link:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: -2px;
+}
+
+.hc-panel__numeral {
+  font-family: var(--hero-font-serif);
+  font-style: italic;
+  font-size: clamp(0.9rem, min(1.6vw, 2.4svh), 1.3rem);
+  opacity: 0.5;
+  min-width: 1.8em;
+  transition: opacity 0.35s ease;
+}
+
+.hc-panel__link:hover .hc-panel__numeral,
+.hc-panel__link:focus-visible .hc-panel__numeral { opacity: 0.9; }
+
+.hc-panel__name {
+  font-family: var(--hero-font-heading);
+  font-size: var(--hero-heading-size);
+  font-weight: var(--hero-heading-weight);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-transform: lowercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hc-panel__link:hover .hc-panel__name,
+.hc-panel__link:focus-visible .hc-panel__name {
+  transform: translateX(clamp(0.4rem, 1vw, 0.9rem));
+}
+
+.hc-panel__meta {
+  margin-left: auto;
+  font-size: clamp(0.6rem, 0.78vw, 0.75rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  white-space: nowrap;
+  transition: opacity 0.35s ease;
+}
+
+.hc-panel__arrow {
+  font-size: clamp(1rem, min(2vw, 3svh), 1.6rem);
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(-0.5em);
+  transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hc-panel__link:hover .hc-panel__arrow,
+.hc-panel__link:focus-visible .hc-panel__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* thumb is mobile-only; hidden on desktop */
+.hc-panel__thumb { display: none; }
+
+/* ---- Index footer ---- */
+
+.hc-panel__indexfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.55rem, 1.5svh, 1rem) var(--hero-padding);
+  border-top: 1px solid var(--hero-hairline);
+  font-size: clamp(0.58rem, 0.72vw, 0.7rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Preview column — stacked plates, crossfade on row activation
+   ========================================================================== */
+
+.hc-panel__preview {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hc-panel__plate {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity var(--hero-animation-duration) ease;
+}
+
+.hc-panel__plate.is-active { opacity: 1; }
+
+.hc-panel__plate picture,
+.hc-panel__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hc-panel__plate img {
+  object-fit: cover;
+  object-position: var(--hero-image-position);
+  transform: scale(1.06);
+  transition: transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hc-panel__plate.is-active img { transform: scale(1); }
+
+.hc-panel__preview-caption {
+  position: absolute;
+  left: var(--hero-padding);
+  bottom: clamp(0.8rem, 2.2svh, 1.6rem);
+  z-index: 2;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: rgba(23, 20, 15, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #f6f2ea;
+  font-size: clamp(0.6rem, 0.75vw, 0.72rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Short viewports — compress furniture before anything clips
+   ========================================================================== */
+
+@media (max-height: 720px) {
+  .hc-panel__masthead { padding-block: clamp(0.5rem, 1.4svh, 0.9rem) clamp(0.4rem, 1svh, 0.7rem); }
+  .hc-panel__indexfoot { padding-block: clamp(0.35rem, 1svh, 0.6rem); }
+}
+
+@media (max-height: 580px) {
+  .hc-panel__indexfoot { display: none; }
+}
+
+/* ==========================================================================
+   Mobile — single column: rows with inline thumbs, preview hidden
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .hc-panel__stage {
+    grid-template-columns: 1fr;
+    min-height: var(--hero-mobile-height);
+    max-height: var(--hero-mobile-height);
+  }
+
+  .hc-panel__index { border-right: 0; }
+
+  .hc-panel__preview { display: none; }
+
+  .hc-panel__thumb {
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(2.9rem, 15vw, 4.2rem);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .hc-panel__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hc-panel__name {
+    font-size: clamp(1.55rem, min(9vw, 6svh), 2.6rem);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+
+  .hc-panel__meta { display: none; }
+
+  .hc-panel__arrow {
+    margin-left: auto;
+    opacity: 1;
+    transform: none;
+    color: var(--hero-accent);
+  }
+
+  /* inversion wash is distracting on touch — arrow + shift carry the state */
+  .hc-panel__link:hover { color: inherit; }
+  .hc-panel__link:hover::before { transform: scaleY(0); }
+  .hc-panel__link:focus-visible { color: var(--hero-background); }
+  .hc-panel__link:focus-visible::before { transform: scaleY(1); }
+  .hc-panel__link:hover .hc-panel__name { transform: none; }
+}
+
+/* ==========================================================================
+   Reduced motion — every motion affordance collapses
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-panel__link,
+  .hc-panel__link::before,
+  .hc-panel__name,
+  .hc-panel__arrow,
+  .hc-panel__numeral,
+  .hc-panel__meta,
+  .hc-panel__plate,
+  .hc-panel__plate img {
+    transition-duration: 0.01ms !important;
+  }
+
+  .hc-panel__plate img { transform: none; }
+  .hc-panel__link:hover .hc-panel__name,
+  .hc-panel__link:focus-visible .hc-panel__name { transform: none; }
+}

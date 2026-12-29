@@ -1,0 +1,495 @@
+/* ==========================================================================
+   COMPONENT 04 — Multi-Panel Interactive Slideshow
+   Prefix: hs-panelshow- | Zero dependencies | Scoped to .hs-panelshow
+   Expanding accordion-style expedition panels. The active story opens while
+   compressed panels remain visible as direct navigation. Optional autoplay
+   is off by default.
+   ========================================================================== */
+
+.hs-panelshow {
+  /* ---- Configuration variables (edit these) ---- */
+  --slide-height: clamp(30rem, 80svh, 46rem);
+  --slide-mobile-height: clamp(28rem, 76svh, 40rem);
+  --slide-transition: 0.72s;
+  --slide-autoplay-delay: 6s;
+  --slide-max-width: 100%;
+  --slide-background: #101613;
+  --slide-panel-gap: 2px;
+  --slide-active-grow: 3.15;
+  --slide-inactive-grow: 0.72;
+  --slide-ink: #f7f2e7;
+  --slide-ink-soft: rgba(247, 242, 231, 0.78);
+  --slide-control-bg: #17211c;
+  --slide-heading-size: clamp(1.9rem, min(4.4vw, 6.5svh), 4.2rem);
+  --slide-heading-weight: 430;
+  --slide-description-size: clamp(0.88rem, min(1.05vw, 1.7svh), 1rem);
+  --slide-padding: clamp(1.15rem, min(3.2vw, 4.8svh), 3rem);
+  --slide-content-width: 32rem;
+  --slide-button-radius: 999px;
+  --slide-font-heading: Georgia, "Times New Roman", serif;
+  --slide-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: relative;
+  max-width: var(--slide-max-width);
+  margin-inline: auto;
+  color: var(--slide-ink);
+  font-family: var(--slide-font-body);
+  background: var(--slide-background);
+  overflow: clip;
+}
+
+.hs-panelshow *,
+.hs-panelshow *::before,
+.hs-panelshow *::after { box-sizing: border-box; }
+
+.hs-panelshow :where(h1, h2, h3, p, figure) { margin: 0; }
+.hs-panelshow :where(img) { border: 0; display: block; max-width: 100%; }
+.hs-panelshow :where(a) { text-decoration: none; color: inherit; }
+.hs-panelshow :where(button) { font-family: inherit; }
+
+.hs-panelshow__visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* ==========================================================================
+   Panel stage — one continuous flex composition
+   ========================================================================== */
+
+.hs-panelshow__stage {
+  display: flex;
+  height: var(--slide-height);
+  max-height: var(--slide-height);
+  gap: var(--slide-panel-gap);
+  background: var(--slide-panel-gap);
+  overflow: hidden;
+}
+
+.hs-panelshow__slide {
+  position: relative;
+  flex: var(--slide-inactive-grow) 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  transition: flex-grow var(--slide-transition) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hs-panelshow__slide.is-active {
+  flex-grow: var(--slide-active-grow);
+}
+
+/* inactive panels recede behind a deep green veil */
+.hs-panelshow__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(9, 18, 13, 0.28), rgba(9, 18, 13, 0.68));
+  opacity: 1;
+  transition: opacity calc(var(--slide-transition) * 0.75) ease;
+  pointer-events: none;
+}
+
+.hs-panelshow__slide.is-active::after { opacity: 0; }
+
+.hs-panelshow__picture,
+.hs-panelshow__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hs-panelshow__img {
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: scale(1.04);
+  transition: transform calc(var(--slide-transition) * 1.7) cubic-bezier(0.22, 0.61, 0.36, 1),
+              filter var(--slide-transition) ease;
+  filter: saturate(0.78) contrast(0.95);
+}
+
+.hs-panelshow__slide.is-active .hs-panelshow__img {
+  transform: scale(1);
+  filter: saturate(1) contrast(1);
+}
+
+.hs-panelshow__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(6, 12, 9, 0.78) 0%, rgba(6, 12, 9, 0.22) 42%, rgba(6, 12, 9, 0) 68%),
+    linear-gradient(to bottom, rgba(6, 12, 9, 0.34) 0%, rgba(6, 12, 9, 0) 34%);
+}
+
+/* ==========================================================================
+   Panel activation button — compressed panels are large, obvious targets
+   ========================================================================== */
+
+.hs-panelshow__paneltab {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f7f2e7;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hs-panelshow__paneltab-label {
+  display: inline-block;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(247, 242, 231, 0.34);
+  border-radius: 999px;
+  background: rgba(9, 18, 13, 0.38);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  font-size: clamp(0.62rem, 0.8vw, 0.74rem);
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.hs-panelshow__slide.is-active .hs-panelshow__paneltab {
+  inset: clamp(0.75rem, 1.6vw, 1.2rem) auto auto clamp(0.75rem, 1.6vw, 1.2rem);
+  width: auto;
+  height: auto;
+  cursor: default;
+}
+
+.hs-panelshow__slide.is-active .hs-panelshow__paneltab-label {
+  writing-mode: horizontal-tb;
+  transform: none;
+  border-color: transparent;
+  background: var(--panel-accent, #e9b949);
+  color: #101613;
+}
+
+.hs-panelshow__paneltab:hover .hs-panelshow__paneltab-label {
+  border-color: rgba(247, 242, 231, 0.78);
+  background: rgba(9, 18, 13, 0.62);
+}
+
+.hs-panelshow__slide.is-active .hs-panelshow__paneltab:hover .hs-panelshow__paneltab-label {
+  background: var(--panel-accent, #e9b949);
+  color: #101613;
+}
+
+/* ==========================================================================
+   Content — only the expanded panel exposes its story and actions
+   ========================================================================== */
+
+.hs-panelshow__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  max-width: var(--slide-content-width);
+  padding: var(--slide-padding);
+  color: var(--panel-ink, var(--slide-ink));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.2rem);
+  transition: opacity 0.48s ease, transform 0.58s cubic-bezier(0.22, 0.61, 0.36, 1),
+              visibility 0s linear 0.58s;
+}
+
+.hs-panelshow__slide.is-active .hs-panelshow__content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.58s ease 0.18s, transform 0.64s cubic-bezier(0.22, 0.61, 0.36, 1) 0.18s;
+}
+
+.hs-panelshow__eyebrow {
+  margin: 0 0 clamp(0.45rem, 1.2svh, 0.8rem);
+  font-size: clamp(0.6rem, 0.78vw, 0.72rem);
+  font-weight: 680;
+  letter-spacing: 0.27em;
+  text-transform: uppercase;
+  color: var(--panel-accent, #e9b949);
+}
+
+.hs-panelshow__heading {
+  margin: 0;
+  font-family: var(--slide-font-heading);
+  font-size: var(--slide-heading-size);
+  font-weight: var(--slide-heading-weight);
+  line-height: 0.98;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.hs-panelshow__description {
+  margin: clamp(0.65rem, 1.6svh, 1rem) 0 0;
+  max-width: 40ch;
+  font-size: var(--slide-description-size);
+  line-height: 1.58;
+  color: var(--slide-ink-soft);
+}
+
+.hs-panelshow__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.8rem, 1.8vw, 1.35rem);
+  margin-top: clamp(1rem, 2.4svh, 1.5rem);
+}
+
+.hs-panelshow__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  font-size: clamp(0.66rem, 0.8vw, 0.75rem);
+  font-weight: 680;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.hs-panelshow__btn--primary {
+  padding: 0.95em 1.75em;
+  border-radius: var(--slide-button-radius);
+  background: var(--panel-accent, #e9b949);
+  color: #101613;
+}
+
+.hs-panelshow__btn--primary:hover {
+  background: #f7f2e7;
+  transform: translateY(-1px);
+}
+
+.hs-panelshow__btn--link {
+  position: relative;
+  padding: 0.4em 0;
+  color: var(--panel-ink, var(--slide-ink));
+}
+
+.hs-panelshow__btn--link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.32s ease;
+}
+
+.hs-panelshow__btn--link:hover::after { transform: scaleX(1); }
+.hs-panelshow__btn-arrow { transition: transform 0.25s ease; }
+.hs-panelshow__btn--link:hover .hs-panelshow__btn-arrow { transform: translateX(4px); }
+.hs-panelshow__btn:active { transform: translateY(1px); }
+
+.hs-panelshow__btn:focus-visible,
+.hs-panelshow__ctrl:focus-visible,
+.hs-panelshow__dot:focus-visible,
+.hs-panelshow__rotator:focus-visible,
+.hs-panelshow__paneltab:focus-visible {
+  outline: 2px solid #e9b949;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Controls — quiet instrument row beneath the composition
+   ========================================================================== */
+
+.hs-panelshow__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 1.5vw, 1rem);
+  padding: clamp(0.65rem, 1.6svh, 1rem) 1rem;
+  background: var(--slide-control-bg);
+  border-top: 1px solid rgba(247, 242, 231, 0.08);
+}
+
+.hs-panelshow__ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.4rem, 2.8vw, 2.8rem);
+  height: clamp(2.4rem, 2.8vw, 2.8rem);
+  border: 1px solid rgba(247, 242, 231, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #f7f2e7;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  touch-action: manipulation;
+}
+
+.hs-panelshow__ctrl:hover {
+  background: rgba(247, 242, 231, 0.1);
+  border-color: rgba(247, 242, 231, 0.55);
+}
+
+.hs-panelshow__ctrl:active { transform: scale(0.94); }
+
+.hs-panelshow__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-inline: 0.3rem;
+}
+
+.hs-panelshow__dot {
+  position: relative;
+  width: 1.8rem;
+  height: 0.28rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(247, 242, 231, 0.26);
+  cursor: pointer;
+  transition: background-color 0.25s ease, width 0.25s ease;
+  touch-action: manipulation;
+}
+
+.hs-panelshow__dot::before {
+  content: "";
+  position: absolute;
+  inset: -0.55rem;
+}
+
+.hs-panelshow__dot.is-active {
+  width: 3.2rem;
+  background: #e9b949;
+}
+
+.hs-panelshow__rotator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(247, 242, 231, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #f7f2e7;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.hs-panelshow__rotator:hover { border-color: rgba(247, 242, 231, 0.62); }
+.hs-panelshow__rotator-pause { display: none; }
+.hs-panelshow__rotator[aria-pressed="true"] .hs-panelshow__rotator-play { display: none; }
+.hs-panelshow__rotator[aria-pressed="true"] .hs-panelshow__rotator-pause { display: block; }
+
+.hs-panelshow--no-controls .hs-panelshow__controls { display: none; }
+
+/* ==========================================================================
+   Responsive — horizontal accordion becomes a vertical expedition stack
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .hs-panelshow__stage {
+    flex-direction: column;
+    height: var(--slide-mobile-height);
+    max-height: var(--slide-mobile-height);
+  }
+
+  .hs-panelshow__slide {
+    flex-grow: 0.62;
+  }
+
+  .hs-panelshow__slide.is-active {
+    flex-grow: 4.5;
+  }
+
+  .hs-panelshow__paneltab-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .hs-panelshow__paneltab {
+    justify-content: flex-start;
+    padding-left: clamp(0.75rem, 4vw, 1.2rem);
+  }
+
+  .hs-panelshow__content {
+    padding: clamp(1rem, 4.6vw, 1.45rem);
+  }
+
+  .hs-panelshow__heading {
+    font-size: clamp(1.75rem, min(9vw, 5.7svh), 2.7rem);
+  }
+
+  .hs-panelshow__description {
+    max-width: 34ch;
+    font-size: clamp(0.82rem, 3.3vw, 0.92rem);
+  }
+
+  .hs-panelshow__controls {
+    gap: 0.55rem;
+    padding-inline: 0.5rem;
+  }
+
+  .hs-panelshow__dot {
+    width: 1.25rem;
+  }
+
+  .hs-panelshow__dot.is-active {
+    width: 2.2rem;
+  }
+}
+
+@media (max-height: 620px) {
+  .hs-panelshow__description {
+    display: none;
+  }
+
+  .hs-panelshow__actions {
+    margin-top: 0.85rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hs-panelshow__btn--link {
+    display: none;
+  }
+
+  .hs-panelshow__rotator {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion — expansion and image settling become instant
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-panelshow__slide,
+  .hs-panelshow__img,
+  .hs-panelshow__slide::after,
+  .hs-panelshow__content,
+  .hs-panelshow__btn,
+  .hs-panelshow__dot,
+  .hs-panelshow__ctrl {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

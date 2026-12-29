@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizontal Peek — Standalone Preview</title>
+  <meta name="description" content="Standalone preview of the Horizontal Peek slideshow component.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* preview baseline only — the component itself needs nothing here */
+    body { margin: 0; }
+    .preview-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="preview-visually-hidden">Horizontal Peek component preview</h1>
+
+<!-- ==========================================================================
+     HORIZONTAL PEEK SLIDESHOW — copy everything inside this file.
+     Requires style.css (and script.js for interactivity).
+     Configure slide width/gap via --slide-width / --slide-gap on the root.
+     ========================================================================== -->
+<section class="hs-peek" data-hs-peek aria-roledescription="carousel" aria-label="Training campaigns">
+  <div class="hs-peek__frame">
+    <div class="hs-peek__track" data-hs-peek-track>
+
+      <article class="hs-peek__slide is-active" data-hs-peek-slide role="group" aria-roledescription="slide" aria-label="1 of 3">
+        <picture class="hs-peek__picture">
+          <source type="image/webp"
+                  srcset="assets/images/strength-banner-700x500.webp 700w, assets/images/strength-banner-1000x714.webp 1000w, assets/images/strength-banner-1400x1000.webp 1400w"
+                  sizes="(max-width: 767px) 86vw, 68vw">
+          <img class="hs-peek__img"
+               src="assets/images/strength-banner-1000x714.jpg"
+               srcset="assets/images/strength-banner-700x500.jpg 700w, assets/images/strength-banner-1000x714.jpg 1000w, assets/images/strength-banner-1400x1000.jpg 1400w"
+               sizes="(max-width: 767px) 86vw, 68vw"
+               width="1000" height="714"
+               alt="Athlete pulling a heavy barbell from the floor in a dark gym"
+               fetchpriority="high" loading="eager" decoding="async">
+        </picture>
+        <div class="hs-peek__scrim" aria-hidden="true"></div>
+        <div class="hs-peek__content">
+          <p class="hs-peek__eyebrow">Strength Series</p>
+          <h2 class="hs-peek__heading">Built Under the Bar</h2>
+          <a class="hs-peek__cta" href="#strength-series"><span>Shop Strength</span><span class="hs-peek__cta-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="hs-peek__slide" data-hs-peek-slide role="group" aria-roledescription="slide" aria-label="2 of 3">
+        <picture class="hs-peek__picture">
+          <source type="image/webp"
+                  srcset="assets/images/form-banner-700x500.webp 700w, assets/images/form-banner-1000x714.webp 1000w, assets/images/form-banner-1400x1000.webp 1400w"
+                  sizes="(max-width: 767px) 86vw, 68vw">
+          <img class="hs-peek__img"
+               src="assets/images/form-banner-1000x714.jpg"
+               srcset="assets/images/form-banner-700x500.jpg 700w, assets/images/form-banner-1000x714.jpg 1000w, assets/images/form-banner-1400x1000.jpg 1400w"
+               sizes="(max-width: 767px) 86vw, 68vw"
+               width="1000" height="714"
+               alt="Athlete in scarlet leggings holding a core position in a bright studio"
+               loading="lazy" decoding="async">
+        </picture>
+        <div class="hs-peek__scrim" aria-hidden="true"></div>
+        <div class="hs-peek__content">
+          <p class="hs-peek__eyebrow">Form First</p>
+          <h2 class="hs-peek__heading">Core Before Everything</h2>
+          <a class="hs-peek__cta" href="#form-first"><span>Shop Training</span><span class="hs-peek__cta-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="hs-peek__slide" data-hs-peek-slide role="group" aria-roledescription="slide" aria-label="3 of 3">
+        <picture class="hs-peek__picture">
+          <source type="image/webp"
+                  srcset="assets/images/studio-banner-700x500.webp 700w, assets/images/studio-banner-1000x714.webp 1000w, assets/images/studio-banner-1400x1000.webp 1400w"
+                  sizes="(max-width: 767px) 86vw, 68vw">
+          <img class="hs-peek__img"
+               src="assets/images/studio-banner-1000x714.jpg"
+               srcset="assets/images/studio-banner-700x500.jpg 700w, assets/images/studio-banner-1000x714.jpg 1000w, assets/images/studio-banner-1400x1000.jpg 1400w"
+               sizes="(max-width: 767px) 86vw, 68vw"
+               width="1000" height="714"
+               alt="Group class mid-session in a sunlit industrial studio"
+               loading="lazy" decoding="async">
+        </picture>
+        <div class="hs-peek__scrim" aria-hidden="true"></div>
+        <div class="hs-peek__content">
+          <p class="hs-peek__eyebrow">Studio Sessions</p>
+          <h2 class="hs-peek__heading">Stronger in Numbers</h2>
+          <a class="hs-peek__cta" href="#studio-sessions"><span>Shop the Collection</span><span class="hs-peek__cta-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- floating controls -->
+  <div class="hs-peek__controls">
+    <button class="hs-peek__ctrl" type="button" data-hs-peek-prev aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hs-peek__dots" role="tablist" aria-label="Choose slide">
+      <button class="hs-peek__dot is-active" type="button" data-hs-peek-goto="0" role="tab" aria-selected="true" aria-label="Slide 1: Built Under the Bar"></button>
+      <button class="hs-peek__dot" type="button" data-hs-peek-goto="1" role="tab" aria-selected="false" aria-label="Slide 2: Core Before Everything"></button>
+      <button class="hs-peek__dot" type="button" data-hs-peek-goto="2" role="tab" aria-selected="false" aria-label="Slide 3: Stronger in Numbers"></button>
+    </div>
+    <button class="hs-peek__ctrl" type="button" data-hs-peek-next aria-label="Next slide">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m8.5 4.5 7.5 7.5-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="hs-peek__rotator" type="button" data-hs-peek-rotator aria-pressed="false" aria-label="Start autoplay">
+      <svg class="hs-peek__rotator-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.86l10.2-6.5a1 1 0 0 0 0-1.72L9.52 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>
+      <svg class="hs-peek__rotator-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <p class="hs-peek__visually-hidden" data-hs-peek-live aria-live="polite"></p>
+</section>
+
+  <script src="script.js" defer></script>
+  </main>
+</body>
+</html>

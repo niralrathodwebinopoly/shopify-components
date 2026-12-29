@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Split — Image with Text Component</title>
+  <meta name="description" content="Standalone offline prototype preview of the Editorial Split image-with-text component.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; }
+    .iwt-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .iwt-preview-note {
+      padding: .68rem clamp(1rem, 3vw, 2rem);
+      background: #171813;
+      color: #f4f1e8;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .84rem;
+      line-height: 1.45;
+    }
+    .iwt-preview-note p { max-width: 1100px; margin: 0 auto; }
+    .iwt-preview-note strong { color: #efc98d; }
+  </style>
+</head>
+<body>
+<header class="iwt-preview-note">
+    <p><strong>Prototype preview.</strong> Demo copy, product claims, industry details, imagery, links, and proof statements are fictional presentation content. Replace them with merchant source-of-truth content before production.</p>
+  </header>
+  <main>
+    <h1 class="iwt-visually-hidden">Editorial Split component preview</h1>
+<!-- PROTOTYPE CONTENT: copy, product claims, industry details, imagery, links, and proof statements are fictional presentation content. Replace with merchant source-of-truth content before production. Missing production proof: [PLACEHOLDER: real review needed]. Missing merchant URLs/facts: [PLACEHOLDER: merchant product or collection URL]. -->
+<section class="iwt-es iwt-es--image-left iwt-es--ratio-50-50 iwt-es--align-start" aria-labelledby="iwt-es-heading">
+  <div class="iwt-es__inner">
+    <figure class="iwt-es__media">
+      <picture>
+        <source media="(max-width: 767px)" type="image/webp" srcset="assets/images/atelier-mobile-480w.webp 480w, assets/images/atelier-mobile-768w.webp 768w, assets/images/atelier-mobile-1280w.webp 1280w" sizes="100vw">
+        <source media="(max-width: 767px)" type="image/jpeg" srcset="assets/images/atelier-mobile-480w.jpg 480w, assets/images/atelier-mobile-768w.jpg 768w, assets/images/atelier-mobile-1280w.jpg 1280w" sizes="100vw">
+        <source type="image/webp" srcset="assets/images/atelier-desktop-480w.webp 480w, assets/images/atelier-desktop-768w.webp 768w, assets/images/atelier-desktop-1280w.webp 1280w, assets/images/atelier-desktop-1920w.webp 1920w" sizes="(min-width: 1024px) 50vw, 100vw">
+        <img src="assets/images/atelier-desktop-1280w.jpg" srcset="assets/images/atelier-desktop-480w.jpg 480w, assets/images/atelier-desktop-768w.jpg 768w, assets/images/atelier-desktop-1280w.jpg 1280w, assets/images/atelier-desktop-1920w.jpg 1920w" sizes="(min-width: 1024px) 50vw, 100vw" width="1280" height="1600" alt="Model in a tailored teal jumpsuit against a deep studio backdrop" fetchpriority="high">
+      </picture>
+    </figure>
+
+    <div class="iwt-es__content">
+      <p class="iwt-es__eyebrow">Fit and fabric story</p>
+      <h2 class="iwt-es__heading" id="iwt-es-heading">Tailored pieces with a life beyond the season.</h2>
+      <p class="iwt-es__description">Sculptural essentials cut for movement, longevity, and quiet confidence — designed to move between work, travel, and evening without losing their shape or intent.</p>
+      <div class="iwt-es__actions">
+        <a class="iwt-es__button iwt-es__button--primary" href="/collections/new-arrivals">Shop new arrivals</a>
+        <a class="iwt-es__button iwt-es__button--secondary" href="/pages/atelier">Explore the atelier</a>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+</body>
+</html>

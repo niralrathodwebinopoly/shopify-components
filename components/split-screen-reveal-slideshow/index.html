@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split-Screen Reveal — Standalone Preview</title>
+  <meta name="description" content="Standalone preview of the Split-Screen Reveal slideshow component.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* preview baseline only — the component itself needs nothing here */
+    body { margin: 0; }
+    .preview-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="preview-visually-hidden">Split-Screen Reveal component preview</h1>
+
+<!-- ==========================================================================
+     SPLIT-SCREEN REVEAL SLIDESHOW — copy everything inside this file.
+     Requires style.css (and script.js for interactivity).
+     Flip sides with hs-split--reverse on the root section.
+     Slide panel colors: edit the --panel-bg custom property per slide.
+     ========================================================================== -->
+<section class="hs-split" data-hs-split aria-roledescription="carousel" aria-label="Beauty ritual campaigns">
+  <div class="hs-split__stage">
+
+    <!-- ============ content column ============ -->
+    <div class="hs-split__contentcol">
+
+      <article class="hs-split__pane is-active" data-hs-split-slide role="group" aria-roledescription="slide" aria-label="1 of 3" style="--panel-bg: #e9e2d5; --panel-ink: #2c2620; --panel-accent: #8a5a2e;">
+        <div class="hs-split__pane-inner">
+          <p class="hs-split__eyebrow">The Ritual · N° 01</p>
+          <h2 class="hs-split__heading">Slow Beauty,<br><em>Done Properly</em></h2>
+          <p class="hs-split__description">Clay, steam and ten unhurried minutes. The weekly mask treatment your skin has been asking for.</p>
+          <div class="hs-split__actions">
+            <a class="hs-split__btn hs-split__btn--primary" href="#the-ritual"><span>Shop the Ritual</span></a>
+            <a class="hs-split__btn hs-split__btn--link" href="#ritual-guide"><span>The Method</span><span class="hs-split__arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hs-split__pane" data-hs-split-slide role="group" aria-roledescription="slide" aria-label="2 of 3" style="--panel-bg: #31413a; --panel-ink: #f0ece2; --panel-accent: #d3a265;" hidden>
+        <div class="hs-split__pane-inner">
+          <p class="hs-split__eyebrow">The Color Edit · N° 02</p>
+          <h2 class="hs-split__heading">Pigment<br><em>With Purpose</em></h2>
+          <p class="hs-split__description">Lip color that behaves like skincare. Buildable pigment, botanical butters, zero compromise.</p>
+          <div class="hs-split__actions">
+            <a class="hs-split__btn hs-split__btn--primary" href="#color-edit"><span>Shop Lip Color</span></a>
+            <a class="hs-split__btn hs-split__btn--link" href="#shades"><span>All Shades</span><span class="hs-split__arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hs-split__pane" data-hs-split-slide role="group" aria-roledescription="slide" aria-label="3 of 3" style="--panel-bg: #c97e5a; --panel-ink: #2c1c14; --panel-accent: #fdf3e7;" hidden>
+        <div class="hs-split__pane-inner">
+          <p class="hs-split__eyebrow">The Atelier · N° 03</p>
+          <h2 class="hs-split__heading">Tools of<br><em>the Trade</em></h2>
+          <p class="hs-split__description">Brushes, palettes and pigments arranged the way professionals work. Everything within reach.</p>
+          <div class="hs-split__actions">
+            <a class="hs-split__btn hs-split__btn--primary" href="#atelier-tools"><span>Shop Tools</span></a>
+            <a class="hs-split__btn hs-split__btn--link" href="#pro-edit"><span>The Pro Edit</span><span class="hs-split__arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- navigation cluster lives in the content column -->
+      <div class="hs-split__nav">
+        <div class="hs-split__digits" role="tablist" aria-label="Choose slide">
+                <button class="hs-split__digit is-active" type="button" data-hs-split-goto="0" role="tab" aria-selected="true" aria-label="Slide 1: Slow Beauty, Done Properly">01</button>
+                <button class="hs-split__digit" type="button" data-hs-split-goto="1" role="tab" aria-selected="false" aria-label="Slide 2: Pigment With Purpose">02</button>
+                <button class="hs-split__digit" type="button" data-hs-split-goto="2" role="tab" aria-selected="false" aria-label="Slide 3: Tools of the Trade">03</button>
+              </div>
+        <div class="hs-split__arrows">
+          <button class="hs-split__arrowbtn" type="button" data-hs-split-prev aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="hs-split__arrowbtn" type="button" data-hs-split-next aria-label="Next slide">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <button class="hs-split__rotator" type="button" data-hs-split-rotator aria-pressed="false" aria-label="Start autoplay">
+          <svg class="hs-split__rotator-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.86l10.2-6.5a1 1 0 0 0 0-1.72L9.52 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>
+          <svg class="hs-split__rotator-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ image column ============ -->
+    <div class="hs-split__imagecol">
+      <figure class="hs-split__plate is-active" data-hs-split-plate>
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/images/ritual-panel-500x625.webp 500w, assets/images/ritual-panel-700x875.webp 700w, assets/images/ritual-panel-1000x1250.webp 1000w"
+                  sizes="(max-width: 767px) 100vw, 50vw">
+          <img class="hs-split__img"
+               src="assets/images/ritual-panel-700x875.jpg"
+               srcset="assets/images/ritual-panel-500x625.jpg 500w, assets/images/ritual-panel-700x875.jpg 700w, assets/images/ritual-panel-1000x1250.jpg 1000w"
+               sizes="(max-width: 767px) 100vw, 50vw"
+               width="700" height="875"
+               alt="Esthetician applying a clay mask treatment in a calm spa"
+               fetchpriority="high" loading="eager" decoding="async">
+        </picture>
+      </figure>
+      <figure class="hs-split__plate" data-hs-split-plate>
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/images/color-panel-500x625.webp 500w, assets/images/color-panel-700x875.webp 700w, assets/images/color-panel-1000x1250.webp 1000w"
+                  sizes="(max-width: 767px) 100vw, 50vw">
+          <img class="hs-split__img"
+               src="assets/images/color-panel-700x875.jpg"
+               srcset="assets/images/color-panel-500x625.jpg 500w, assets/images/color-panel-700x875.jpg 700w, assets/images/color-panel-1000x1250.jpg 1000w"
+               sizes="(max-width: 767px) 100vw, 50vw"
+               width="700" height="875"
+               alt="Close portrait of a woman applying deep red lipstick"
+               loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="hs-split__plate" data-hs-split-plate>
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/images/atelier-panel-500x625.webp 500w, assets/images/atelier-panel-700x875.webp 700w, assets/images/atelier-panel-1000x1250.webp 1000w"
+                  sizes="(max-width: 767px) 100vw, 50vw">
+          <img class="hs-split__img"
+               src="assets/images/atelier-panel-700x875.jpg"
+               srcset="assets/images/atelier-panel-500x625.jpg 500w, assets/images/atelier-panel-700x875.jpg 700w, assets/images/atelier-panel-1000x1250.jpg 1000w"
+               sizes="(max-width: 767px) 100vw, 50vw"
+               width="700" height="875"
+               alt="Makeup brushes, palettes and pigments arranged in warm tones"
+               loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </div>
+
+  </div>
+  <p class="hs-split__visually-hidden" data-hs-split-live aria-live="polite"></p>
+</section>
+
+  <script src="script.js" defer></script>
+  </main>
+</body>
+</html>

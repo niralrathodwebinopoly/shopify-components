@@ -1,0 +1,362 @@
+/* ==========================================================================
+   COMPONENT 03 — Horizontal Peek Slideshow
+   Prefix: hs-peek- | Zero dependencies | Scoped to .hs-peek
+   Center-mode scroll-snap carousel: large active campaign banner with
+   peeking neighbors. Native touch swipe, floating controls.
+   ========================================================================== */
+
+.hs-peek {
+  /* ---- Configuration variables (edit these) ---- */
+  --slide-height: clamp(26rem, 72svh, 42rem);
+  --slide-width: 68%;                /* active slide share of the frame */
+  --slide-width-mobile: 86%;
+  --slide-gap: clamp(0.8rem, 1.6vw, 1.5rem);
+  --slide-transition: 0.55s;
+  --slide-autoplay-delay: 5.5s;
+  --slide-max-width: 100%;
+  --slide-background: #f2f1ed;       /* track backdrop */
+  --slide-ink: #ffffff;
+  --slide-accent: #d8372e;           /* energy red */
+  --slide-radius: clamp(0.9rem, 1.6vw, 1.4rem);
+  --slide-heading-size: clamp(1.5rem, min(3.4vw, 5svh), 2.9rem);
+  --slide-heading-weight: 800;
+  --slide-padding: clamp(1.2rem, 2.6vw, 2.4rem);
+  --slide-image-position: 50% 50%;
+  --slide-font-heading: "Arial Narrow", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --slide-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: relative;
+  max-width: var(--slide-max-width);
+  margin-inline: auto;
+  background: var(--slide-background);
+  font-family: var(--slide-font-body);
+  overflow: clip;
+}
+
+.hs-peek *,
+.hs-peek *::before,
+.hs-peek *::after { box-sizing: border-box; }
+
+.hs-peek :where(h1, h2, h3, p) { margin: 0; }
+.hs-peek :where(img) { border: 0; display: block; max-width: 100%; }
+.hs-peek :where(a) { text-decoration: none; color: inherit; }
+.hs-peek :where(button) { font-family: inherit; }
+
+.hs-peek__visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* ==========================================================================
+   Frame + track — native horizontal scroll with center snapping
+   ========================================================================== */
+
+.hs-peek__frame {
+  position: relative;
+  padding-block: clamp(1rem, 3svh, 2rem);
+}
+
+.hs-peek__track {
+  display: flex;
+  gap: var(--slide-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;             /* firefox */
+  -ms-overflow-style: none;
+  padding-block: clamp(0.6rem, 2svh, 1.6rem);   /* room for the active scale */
+}
+
+/* centering spacers: flex items — percentages resolve against the full track
+   width, unlike padding which would shrink the reference box for the slides */
+.hs-peek__track::before,
+.hs-peek__track::after {
+  content: "";
+  flex: 0 0 calc((100% - var(--slide-width)) / 2 - var(--slide-gap) / 2);
+}
+
+.hs-peek__track::before { order: -1; margin-right: calc(var(--slide-gap) / -2); }
+.hs-peek__track::after { margin-left: calc(var(--slide-gap) / -2); }
+
+.hs-peek__track::-webkit-scrollbar { display: none; }
+
+/* ==========================================================================
+   Slides
+   ========================================================================== */
+
+.hs-peek__slide {
+  position: relative;
+  flex: 0 0 var(--slide-width);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  height: var(--slide-height);
+  max-height: var(--slide-height);
+  border-radius: var(--slide-radius);
+  overflow: hidden;
+  transform: scale(0.94);
+  transition: transform var(--slide-transition) cubic-bezier(0.22, 0.61, 0.36, 1);
+  isolation: isolate;
+}
+
+.hs-peek__slide.is-active {
+  transform: scale(1);
+}
+
+/* neighbors recede with a light veil instead of dimming the whole frame */
+.hs-peek__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(242, 241, 237, 0.45);
+  opacity: 1;
+  transition: opacity var(--slide-transition) ease;
+  pointer-events: none;
+}
+
+.hs-peek__slide.is-active::after { opacity: 0; }
+
+.hs-peek__picture,
+.hs-peek__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hs-peek__img {
+  object-fit: cover;
+  object-position: var(--slide-image-position);
+}
+
+.hs-peek__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(10, 10, 12, 0.72) 0%,
+    rgba(10, 10, 12, 0.28) 38%,
+    rgba(10, 10, 12, 0) 62%);
+}
+
+/* ==========================================================================
+   Content — condensed uppercase athletic register
+   ========================================================================== */
+
+.hs-peek__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: var(--slide-padding);
+  color: var(--slide-ink);
+}
+
+.hs-peek__eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: clamp(0.6rem, 0.75vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--slide-accent);
+  /* accent is unreadable on imagery — lift it with a bright chip */
+  background: rgba(10, 10, 12, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: inline-block;
+  padding: 0.3em 0.65em;
+  border-radius: 4px;
+}
+
+.hs-peek__heading {
+  margin: 0;
+  font-family: var(--slide-font-heading);
+  font-size: var(--slide-heading-size);
+  font-weight: var(--slide-heading-weight);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hs-peek__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: clamp(0.7rem, 1.8svh, 1.1rem);
+  padding: 0.8em 1.5em;
+  background: var(--slide-ink);
+  color: #101014;
+  font-size: clamp(0.66rem, 0.8vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  /* content of inactive slides must not be interactive */
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+}
+
+.hs-peek__slide.is-active .hs-peek__cta {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease,
+              opacity 0.4s ease 0.15s;
+}
+
+.hs-peek__cta:hover {
+  background: var(--slide-accent);
+  color: #ffffff;
+}
+
+.hs-peek__cta-arrow { transition: transform 0.3s ease; }
+.hs-peek__cta:hover .hs-peek__cta-arrow { transform: translateX(4px); }
+
+/* inactive slides: text fades down so the peek reads as imagery only */
+.hs-peek__eyebrow,
+.hs-peek__heading {
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hs-peek__slide.is-active .hs-peek__eyebrow { opacity: 1; transform: none; transition-delay: 0.08s; }
+.hs-peek__slide.is-active .hs-peek__heading { opacity: 1; transform: none; transition-delay: 0.16s; }
+
+.hs-peek__cta:focus-visible,
+.hs-peek__ctrl:focus-visible,
+.hs-peek__dot:focus-visible,
+.hs-peek__rotator:focus-visible {
+  outline: 2px solid var(--slide-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Floating controls
+   ========================================================================== */
+
+.hs-peek__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 1.6vw, 1.1rem);
+  padding: 0 1rem clamp(1.1rem, 3svh, 1.8rem);
+}
+
+.hs-peek__ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.5rem, 3vw, 2.9rem);
+  height: clamp(2.5rem, 3vw, 2.9rem);
+  border-radius: 50%;
+  border: 0;
+  background: #14161c;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 0.4rem 1.2rem rgba(20, 22, 28, 0.25);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.hs-peek__ctrl:hover { background: var(--slide-accent); }
+.hs-peek__ctrl:active { transform: scale(0.93); }
+
+.hs-peek__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-inline: 0.3rem;
+}
+
+.hs-peek__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(20, 22, 28, 0.28);
+  cursor: pointer;
+  transition: background-color 0.3s ease, width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* generous hit area without visual weight */
+.hs-peek__dot::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+
+.hs-peek__dot { position: relative; }
+
+.hs-peek__dot.is-active {
+  width: 1.6rem;
+  background: #14161c;
+}
+
+.hs-peek__rotator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 22, 28, 0.3);
+  background: transparent;
+  color: #14161c;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.hs-peek__rotator:hover { border-color: #14161c; }
+.hs-peek__rotator-pause { display: none; }
+.hs-peek__rotator[aria-pressed="true"] .hs-peek__rotator-play { display: none; }
+.hs-peek__rotator[aria-pressed="true"] .hs-peek__rotator-pause { display: block; }
+
+.hs-peek--no-controls .hs-peek__controls { display: none; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .hs-peek__track::before,
+  .hs-peek__track::after {
+    flex-basis: calc((100% - var(--slide-width-mobile)) / 2 - var(--slide-gap) / 2);
+  }
+
+  .hs-peek__slide {
+    flex-basis: var(--slide-width-mobile);
+    height: clamp(24rem, 66svh, 34rem);
+  }
+}
+
+@media (max-height: 560px) {
+  .hs-peek__eyebrow { display: none; }
+}
+
+/* ==========================================================================
+   Reduced motion — snap instantly, no scaling choreography
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-peek__track { scroll-behavior: auto; }
+
+  .hs-peek__slide,
+  .hs-peek__slide::after,
+  .hs-peek__eyebrow,
+  .hs-peek__heading,
+  .hs-peek__cta,
+  .hs-peek__dot {
+    transition-duration: 0.01ms !important;
+  }
+
+  .hs-peek__slide { transform: none; }
+}

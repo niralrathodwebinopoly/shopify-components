@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Standalone demonstration of the Collection Index Hero component.">
+  <title>Collection Index Hero — Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* demo page baseline — the component itself needs nothing here */
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+
+  <!--
+    ==========================================================================
+    HERO-04 — Collection Index Hero
+    A typographic index of collections; hovering or focusing a row
+    crossfades the preview plate. Vanilla JS enhancement — fully usable
+    without it. Scoped to .hc-panel — zero global styles.
+    ==========================================================================
+  -->
+  <section class="hc-panel hc-panel--index" data-hc-panel aria-labelledby="hc-panel-heading-demo">
+    <div class="hc-panel__stage">
+
+      <div class="hc-panel__index">
+        <header class="hc-panel__masthead">
+          <p class="hc-panel__eyebrow"><span class="hc-panel__eyebrow-rule" aria-hidden="true"></span>The Collections</p>
+          <p class="hc-panel__season">Autumn Winter 2026</p>
+        </header>
+
+        <h1 id="hc-panel-heading-demo" class="hc-panel__visually-hidden">Shop by collection</h1>
+
+        <ul class="hc-panel__rows" role="list">
+          <li class="hc-panel__row is-active">
+            <a class="hc-panel__link" href="#collection-women" data-hc-panel-row="0">
+              <span class="hc-panel__thumb" aria-hidden="true">
+                <img src="assets/collection-women-800x1000.webp" alt="" width="800" height="1000" loading="lazy">
+              </span>
+              <span class="hc-panel__numeral" aria-hidden="true">01</span>
+              <span class="hc-panel__name">Women</span>
+              <span class="hc-panel__meta">48 pieces</span>
+              <span class="hc-panel__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="hc-panel__row">
+            <a class="hc-panel__link" href="#collection-men" data-hc-panel-row="1">
+              <span class="hc-panel__thumb" aria-hidden="true">
+                <img src="assets/collection-men-700x875.webp" alt="" width="700" height="875" loading="lazy">
+              </span>
+              <span class="hc-panel__numeral" aria-hidden="true">02</span>
+              <span class="hc-panel__name">Men</span>
+              <span class="hc-panel__meta">36 pieces</span>
+              <span class="hc-panel__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="hc-panel__row">
+            <a class="hc-panel__link" href="#collection-new" data-hc-panel-row="2">
+              <span class="hc-panel__thumb" aria-hidden="true">
+                <img src="assets/collection-new-700x875.webp" alt="" width="700" height="875" loading="lazy">
+              </span>
+              <span class="hc-panel__numeral" aria-hidden="true">03</span>
+              <span class="hc-panel__name">New&nbsp;Arrivals</span>
+              <span class="hc-panel__meta">22 pieces</span>
+              <span class="hc-panel__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+
+        <footer class="hc-panel__indexfoot">
+          <span>Three lines, one wardrobe</span>
+          <span class="hc-panel__indexfoot-right">Est. 1998</span>
+        </footer>
+      </div>
+
+      <div class="hc-panel__preview" aria-hidden="true">
+        <figure class="hc-panel__plate is-active" data-hc-panel-plate="0">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/collection-women-800x1000.webp 800w, assets/collection-women-1200x1500.webp 1200w"
+                    sizes="(min-width: 1024px) 50vw, 100vw">
+            <img src="assets/collection-women-800x1000.jpg"
+                 srcset="assets/collection-women-800x1000.jpg 800w, assets/collection-women-1200x1500.jpg 1200w"
+                 sizes="(min-width: 1024px) 50vw, 100vw"
+                 alt="" width="800" height="1000" loading="eager" fetchpriority="high">
+          </picture>
+        </figure>
+        <figure class="hc-panel__plate" data-hc-panel-plate="1">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/collection-men-700x875.webp 700w, assets/collection-men-1000x1250.webp 1000w"
+                    sizes="(min-width: 1024px) 50vw, 100vw">
+            <img src="assets/collection-men-700x875.jpg"
+                 srcset="assets/collection-men-700x875.jpg 700w, assets/collection-men-1000x1250.jpg 1000w"
+                 sizes="(min-width: 1024px) 50vw, 100vw"
+                 alt="" width="700" height="875" loading="lazy">
+          </picture>
+        </figure>
+        <figure class="hc-panel__plate" data-hc-panel-plate="2">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/collection-new-700x875.webp 700w, assets/collection-new-1000x1250.webp 1000w"
+                    sizes="(min-width: 1024px) 50vw, 100vw">
+            <img src="assets/collection-new-700x875.jpg"
+                 srcset="assets/collection-new-700x875.jpg 700w, assets/collection-new-1000x1250.jpg 1000w"
+                 sizes="(min-width: 1024px) 50vw, 100vw"
+                 alt="" width="700" height="875" loading="lazy">
+          </picture>
+        </figure>
+        <p class="hc-panel__preview-caption"><span data-hc-panel-caption>01 / Women</span></p>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERO-02 — Split-Screen Hero | Standalone Demo</title>
+  <meta name="description" content="Standalone demonstration of the Split-Screen Hero component.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231e2b23'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Demo page chrome only — NOT part of the component -->
+  <style>
+    /* demo page baseline — the component itself needs nothing here */
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f2ed; }
+  </style>
+</head>
+<body>
+  <main>
+
+  <!-- ============================================================
+       HERO-02: SPLIT-SCREEN HERO — copy from here
+       ============================================================ -->
+  <section class="hc-split hc-split--ratio-50-50" aria-label="Botanical skincare hero">
+    <div class="hc-split__content">
+      <span class="hc-split__numeral" aria-hidden="true">01</span>
+      <div class="hc-split__text">
+        <p class="hc-split__eyebrow">Botanical Skincare · Small Batch</p>
+        <h1 class="hc-split__heading">Nature<br><em>meets</em> Ritual</h1>
+        <p class="hc-split__description">Cold-pressed botanicals and slow-infused oils, blended in small batches. A daily ritual your skin will recognize, and thank you for.</p>
+        <div class="hc-split__actions">
+          <a class="hc-split__btn hc-split__btn--primary" href="#shop"><span class="hc-split__btn-label">Discover More</span></a>
+          <a class="hc-split__btn hc-split__btn--link" href="#ingredients"><span class="hc-split__btn-label">The Ingredients</span><span class="hc-split__btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <span class="hc-split__rail" aria-hidden="true">Cold-pressed · Slow-infused · Est. 2019</span>
+    </div>
+    <div class="hc-split__media">
+      <picture class="hc-split__picture">
+        <source type="image/webp"
+                srcset="assets/botanical-panel-600x750.webp 600w, assets/botanical-panel-800x1000.webp 800w, assets/botanical-panel-1200x1500.webp 1200w"
+                sizes="(max-width: 767px) 100vw, 50vw">
+        <img class="hc-split__img"
+             src="assets/botanical-panel-800x1000.jpg"
+             srcset="assets/botanical-panel-600x750.jpg 600w, assets/botanical-panel-800x1000.jpg 800w, assets/botanical-panel-1200x1500.jpg 1200w"
+             sizes="(max-width: 767px) 100vw, 50vw"
+             alt="Unbranded apothecary bottle beside folded linen and fresh botanicals"
+             width="800" height="1000"
+             fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </section>
+  <!-- ============================================================
+       copy to here — everything else on this page is demo chrome
+       ============================================================ -->
+
+  </main>
+</body>
+</html>

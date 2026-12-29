@@ -1,0 +1,426 @@
+/* ==========================================================================
+   HERO-01 — Full-Width Image Hero — "Cinematic Editorial"
+   Prefix: hc-image- | Zero dependencies | Scoped to .hc-image
+   Bottom-anchored oversized serif display over full-bleed photography.
+   Paper-tinted scrim, ink typography, editorial frame furniture.
+   ========================================================================== */
+
+.hc-image {
+  /* ---- Configuration variables (edit these) ---- */
+  --hero-height: 42rem;
+  --hero-mobile-height: 32rem;
+  --hero-header-height: 0px;          /* set to your theme header height in production */
+  --hero-max-width: none;
+  --hero-background: #efe9dd;
+  --hero-text-color: #26221a;
+  --hero-text-soft: #57503f;
+  --hero-accent: #8a5a2e;
+  --hero-heading-size: clamp(3rem, min(11vw, 15svh), 9.5rem);
+  --hero-heading-weight: 400;
+  --hero-description-size: clamp(0.92rem, min(1.1vw, 2svh), 1.05rem);
+  --hero-content-width: 32rem;
+  --hero-scrim-color: 243, 238, 226;  /* warm paper, not black — the editorial signature */
+  --hero-scrim-opacity: 0.94;
+  --hero-padding: clamp(1.25rem, min(4vw, 4.5svh), 4rem);
+  --hero-gap: clamp(0.7rem, 2.4svh, 1.4rem);
+  --hero-border-radius: 0px;
+  --hero-image-position: 50% 30%;
+  --hero-button-background: #26221a;
+  --hero-button-color: #f3eee2;
+  --hero-button-border-radius: 999px;
+  --hero-animation-duration: 1s;
+  --hero-font-heading: "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --hero-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---- Structure ---- */
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background: var(--hero-background);
+  color: var(--hero-text-color);
+  border-radius: var(--hero-border-radius);
+  min-height: var(--hero-height);
+  font-family: var(--hero-font-body);
+  line-height: 1.5;
+}
+
+/* ---------- Scoped portability hardening ----------
+   Neutralizes host-page styles (element selectors, global resets, inherited
+   colors/fonts) without affecting anything outside the component.
+   :where() keeps specificity at zero so every design rule below still wins. */
+.hc-image,
+.hc-image *,
+.hc-image *::before,
+.hc-image *::after {
+  box-sizing: border-box;
+}
+
+.hc-image :where(h1, h2, h3, h4, p, figure, figcaption, blockquote) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.hc-image :where(a) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hc-image :where(img, video, picture, svg) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hc-image :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---------- Media ---------- */
+.hc-image__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hc-image__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hc-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-image-position);
+}
+
+/* ---------- Scrim: warm paper rising from the base ----------
+   Legibility through a light field instead of the generic dark overlay —
+   ink typography sits on it like type on paper. */
+.hc-image__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(var(--hero-scrim-color), var(--hero-scrim-opacity)) 0%,
+    rgba(var(--hero-scrim-color), calc(var(--hero-scrim-opacity) * 0.72)) 34%,
+    rgba(var(--hero-scrim-color), 0) 68%
+  );
+}
+
+/* ---------- Frame furniture: editorial corner details ---------- */
+.hc-image__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(0.9rem, 2.2svh, 1.6rem) var(--hero-padding) 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--hero-text-color);
+  opacity: 0.85;
+}
+
+/* ---------- Content: bottom-anchored ---------- */
+.hc-image__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--hero-max-width);
+  margin-inline: auto;
+  padding: 0 var(--hero-padding) clamp(1.5rem, 5svh, 4rem);
+}
+
+.hc-image__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-gap);
+}
+
+.hc-image__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
+}
+
+/* ---------- The oversized display ---------- */
+.hc-image__heading {
+  margin: 0;
+  font-family: var(--hero-font-heading);
+  font-weight: var(--hero-heading-weight);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+
+.hc-image__line {
+  display: block;
+}
+
+.hc-image__line--one {
+  font-style: italic;
+  font-size: calc(var(--hero-heading-size) * 0.46);
+  color: var(--hero-text-soft);
+  margin-left: clamp(0.25rem, 3vw, 3rem);
+  margin-bottom: calc(var(--hero-heading-size) * 0.04);
+}
+
+.hc-image__line--two {
+  font-size: var(--hero-heading-size);
+  white-space: nowrap;
+}
+
+/* ---------- Row: description + actions share a baseline band ---------- */
+.hc-image__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-top: clamp(0.25rem, 1svh, 0.75rem);
+}
+
+.hc-image__description {
+  margin: 0;
+  font-size: var(--hero-description-size);
+  line-height: 1.6;
+  max-width: 38ch;
+  color: var(--hero-text-soft);
+}
+
+.hc-image__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 0.2rem;
+}
+
+/* ---------- Buttons ---------- */
+.hc-image__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.hc-image__btn--primary {
+  padding: 0.95em 2em;
+  background: var(--hero-button-background);
+  color: var(--hero-button-color);
+  border-radius: var(--hero-button-border-radius);
+}
+
+.hc-image__btn--primary:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--hero-button-background) 82%, white);
+}
+
+/* link-style secondary: underline sweep + arrow nudge */
+.hc-image__btn--link {
+  position: relative;
+  padding: 0.4em 0;
+  color: var(--hero-text-color);
+}
+
+.hc-image__btn--link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hc-image__btn--link:hover::after {
+  transform: scaleX(1);
+}
+
+.hc-image__btn-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hc-image__btn--link:hover .hc-image__btn-arrow {
+  transform: translateX(4px);
+}
+
+.hc-image__btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Alignment modifiers (content positioning) ---------- */
+.hc-image--top-left .hc-image__inner,
+.hc-image--middle-left .hc-image__inner,
+.hc-image--bottom-left .hc-image__inner { align-items: flex-start; }
+
+.hc-image--top-center .hc-image__inner,
+.hc-image--middle-center .hc-image__inner,
+.hc-image--bottom-center .hc-image__inner { align-items: center; text-align: center; }
+
+.hc-image--top-right .hc-image__inner,
+.hc-image--middle-right .hc-image__inner,
+.hc-image--bottom-right .hc-image__inner { align-items: flex-end; text-align: right; }
+
+.hc-image--top-center .hc-image__content,
+.hc-image--middle-center .hc-image__content,
+.hc-image--bottom-center .hc-image__content { align-items: center; }
+
+.hc-image--top-center .hc-image__row,
+.hc-image--middle-center .hc-image__row,
+.hc-image--bottom-center .hc-image__row { justify-content: center; }
+
+.hc-image--top-right .hc-image__row,
+.hc-image--middle-right .hc-image__row,
+.hc-image--bottom-right .hc-image__row { justify-content: flex-end; }
+
+.hc-image--top-left .hc-image__inner,
+.hc-image--top-center .hc-image__inner,
+.hc-image--top-right .hc-image__inner { justify-content: flex-start; padding-top: clamp(3.5rem, 9svh, 6rem); padding-bottom: var(--hero-padding); }
+
+.hc-image--middle-left .hc-image__inner,
+.hc-image--middle-center .hc-image__inner,
+.hc-image--middle-right .hc-image__inner { justify-content: center; padding-block: var(--hero-padding); }
+
+/* ---------- Height modes ---------- */
+.hc-image--height-full {
+  min-height: 100vh;
+  min-height: calc(100svh - var(--hero-header-height));
+}
+
+.hc-image--height-fixed {
+  min-height: calc(var(--hero-height) - var(--hero-header-height));
+}
+
+.hc-image--height-adaptive {
+  min-height: 0;
+}
+
+.hc-image--height-adaptive .hc-image__inner {
+  padding-block: calc(var(--hero-padding) * 2.5);
+}
+
+/* ---------- Entrance choreography ---------- */
+@keyframes hc-image-media-in {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1); }
+}
+
+@keyframes hc-image-rise {
+  from { opacity: 0; transform: translateY(1.75rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hc-image__img {
+    animation: hc-image-media-in calc(var(--hero-animation-duration) * 1.8) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hc-image__eyebrow,
+  .hc-image__line--one,
+  .hc-image__line--two,
+  .hc-image__row,
+  .hc-image__frame {
+    animation: hc-image-rise var(--hero-animation-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hc-image__frame     { animation-delay: 0.1s; }
+  .hc-image__line--one { animation-delay: 0.12s; }
+  .hc-image__line--two { animation-delay: 0.22s; }
+  .hc-image__row       { animation-delay: 0.4s; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .hc-image--height-fixed { min-height: calc(var(--hero-mobile-height) - var(--hero-header-height)); }
+
+  .hc-image__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--hero-gap);
+  }
+
+  .hc-image__actions {
+    gap: 1.25rem;
+  }
+
+  .hc-image__line--two {
+    white-space: normal;
+  }
+
+  /* stacked mobile variant: image above, content below on paper */
+  .hc-image--mobile-below {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hc-image--mobile-below .hc-image__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    inset: auto;
+  }
+
+  .hc-image--mobile-below .hc-image__scrim,
+  .hc-image--mobile-below .hc-image__frame {
+    display: none;
+  }
+
+  .hc-image--mobile-below .hc-image__inner {
+    padding: calc(var(--hero-padding) * 0.8) var(--hero-padding) calc(var(--hero-padding) * 1.1);
+  }
+}
+
+@media (max-width: 380px) {
+  .hc-image__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hc-image__btn,
+  .hc-image__btn::after,
+  .hc-image__btn-arrow {
+    transition: none;
+  }
+}
