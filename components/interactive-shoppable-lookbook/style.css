@@ -1,0 +1,576 @@
+/* ==========================================================================
+   FC-04 — Interactive Shoppable Lookbook
+   Self-contained scoped styles. No global reset. No external runtime dependency.
+   ========================================================================== */
+
+@font-face {
+  font-family: "FC Archivo";
+  src: url("assets/fonts/FCArchivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.fc-lookbook {
+  --fc-background: oklch(90% 0.015 82);
+  --fc-text-color: oklch(19% 0.018 72);
+  --fc-muted-color: oklch(42% 0.023 76);
+  --fc-accent-color: oklch(52% 0.105 63);
+  --fc-surface-color: oklch(94% 0.012 82);
+  --fc-line-color: oklch(73% 0.019 78);
+  --fc-heading-font: "FC Archivo", Arial, sans-serif;
+  --fc-body-font: "FC Archivo", Arial, sans-serif;
+  --fc-heading-size: clamp(3rem, 6.8vw, 7.8rem);
+  --fc-heading-weight: 560;
+  --fc-section-max-width: 1680px;
+  --fc-section-padding: clamp(1.25rem, 4.6vw, 5.5rem);
+  --fc-grid-gap: clamp(1rem, 2.4vw, 2.8rem);
+  --fc-columns-desktop: 12;
+  --fc-columns-mobile: 4;
+  --fc-hotspot-size: 44px;
+  --fc-panel-width: 22rem;
+  --fc-panel-radius: 1.1rem;
+  --fc-image-ratio: 3 / 2;
+  --fc-card-radius: clamp(1rem, 2.5vw, 2rem);
+  --fc-button-background: var(--fc-text-color);
+  --fc-button-color: var(--fc-background);
+  --fc-button-radius: 999px;
+  --fc-animation-duration: 520ms;
+  --fc-animation-delay: 90ms;
+  --fc-animation-easing: cubic-bezier(0.16, 1, 0.3, 1);
+
+  display: block;
+  max-width: var(--fc-section-max-width);
+  margin-inline: auto;
+  padding: var(--fc-section-padding);
+  background: var(--fc-background);
+  color: var(--fc-text-color);
+  font-family: var(--fc-body-font);
+  font-size: clamp(1rem, 0.92rem + 0.2vw, 1.125rem);
+  line-height: 1.55;
+}
+
+.fc-lookbook,
+.fc-lookbook *,
+.fc-lookbook *::before,
+.fc-lookbook *::after {
+  box-sizing: border-box;
+}
+
+.fc-lookbook img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.fc-lookbook a {
+  color: inherit;
+}
+
+.fc-lookbook button {
+  font: inherit;
+}
+
+.fc-lookbook__header {
+  margin-bottom: clamp(2.4rem, 6vw, 5.5rem);
+}
+
+.fc-lookbook__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 38rem;
+  margin: 0 0 clamp(1.4rem, 3vw, 2.6rem);
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--fc-line-color);
+  color: var(--fc-muted-color);
+  font-size: 0.74rem;
+  font-weight: 720;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-lookbook__header-grid {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.fc-lookbook__heading {
+  max-width: 8.5ch;
+  margin: 0;
+  font-family: var(--fc-heading-font);
+  font-size: var(--fc-heading-size);
+  font-weight: var(--fc-heading-weight);
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+.fc-lookbook__intro-copy {
+  max-width: 30rem;
+  color: var(--fc-muted-color);
+}
+
+.fc-lookbook__intro-copy p {
+  margin: 0;
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.22rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.fc-lookbook__collection-link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  margin-top: 1.2rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--fc-text-color);
+  font-size: 0.78rem;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.fc-lookbook__collection-link:focus-visible,
+.fc-lookbook__product-link:focus-visible,
+.fc-lookbook__hotspot:focus-visible,
+.fc-lookbook__locate:focus-visible,
+.fc-lookbook__panel-close:focus-visible,
+.fc-lookbook__panel-cta:focus-visible {
+  outline: 2px solid var(--fc-accent-color);
+  outline-offset: 0.3rem;
+}
+
+.fc-lookbook__layout {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.fc-lookbook__scene {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--fc-card-radius);
+}
+
+.fc-lookbook__scene > picture {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--fc-card-radius);
+  box-shadow: 0 1.5rem 4rem oklch(28% 0.02 70 / 0.14);
+}
+
+.fc-lookbook__scene > picture img {
+  width: 100%;
+  aspect-ratio: var(--fc-image-ratio);
+  object-fit: cover;
+}
+
+.fc-lookbook__hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fc-lookbook__hotspot {
+  position: absolute;
+  left: var(--fc-hotspot-x);
+  top: var(--fc-hotspot-y);
+  display: inline-grid;
+  width: var(--fc-hotspot-size);
+  height: var(--fc-hotspot-size);
+  place-items: center;
+  border: 1px solid oklch(96% 0.01 82 / 0.92);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--fc-text-color) 82%, transparent);
+  color: var(--fc-background);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: auto;
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.fc-lookbook__hotspot::before {
+  position: absolute;
+  inset: -0.55rem;
+  border: 1px solid color-mix(in oklab, var(--fc-background) 62%, transparent);
+  border-radius: inherit;
+  content: "";
+  opacity: 0.7;
+  transform: scale(0.82);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.fc-lookbook__hotspot span {
+  position: relative;
+  z-index: 1;
+}
+
+.fc-lookbook__hotspot:hover,
+.fc-lookbook__hotspot:focus-visible,
+.fc-lookbook__hotspot.is-active,
+.fc-lookbook__hotspot.is-highlighted {
+  background: var(--fc-accent-color);
+  color: oklch(98% 0.01 82);
+  box-shadow: 0 0.7rem 1.7rem oklch(20% 0.025 70 / 0.28);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.fc-lookbook__hotspot:hover::before,
+.fc-lookbook__hotspot:focus-visible::before,
+.fc-lookbook__hotspot.is-active::before,
+.fc-lookbook__hotspot.is-highlighted::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fc-lookbook--enhanced .fc-lookbook__hotspot::after {
+  position: absolute;
+  inset: -0.55rem;
+  border: 1px solid color-mix(in oklab, var(--fc-background) 42%, transparent);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  animation: fc-lookbook-hotspot-pulse 2.8s ease-out infinite;
+}
+
+@keyframes fc-lookbook-hotspot-pulse {
+  0% { opacity: 0.42; transform: scale(0.72); }
+  65%, 100% { opacity: 0; transform: scale(1.32); }
+}
+
+.fc-lookbook__panel {
+  position: absolute;
+  z-index: 5;
+  width: min(var(--fc-panel-width), calc(100% - 1.5rem));
+  padding: 1rem;
+  border: 1px solid oklch(96% 0.01 82 / 0.58);
+  border-radius: var(--fc-panel-radius);
+  background: color-mix(in oklab, var(--fc-surface-color) 94%, transparent);
+  box-shadow: 0 1.3rem 3.5rem oklch(19% 0.018 72 / 0.25);
+  color: var(--fc-text-color);
+  backdrop-filter: blur(12px);
+}
+
+.fc-lookbook__panel:focus {
+  outline: none;
+}
+
+.fc-lookbook__panel-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fc-muted-color);
+  cursor: pointer;
+}
+
+.fc-lookbook__panel-close:hover {
+  color: var(--fc-text-color);
+}
+
+.fc-lookbook__panel-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.fc-lookbook__panel-content {
+  display: grid;
+  grid-template-columns: 4.8rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  padding-right: 2.2rem;
+}
+
+.fc-lookbook__panel-content img {
+  width: 4.8rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.fc-lookbook__panel-copy {
+  display: grid;
+  gap: 0.36rem;
+}
+
+.fc-lookbook__panel-kicker {
+  color: var(--fc-accent-color);
+  font-size: 0.63rem;
+  font-weight: 780;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.fc-lookbook__panel-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.fc-lookbook__panel-description {
+  margin: 0;
+  color: var(--fc-muted-color);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.fc-lookbook__panel-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+}
+
+.fc-lookbook .fc-lookbook__panel-cta {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--fc-button-radius);
+  background: var(--fc-button-background);
+  color: var(--fc-button-color);
+  font-size: 0.72rem;
+  font-weight: 780;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.fc-lookbook__products {
+  display: grid;
+  min-width: 0;
+  border-bottom: 1px solid var(--fc-line-color);
+}
+
+.fc-lookbook__product {
+  position: relative;
+  min-width: 0;
+  border-top: 1px solid var(--fc-line-color);
+  transition: background 180ms ease;
+}
+
+.fc-lookbook__product.is-active,
+.fc-lookbook__product.is-highlighted {
+  background: color-mix(in oklab, var(--fc-surface-color) 64%, transparent);
+}
+
+.fc-lookbook__product-link {
+  display: grid;
+  grid-template-columns: 4.8rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.05rem 0.2rem;
+  text-decoration: none;
+}
+
+.fc-lookbook__product-link img {
+  width: 4.8rem;
+  aspect-ratio: 1;
+  background: var(--fc-surface-color);
+  object-fit: cover;
+}
+
+.fc-lookbook__product-copy {
+  display: grid;
+  gap: 0.32rem;
+  padding-right: 3.7rem;
+}
+
+.fc-lookbook__product-number {
+  color: var(--fc-accent-color);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.fc-lookbook__product-name {
+  margin: 0;
+  font-size: clamp(1.15rem, 0.98rem + 0.5vw, 1.55rem);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.fc-lookbook__product-description {
+  margin: 0;
+  color: var(--fc-muted-color);
+  font-size: 0.83rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.fc-lookbook__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.fc-lookbook__price {
+  font-size: 0.9rem;
+  font-weight: 760;
+}
+
+.fc-lookbook__compare {
+  color: var(--fc-muted-color);
+  font-size: 0.78rem;
+}
+
+.fc-lookbook__badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 0.1rem 0.48rem;
+  border: 1px solid var(--fc-line-color);
+  border-radius: 999px;
+  color: var(--fc-muted-color);
+  font-size: 0.64rem;
+  font-weight: 760;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-lookbook__locate {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 1.05rem;
+  display: none;
+  min-width: 44px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--fc-line-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fc-muted-color);
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 760;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fc-lookbook--enhanced .fc-lookbook__locate {
+  display: inline-flex;
+}
+
+.fc-lookbook__locate:hover,
+.fc-lookbook__product.is-active .fc-lookbook__locate {
+  border-color: var(--fc-accent-color);
+  color: var(--fc-accent-color);
+}
+
+.fc-lookbook[data-fc-animations="off"] .fc-lookbook__hotspot,
+.fc-lookbook[data-fc-animations="off"] .fc-lookbook__hotspot::before,
+.fc-lookbook[data-fc-animations="off"] .fc-lookbook__hotspot::after,
+.fc-lookbook[data-fc-animations="off"] .fc-lookbook__product {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (min-width: 768px) {
+  .fc-lookbook__header-grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(18rem, 0.82fr);
+  }
+
+  .fc-lookbook__intro-copy {
+    justify-self: end;
+    padding-bottom: 0.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .fc-lookbook__layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(19rem, 0.8fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .fc-lookbook__layout {
+    grid-template-columns: minmax(0, 1.85fr) minmax(21rem, 0.72fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .fc-lookbook {
+    --fc-section-padding: clamp(1rem, 5vw, 1.5rem);
+    --fc-heading-size: clamp(2.9rem, 13.5vw, 5.2rem);
+  }
+
+  .fc-lookbook__layout {
+    gap: clamp(2rem, 7vw, 3rem);
+  }
+
+  .fc-lookbook__panel {
+    position: static;
+    width: auto;
+    margin-top: 1rem;
+    border-color: var(--fc-line-color);
+    box-shadow: 0 0.9rem 2rem oklch(19% 0.018 72 / 0.12);
+  }
+}
+
+@media (max-width: 430px) {
+  .fc-lookbook {
+    --fc-hotspot-size: 44px;
+  }
+
+  .fc-lookbook__product-link {
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .fc-lookbook__product-link img {
+    width: 4.2rem;
+  }
+
+  .fc-lookbook__product-copy {
+    padding-right: 2.8rem;
+  }
+
+  .fc-lookbook__product-description {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-lookbook,
+  .fc-lookbook *,
+  .fc-lookbook *::before,
+  .fc-lookbook *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .fc-lookbook__hotspot,
+  .fc-lookbook__hotspot::before,
+  .fc-lookbook__hotspot::after,
+  .fc-lookbook__product {
+    animation: none !important;
+    transition: none !important;
+  }
+}

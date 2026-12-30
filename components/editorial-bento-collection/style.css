@@ -1,0 +1,545 @@
+/* ==========================================================================
+   FC-01 — Editorial Bento Collection
+   Self-contained scoped styles. No global reset. No external runtime dependency.
+   ========================================================================== */
+
+@font-face {
+  font-family: "FC Archivo";
+  src: url("assets/fonts/FCArchivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FC Bodoni";
+  src: url("assets/fonts/FCBodoniModa-var.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.fc-bento {
+  --fc-background: oklch(91.5% 0.018 83);
+  --fc-text-color: oklch(20% 0.025 76);
+  --fc-muted-color: oklch(45% 0.025 78);
+  --fc-accent-color: oklch(50% 0.075 70);
+  --fc-surface-color: oklch(84% 0.026 91);
+  --fc-line-color: oklch(74% 0.025 82);
+  --fc-heading-font: "FC Bodoni", Georgia, serif;
+  --fc-body-font: "FC Archivo", Arial, sans-serif;
+  --fc-heading-size: clamp(3.4rem, 8.4vw, 8.8rem);
+  --fc-heading-weight: 510;
+  --fc-section-max-width: 1680px;
+  --fc-section-padding: clamp(1.25rem, 4.6vw, 5.5rem);
+  --fc-grid-gap: clamp(1rem, 2.2vw, 2.5rem);
+  --fc-columns-desktop: 12;
+  --fc-columns-mobile: 2;
+  --fc-image-ratio: 4 / 5;
+  --fc-card-radius: 0px;
+  --fc-button-background: transparent;
+  --fc-button-color: currentColor;
+  --fc-button-radius: 999px;
+  --fc-animation-duration: 760ms;
+  --fc-animation-delay: 110ms;
+  --fc-animation-easing: cubic-bezier(0.16, 1, 0.3, 1);
+
+  display: block;
+  max-width: var(--fc-section-max-width);
+  margin-inline: auto;
+  padding: var(--fc-section-padding);
+  background: var(--fc-background);
+  color: var(--fc-text-color);
+  font-family: var(--fc-body-font);
+  font-size: clamp(1rem, 0.92rem + 0.2vw, 1.125rem);
+  line-height: 1.55;
+}
+
+.fc-bento,
+.fc-bento *,
+.fc-bento *::before,
+.fc-bento *::after {
+  box-sizing: border-box;
+}
+
+.fc-bento img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.fc-bento a {
+  color: inherit;
+}
+
+.fc-bento__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--fc-columns-mobile), minmax(0, 1fr));
+  grid-template-areas:
+    "intro intro"
+    "hero hero"
+    "feature feature"
+    "boots bag"
+    "flatlay flatlay"
+    "note note";
+  gap: var(--fc-grid-gap);
+  align-items: start;
+}
+
+.fc-bento__intro { grid-area: intro; }
+.fc-bento__hero { grid-area: hero; }
+.fc-bento__product--feature { grid-area: feature; }
+.fc-bento__product--boots { grid-area: boots; }
+.fc-bento__product--bag { grid-area: bag; }
+.fc-bento__product--flatlay { grid-area: flatlay; }
+.fc-bento__note { grid-area: note; }
+
+.fc-bento__intro {
+  max-width: 42rem;
+  padding-block: clamp(0.5rem, 2vw, 2rem);
+}
+
+.fc-bento__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 clamp(1.4rem, 3vw, 2.8rem);
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--fc-line-color);
+  color: var(--fc-muted-color);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-bento__count {
+  white-space: nowrap;
+}
+
+.fc-bento__heading {
+  max-width: 5.5ch;
+  margin: 0;
+  font-family: var(--fc-heading-font);
+  font-size: var(--fc-heading-size);
+  font-weight: var(--fc-heading-weight);
+  letter-spacing: -0.065em;
+  line-height: 0.84;
+  text-wrap: balance;
+}
+
+.fc-bento__description {
+  max-width: 32rem;
+  margin: clamp(1.4rem, 3vw, 2.4rem) 0 0;
+  color: var(--fc-muted-color);
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.22rem);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.fc-bento__collection-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding: 0.55rem 0;
+  background: var(--fc-button-background);
+  color: var(--fc-button-color);
+  border-radius: var(--fc-button-radius);
+  font-size: 0.82rem;
+  font-weight: 720;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.fc-bento__collection-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0.34);
+  transform-origin: left center;
+  transition: transform var(--fc-animation-duration) var(--fc-animation-easing);
+}
+
+.fc-bento__collection-link svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: transform var(--fc-animation-duration) var(--fc-animation-easing);
+}
+
+.fc-bento__collection-link:hover::after,
+.fc-bento__collection-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.fc-bento__collection-link:hover svg,
+.fc-bento__collection-link:focus-visible svg {
+  transform: translateX(0.3rem);
+}
+
+.fc-bento__collection-link:focus-visible,
+.fc-bento__product-link:focus-visible {
+  outline: 2px solid var(--fc-accent-color);
+  outline-offset: 0.35rem;
+}
+
+.fc-bento__hero {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: oklch(28% 0.022 80);
+  border-radius: var(--fc-card-radius);
+}
+
+.fc-bento__hero picture {
+  display: block;
+}
+
+.fc-bento__hero img {
+  width: 100%;
+  aspect-ratio: var(--fc-image-ratio);
+  object-fit: cover;
+  transform: scale(1.012);
+  transition: transform calc(var(--fc-animation-duration) * 1.35) var(--fc-animation-easing);
+}
+
+.fc-bento__hero:hover img,
+.fc-bento__hero:focus-within img {
+  transform: scale(1.055);
+}
+
+.fc-bento__hero-caption {
+  position: absolute;
+  right: clamp(0.8rem, 2vw, 1.5rem);
+  bottom: clamp(0.8rem, 2vw, 1.5rem);
+  max-width: 18rem;
+  padding: 0.55rem 0.7rem;
+  background: color-mix(in oklab, var(--fc-background) 82%, transparent);
+  color: var(--fc-text-color);
+  font-size: 0.78rem;
+  font-weight: 620;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.fc-bento__product {
+  min-width: 0;
+}
+
+.fc-bento__product-link {
+  display: grid;
+  gap: clamp(0.85rem, 1.4vw, 1.2rem);
+  text-decoration: none;
+}
+
+.fc-bento__image-frame {
+  display: block;
+  overflow: hidden;
+  background: var(--fc-surface-color);
+  border-radius: var(--fc-card-radius);
+}
+
+.fc-bento__image-frame img {
+  width: 100%;
+  aspect-ratio: var(--fc-image-ratio);
+  object-fit: cover;
+  transition: transform calc(var(--fc-animation-duration) * 1.15) var(--fc-animation-easing), filter calc(var(--fc-animation-duration) * 1.15) var(--fc-animation-easing);
+}
+
+.fc-bento__image-frame--square img {
+  aspect-ratio: 1;
+}
+
+.fc-bento__product-link:hover img,
+.fc-bento__product-link:focus-visible img {
+  transform: scale(1.045);
+  filter: saturate(0.92) contrast(1.03);
+}
+
+.fc-bento__product-meta {
+  display: grid;
+  gap: 0.36rem;
+}
+
+.fc-bento__product-kicker {
+  color: var(--fc-muted-color);
+  font-size: 0.68rem;
+  font-weight: 720;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.fc-bento__product-name {
+  margin: 0;
+  font-family: var(--fc-heading-font);
+  font-size: clamp(1.45rem, 1.05rem + 1.1vw, 2.4rem);
+  font-weight: 540;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.fc-bento__product--boots .fc-bento__product-name,
+.fc-bento__product--bag .fc-bento__product-name {
+  font-size: clamp(1.1rem, 0.92rem + 0.7vw, 1.65rem);
+}
+
+.fc-bento__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.fc-bento__price {
+  font-size: 0.95rem;
+  font-weight: 720;
+}
+
+.fc-bento__compare {
+  color: var(--fc-muted-color);
+  font-size: 0.82rem;
+}
+
+.fc-bento__badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--fc-line-color);
+  border-radius: 999px;
+  color: var(--fc-muted-color);
+  font-size: 0.68rem;
+  font-weight: 720;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-bento__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fc-bento__swatches li {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--fc-muted-color);
+  font-size: 0.76rem;
+}
+
+.fc-bento__swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--fc-text-color) 28%, transparent);
+  border-radius: 50%;
+}
+
+.fc-bento__swatch--sand { background: oklch(78% 0.055 78); }
+.fc-bento__swatch--ink { background: oklch(22% 0.025 76); }
+
+.fc-bento__note {
+  min-height: 100%;
+  padding: clamp(1.1rem, 2.2vw, 2rem);
+  background: var(--fc-surface-color);
+  color: var(--fc-muted-color);
+}
+
+.fc-bento__note-index {
+  display: block;
+  margin-bottom: clamp(1.2rem, 3vw, 3.2rem);
+  color: var(--fc-text-color);
+  font-family: var(--fc-heading-font);
+  font-size: clamp(2.4rem, 5vw, 5.6rem);
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.fc-bento__note p {
+  max-width: 26rem;
+  margin: 0;
+  font-size: clamp(0.98rem, 0.9rem + 0.3vw, 1.2rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Reveal states are added only after JS confirms they can be completed. */
+.fc-bento--enhanced .fc-bento__reveal {
+  opacity: 0;
+  transform: translateY(1.6rem);
+  transition:
+    opacity var(--fc-animation-duration) var(--fc-animation-easing),
+    transform var(--fc-animation-duration) var(--fc-animation-easing),
+    clip-path calc(var(--fc-animation-duration) * 1.2) var(--fc-animation-easing);
+  transition-delay: calc(var(--fc-reveal-order, 0) * var(--fc-animation-delay));
+}
+
+.fc-bento--enhanced .fc-bento__reveal--mask {
+  clip-path: inset(8% 5% 8% 5%);
+}
+
+.fc-bento--enhanced .fc-bento__reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fc-bento[data-fc-animations="off"] .fc-bento__reveal,
+.fc-bento[data-fc-animations="off"] .fc-bento__hero img,
+.fc-bento[data-fc-animations="off"] .fc-bento__image-frame img,
+.fc-bento[data-fc-animations="off"] .fc-bento__collection-link::after,
+.fc-bento[data-fc-animations="off"] .fc-bento__collection-link svg {
+  transition: none !important;
+}
+
+@media (min-width: 768px) {
+  .fc-bento__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "intro intro hero hero hero hero"
+      "feature feature hero hero hero hero"
+      "boots boots bag bag flatlay flatlay"
+      "note note note note note note";
+  }
+
+  .fc-bento__note {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.35fr) 1fr;
+    align-items: end;
+    column-gap: var(--fc-grid-gap);
+  }
+
+  .fc-bento__note-index {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .fc-bento__grid {
+    grid-template-columns: repeat(var(--fc-columns-desktop), minmax(0, 1fr));
+    grid-template-areas:
+      "intro intro intro intro hero hero hero hero hero feature feature feature"
+      "boots boots boots . hero hero hero hero hero bag bag bag"
+      ". . . flatlay flatlay flatlay flatlay note note note note .";
+  }
+
+  .fc-bento__intro {
+    max-width: 30rem;
+  }
+
+  .fc-bento__heading {
+    font-size: clamp(4.6rem, 6.8vw, 8.4rem);
+  }
+
+  .fc-bento__hero {
+    margin-top: calc(var(--fc-grid-gap) * -0.5);
+  }
+
+  .fc-bento__product--feature,
+  .fc-bento__product--bag {
+    padding-top: clamp(0.5rem, 1vw, 1rem);
+  }
+
+  .fc-bento__product--flatlay {
+    margin-top: clamp(-4rem, -3vw, -2rem);
+    position: relative;
+    z-index: 2;
+  }
+
+  .fc-bento__note {
+    min-height: 16rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .fc-bento {
+    --fc-section-padding: clamp(1rem, 5vw, 1.5rem);
+    --fc-grid-gap: clamp(1rem, 5vw, 1.4rem);
+    --fc-heading-size: clamp(3.35rem, 18vw, 5.5rem);
+  }
+
+  .fc-bento__intro {
+    padding-top: 0.35rem;
+  }
+
+  .fc-bento__description {
+    max-width: 24rem;
+  }
+
+  .fc-bento__hero-caption {
+    max-width: 13rem;
+    font-size: 0.68rem;
+  }
+
+  .fc-bento__product--feature .fc-bento__product-link,
+  .fc-bento__product--flatlay .fc-bento__product-link {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .fc-bento__product--boots .fc-bento__product-name,
+  .fc-bento__product--bag .fc-bento__product-name {
+    font-size: clamp(1rem, 4.2vw, 1.25rem);
+  }
+
+  .fc-bento__product--boots .fc-bento__product-kicker,
+  .fc-bento__product--bag .fc-bento__product-kicker {
+    font-size: 0.58rem;
+  }
+
+  .fc-bento__swatches {
+    margin-top: 0.45rem;
+  }
+
+  .fc-bento__note {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .fc-bento__product--boots .fc-bento__product-meta,
+  .fc-bento__product--bag .fc-bento__product-meta {
+    gap: 0.22rem;
+  }
+
+  .fc-bento__product--boots .fc-bento__product-kicker,
+  .fc-bento__product--bag .fc-bento__product-kicker {
+    letter-spacing: 0.09em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-bento,
+  .fc-bento *,
+  .fc-bento *::before,
+  .fc-bento *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .fc-bento__hero img,
+  .fc-bento__image-frame img,
+  .fc-bento__collection-link::after,
+  .fc-bento__collection-link svg,
+  .fc-bento__reveal {
+    transition: none !important;
+  }
+}
