@@ -7,7 +7,10 @@
 
 .hs-peek {
   /* ---- Configuration variables (edit these) ---- */
-  --slide-height: clamp(26rem, 72svh, 42rem);
+  --slide-height: 100vh;
+  --slide-height: 100svh;
+  --slide-mobile-height: 100vh;
+  --slide-mobile-height: 100svh;
   --slide-width: 68%;                /* active slide share of the frame */
   --slide-width-mobile: 86%;
   --slide-gap: clamp(0.8rem, 1.6vw, 1.5rem);
@@ -26,6 +29,9 @@
   --slide-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   position: relative;
+  display: flex;
+  height: var(--slide-height);
+  flex-direction: column;
   max-width: var(--slide-max-width);
   margin-inline: auto;
   background: var(--slide-background);
@@ -56,11 +62,16 @@
 
 .hs-peek__frame {
   position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
   padding-block: clamp(1rem, 3svh, 2rem);
 }
 
 .hs-peek__track {
   display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
   gap: var(--slide-gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -92,8 +103,8 @@
   flex: 0 0 var(--slide-width);
   scroll-snap-align: center;
   scroll-snap-stop: always;
-  height: var(--slide-height);
-  max-height: var(--slide-height);
+  height: auto;
+  max-height: none;
   border-radius: var(--slide-radius);
   overflow: hidden;
   transform: scale(0.94);
@@ -327,6 +338,10 @@
    ========================================================================== */
 
 @media (max-width: 767px) {
+  .hs-peek {
+    height: var(--slide-mobile-height);
+  }
+
   .hs-peek__track::before,
   .hs-peek__track::after {
     flex-basis: calc((100% - var(--slide-width-mobile)) / 2 - var(--slide-gap) / 2);
@@ -334,7 +349,8 @@
 
   .hs-peek__slide {
     flex-basis: var(--slide-width-mobile);
-    height: clamp(24rem, 66svh, 34rem);
+    height: auto;
+    max-height: none;
   }
 }
 

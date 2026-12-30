@@ -8,8 +8,10 @@
 
 .hs-panelshow {
   /* ---- Configuration variables (edit these) ---- */
-  --slide-height: clamp(30rem, 80svh, 46rem);
-  --slide-mobile-height: clamp(28rem, 76svh, 40rem);
+  --slide-height: 100vh;
+  --slide-height: 100svh;
+  --slide-mobile-height: 100vh;
+  --slide-mobile-height: 100svh;
   --slide-transition: 0.72s;
   --slide-autoplay-delay: 6s;
   --slide-max-width: 100%;
@@ -30,6 +32,9 @@
   --slide-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   position: relative;
+  display: flex;
+  height: var(--slide-height);
+  flex-direction: column;
   max-width: var(--slide-max-width);
   margin-inline: auto;
   color: var(--slide-ink);
@@ -61,8 +66,8 @@
 
 .hs-panelshow__stage {
   display: flex;
-  height: var(--slide-height);
-  max-height: var(--slide-height);
+  min-height: 0;
+  flex: 1 1 auto;
   gap: var(--slide-panel-gap);
   background: var(--slide-panel-gap);
   overflow: hidden;
@@ -406,10 +411,12 @@
    ========================================================================== */
 
 @media (max-width: 767px) {
+  .hs-panelshow {
+    height: var(--slide-mobile-height);
+  }
+
   .hs-panelshow__stage {
     flex-direction: column;
-    height: var(--slide-mobile-height);
-    max-height: var(--slide-mobile-height);
   }
 
   .hs-panelshow__slide {

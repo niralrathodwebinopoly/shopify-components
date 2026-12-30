@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Storefront Component Library Index</title>
   <meta name="description" content="Unified preview index for sixteen self-contained storefront component prototypes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23352f27'/%3E%3Ctext x='8' y='12' font-size='9' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3ESC%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light;
@@ -75,11 +76,16 @@
     }
 
     .header-inner {
-      padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: clamp(2rem, 4vw, 4rem);
+      padding-block: clamp(1.6rem, 3vw, 3rem) clamp(1.2rem, 2vw, 1.8rem);
     }
 
     .eyebrow {
-      margin: 0 0 0.7rem;
+      grid-column: 1;
+      margin: 0 0 0.55rem;
       color: var(--accent-dark);
       font-size: 0.78rem;
       font-weight: 800;
@@ -92,18 +98,27 @@
     }
 
     h1 {
-      max-width: 12ch;
-      margin-block-end: 1rem;
-      font-size: clamp(2.35rem, 1.7rem + 3.2vw, 5rem);
-      line-height: 0.96;
-      letter-spacing: -0.055em;
+      grid-column: 1;
+      max-width: 18ch;
+      margin-block-end: 0.7rem;
+      font-size: clamp(2.05rem, 1.65rem + 2vw, 3.85rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
     }
 
     .lede {
+      grid-column: 1;
       max-width: 68ch;
-      margin-block-end: 1.8rem;
+      margin-block-end: 0;
       color: var(--muted);
-      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+      font-size: clamp(0.98rem, 0.93rem + 0.25vw, 1.13rem);
+    }
+
+    .library-nav {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: end;
+      padding-block-end: 0.15rem;
     }
 
     .library-nav ul {
@@ -140,7 +155,7 @@
     }
 
     .page-main {
-      padding-block: clamp(2rem, 5vw, 4rem);
+      padding-block: clamp(1.5rem, 3.5vw, 3rem);
     }
 
     .library-section {
@@ -223,7 +238,7 @@
     .preview-frame {
       display: block;
       width: 100%;
-      height: clamp(21rem, 42vw, 34rem);
+      height: clamp(24rem, 72dvh, 44rem);
       border: 0;
       border-top: 1px solid var(--line);
       background: var(--surface-soft);
@@ -274,13 +289,17 @@
     }
 
     @media (max-width: 760px) {
+      .header-inner {
+        display: block;
+      }
+
+      .library-nav {
+        margin-block-start: 1.15rem;
+      }
+
       .library-heading {
         align-items: start;
         flex-direction: column;
-      }
-
-      .preview-frame {
-        height: 24rem;
       }
 
       .component-card__footer {
@@ -307,7 +326,7 @@
     <div class="header-inner">
       <p class="eyebrow">Shopify prototype workspace</p>
       <h1>Storefront component previews</h1>
-      <p class="lede">Sixteen dependency-free, self-contained storefront component previews. Each component lives in its own portable folder inside the unified components directory.</p>
+      <p class="lede">Sixteen portable, dependency-free storefront component previews.</p>
       <nav class="library-nav" aria-label="Component types">
         <ul>
           <li><a href="#hero-library">Hero components</a></li>

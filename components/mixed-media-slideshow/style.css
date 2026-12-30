@@ -8,8 +8,10 @@
 
 .hs-mixed {
   /* ---- Configuration variables (edit these) ---- */
-  --slide-height: clamp(31rem, 86svh, 50rem);
-  --slide-mobile-height: clamp(30rem, 86svh, 44rem);
+  --slide-height: 100vh;
+  --slide-height: 100svh;
+  --slide-mobile-height: 100vh;
+  --slide-mobile-height: 100svh;
   --slide-transition: 0.78s;
   --slide-autoplay-delay: 6.2s;
   --slide-max-width: 100%;

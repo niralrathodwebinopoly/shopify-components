@@ -7,8 +7,10 @@
 
 .hs-fade {
   /* ---- Configuration variables (edit these) ---- */
-  --slide-height: clamp(30rem, 88svh, 54rem);
-  --slide-mobile-height: clamp(28rem, 92svh, 42rem);
+  --slide-height: 100vh;
+  --slide-height: 100svh;
+  --slide-mobile-height: 100vh;
+  --slide-mobile-height: 100svh;
   --slide-transition: 0.9s;            /* crossfade duration */
   --slide-zoom-duration: 7s;           /* Ken Burns zoom time per slide */
   --slide-autoplay-delay: 6s;          /* used only when autoplay is enabled */

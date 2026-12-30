@@ -7,8 +7,10 @@
 
 .hs-split {
   /* ---- Configuration variables (edit these) ---- */
-  --slide-height: clamp(30rem, 84svh, 50rem);
-  --slide-mobile-height: auto;
+  --slide-height: 100vh;
+  --slide-height: 100svh;
+  --slide-mobile-height: 100vh;
+  --slide-mobile-height: 100svh;
   --slide-transition: 0.75s;
   --slide-autoplay-delay: 6s;
   --slide-max-width: 100%;
@@ -364,27 +366,25 @@
 @media (max-width: 767px) {
   .hs-split__stage {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
-    height: auto;
-    max-height: none;
+    grid-template-rows: minmax(0, 1fr) minmax(9rem, 38svh);
+    height: var(--slide-mobile-height);
+    max-height: var(--slide-mobile-height);
   }
 
   .hs-split--reverse .hs-split__contentcol { order: 2; }
   .hs-split--reverse .hs-split__imagecol { order: 1; }
 
   .hs-split__imagecol {
-    aspect-ratio: 5 / 4;
-    min-height: 15rem;
+    min-height: 0;
   }
 
   .hs-split__contentcol {
-    /* fixed proportion so pane height never jumps between slides */
-    min-height: clamp(21rem, 58svh, 26rem);
+    min-height: 0;
   }
 
   .hs-split__pane {
     padding: clamp(1.3rem, 5vw, 2rem);
-    padding-bottom: calc(clamp(1.3rem, 5vw, 2rem) + 3.6rem);
+    padding-bottom: calc(clamp(1.1rem, 3svh, 1.6rem) + 3.4rem);
     align-items: flex-start;
     padding-top: clamp(1.6rem, 4svh, 2.4rem);
   }
