@@ -35,6 +35,7 @@
   --fpcf-radius: 6px;
   --fpcf-motion: 320ms;
 
+  box-sizing: border-box;
   background: var(--fpcf-bg);
   color: var(--fpcf-ink);
   font-family: var(--fpcf-font-body);
@@ -80,11 +81,31 @@
   background: #eeecea;
   aspect-ratio: 4 / 5;
 }
+/* ============ desktop: viewport-fitted composition ============ */
 @media (min-width: 901px) {
+  .fpcf {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .fpcf-grid {
+    flex: 1;
+    width: 100%;
+    grid-template-rows: minmax(auto, 1fr);
+    align-items: stretch;
+  }
+  .fpcf-stage-col { display: flex; flex-direction: column; }
   .fpcf-stage {
     aspect-ratio: auto;
-    height: min(390px, calc(100vh - 24rem));
-    height: min(390px, calc(100dvh - 24rem));
+    flex: 1;
+    min-height: 240px;
+  }
+  .fpcf-panel {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 }
 
@@ -354,8 +375,8 @@
 
 /* ============ responsive ============ */
 @media (max-width: 900px) {
-  .fpcf { padding: .9rem .875rem 1.1rem; }
-  .fpcf-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .fpcf { padding: .9rem .875rem 1.1rem; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  .fpcf-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; width: 100%; margin-top: auto; margin-bottom: auto; }
   .fpcf-pair { display: none; }  /* decorative reinforcement — hidden on compact layout */
   .fpcf-panel { padding: 1rem; position: static; }
   .fpcf-stage { aspect-ratio: auto; height: clamp(230px, 32vh, 330px); height: clamp(230px, 32dvh, 330px); }
@@ -397,4 +418,29 @@
 @media (prefers-reduced-motion: reduce) {
   .fpcf-img { transition: none; transform: none; }
   .fpcf-swatch, .fpcf-size, .fpcf-atc { transition: none; }
+}
+
+/* very short desktop windows: maximum density, media absorbs any slack */
+@media (min-width: 901px) and (max-height: 700px) {
+  .fpcf { padding-top: .5rem; padding-bottom: .5rem; }
+  .fpcf-stage { min-height: 180px; }
+  .fpcf-pair img { aspect-ratio: 21 / 6; }
+  .fpcf-panel { padding: .65rem .9rem; }
+  .fpcf-eyebrow { font-size: .62rem; margin-bottom: .2rem; }
+  .fpcf-title { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+  .fpcf-desc { font-size: .8rem; line-height: 1.35; margin-top: .3rem; }
+  .fpcf-price-row { margin-top: .4rem; padding-top: .4rem; }
+  .fpcf-price { font-size: 1.15rem; }
+  .fpcf-availability { font-size: .74rem; margin-top: .3rem; }
+  .fpcf-form { margin-top: .45rem; }
+  .fpcf-field + .fpcf-field { margin-top: .4rem; }
+  .fpcf-legend { font-size: .68rem; margin-bottom: .3rem; }
+  .fpcf-swatch { width: 34px; height: 34px; padding: 3px; }
+  .fpcf-size { min-height: 38px; min-width: 84px; padding: .35rem .75rem; }
+  .fpcf-size-note { font-size: .68rem; margin-top: .3rem; }
+  .fpcf-buy-row { margin-top: .5rem; }
+  .fpcf-qty-btn { min-height: 42px; }
+  .fpcf-atc { min-height: 42px; }
+  .fpcf-hook-note { margin-top: .3rem; font-size: .7rem; }
+  .fpcf-doubts { margin-top: .4rem; padding-top: .3rem; font-size: .7rem; }
 }

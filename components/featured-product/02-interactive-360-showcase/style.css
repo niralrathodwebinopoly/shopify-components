@@ -39,6 +39,7 @@
   --fpro-radius: 4px;
   --fpro-motion: 300ms;
 
+  box-sizing: border-box;
   background: var(--fpro-bg);
   color: var(--fpro-ink);
   font-family: var(--fpro-font-body);
@@ -79,11 +80,31 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* ============ desktop: viewport-fitted composition ============ */
 @media (min-width: 901px) {
+  .fpro {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .fpro-grid {
+    flex: 1;
+    width: 100%;
+    grid-template-rows: minmax(auto, 1fr);
+    align-items: stretch;
+  }
+  .fpro-stage-col { display: flex; flex-direction: column; }
+  .fpro-stage-wrap { flex: 1; display: flex; flex-direction: column; gap: .55rem; }
   .fpro-stage {
     aspect-ratio: auto;
-    height: min(530px, calc(100vh - 12.5rem));
-    height: min(530px, calc(100dvh - 12.5rem));
+    flex: 1;
+    min-height: 320px;
+  }
+  .fpro-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 }
 .fpro-stage.is-dragging { cursor: grabbing; }
@@ -309,8 +330,8 @@
 
 /* ============ responsive ============ */
 @media (max-width: 900px) {
-  .fpro { padding: .9rem .875rem 1.1rem; }
-  .fpro-grid { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+  .fpro { padding: .9rem .875rem 1.1rem; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  .fpro-grid { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-items: start; width: 100%; margin-top: auto; margin-bottom: auto; }
   .fpro-stage { aspect-ratio: auto; height: clamp(240px, 34vh, 350px); height: clamp(240px, 34dvh, 350px); }
   .fpro-ctl { width: 40px; height: 40px; }
   .fpro-title { font-size: clamp(1.5rem, 5.6vw, 1.85rem); }
@@ -347,4 +368,22 @@
 /* ============ reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
   .fpro-hint, .fpro-loader-bar, .fpro-ctl, .fpro-atc { transition: none; }
+}
+
+/* very short desktop windows: maximum density, media absorbs any slack */
+@media (min-width: 901px) and (max-height: 700px) {
+  .fpro { padding-top: .5rem; padding-bottom: .5rem; }
+  .fpro-stage { min-height: 220px; }
+  .fpro-eyebrow { margin-bottom: .3rem; font-size: .68rem; }
+  .fpro-title { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
+  .fpro-price { margin-top: .35rem; font-size: 1.15rem; }
+  .fpro-desc { font-size: .82rem; line-height: 1.4; margin-top: .45rem; }
+  .fpro-specs { margin-top: .55rem; }
+  .fpro-specs div { padding: .2rem 0; font-size: .78rem; }
+  .fpro-form { margin-top: .6rem; }
+  .fpro-atc { min-height: 42px; }
+  .fpro-hook-note { margin-top: .35rem; font-size: .72rem; }
+  .fpro-frame-note { margin-top: .45rem; padding: .35rem .55rem; font-size: .7rem; }
+  .fpro-doubts { margin-top: .5rem; padding-top: .4rem; font-size: .72rem; }
+  .fpro-ctl { width: 38px; height: 38px; }
 }
