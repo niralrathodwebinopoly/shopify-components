@@ -1,0 +1,371 @@
+/* ==========================================================================
+   CL-03 — Kinetic Accordion Categories (collection list)
+   Expanding image panels with contained, shift-free motion.
+   Scoped, dependency-free CSS.
+   ========================================================================== */
+
+@font-face {
+  font-family: "CL Archivo";
+  src: url("assets/fonts/FCArchivo-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CL Saira";
+  src: url("assets/fonts/FCSairaCondensed-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CL Saira";
+  src: url("assets/fonts/FCSairaCondensed-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.cla,
+.cla *,
+.cla *::before,
+.cla *::after {
+  box-sizing: border-box;
+}
+
+.cla {
+  /* Color system */
+  --cla-canvas: oklch(0.945 0.014 84);
+  --cla-surface: oklch(0.975 0.01 88);
+  --cla-ink: oklch(0.28 0.022 60);
+  --cla-muted: oklch(0.49 0.024 64);
+  --cla-line: oklch(0.85 0.016 80);
+  --cla-accent: oklch(0.52 0.1 52);
+  --cla-focus: oklch(0.52 0.12 48);
+  --cla-overlay-ink: oklch(0.97 0.008 88);
+
+  /* Typography */
+  --cla-font-display: "CL Saira", "Arial Narrow", system-ui, sans-serif;
+  --cla-font-body: "CL Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Layout + motion — configurable */
+  --cla-section-pad-y: clamp(1.1rem, 2.2vw, 2rem);
+  --cla-section-pad-x: clamp(0.875rem, 2.8vw, 2.5rem);
+  --cla-gap: clamp(0.45rem, 0.9vw, 0.7rem);
+  --cla-radius: 13px;
+  --cla-height-mobile: clamp(27rem, 128vw, 32rem);   /* vertical accordion total height — constant while switching */
+  --cla-height-desktop: clamp(22rem, 38vw, 28.5rem); /* horizontal accordion height */
+  --cla-active-grow: 3.6;    /* expansion ratio of the open panel */
+  --cla-speed: 620ms;        /* width/height transition speed */
+  --cla-ease: cubic-bezier(0.3, 0.7, 0.16, 1);
+  --cla-content-delay: 150ms;
+
+  width: 100%;
+  overflow: clip;
+  padding: var(--cla-section-pad-y) var(--cla-section-pad-x);
+  background:
+    linear-gradient(160deg, oklch(0.965 0.011 88) 0%, var(--cla-canvas) 60%, oklch(0.92 0.02 82) 100%);
+  color: var(--cla-ink);
+  font-family: var(--cla-font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.cla img {
+  display: block;
+  max-width: 100%;
+}
+
+.cla a,
+.cla button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cla a:focus-visible,
+.cla button:focus-visible {
+  outline: 2px solid var(--cla-focus);
+  outline-offset: 3px;
+}
+
+.cla__inner {
+  width: min(100%, 88rem);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Intro
+   -------------------------------------------------------------------------- */
+
+.cla__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-bottom: clamp(0.75rem, 1.6vw, 1.2rem);
+}
+
+.cla__eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.66rem;
+  font-weight: 560;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--cla-accent);
+}
+
+.cla__heading {
+  margin: 0;
+  font-family: var(--cla-font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.6vw, 3.2rem);
+  line-height: 0.98;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+}
+
+.cla__description {
+  margin: 0;
+  max-width: 24rem;
+  padding-bottom: 0.25rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.89rem);
+  line-height: 1.5;
+  color: var(--cla-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Accordion — mobile first: vertical stack inside a CONSTANT total height,
+   so expanding one panel never shifts the surrounding page
+   -------------------------------------------------------------------------- */
+
+.cla__accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cla-gap);
+  height: var(--cla-height-mobile);
+  margin: 0;
+}
+
+.cla__item {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: clip;
+  border-radius: var(--cla-radius);
+  background: oklch(0.3 0.02 62);
+  isolation: isolate;
+  transition: flex-grow var(--cla-speed) var(--cla-ease);
+}
+
+.cla__item[data-active="true"] {
+  flex-grow: var(--cla-active-grow);
+}
+
+.cla__media,
+.cla__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cla__media {
+  display: block;
+  margin: 0;
+}
+
+.cla__media img {
+  object-fit: cover;
+  filter: brightness(0.76) saturate(0.86);
+  transform: scale(1.02);
+  transition: filter var(--cla-speed) ease, transform calc(var(--cla-speed) * 1.4) var(--cla-ease);
+}
+
+.cla__item[data-active="true"] .cla__media img {
+  filter: brightness(0.96) saturate(1);
+  transform: scale(1.0);
+}
+
+/* --------------------------------------------------------------------------
+   Hit layer — the transparent expansion control covering each panel
+   -------------------------------------------------------------------------- */
+
+.cla__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--cla-overlay-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: opacity 300ms ease;
+}
+
+.cla__hit-text {
+  font-family: var(--cla-font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px oklch(0.12 0.02 55 / 0.65);
+  transition: letter-spacing 300ms ease, opacity 300ms ease;
+}
+
+.cla__hit-number {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On the active panel the hit label quiets down — content takes over */
+.cla__item[data-active="true"] .cla__hit {
+  cursor: default;
+}
+
+.cla__item[data-active="true"] .cla__hit-text,
+.cla__item[data-active="true"] .cla__hit-number {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Content — revealed inside the active panel
+   -------------------------------------------------------------------------- */
+
+.cla__content {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  padding: clamp(0.9rem, 2.2vw, 1.4rem);
+  background: linear-gradient(180deg, transparent 0%, oklch(0.16 0.02 58 / 0.74) 42%);
+  color: var(--cla-overlay-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 320ms ease, transform 420ms var(--cla-ease), visibility 0s linear 320ms;
+  pointer-events: none;
+}
+
+.cla__item[data-active="true"] .cla__content {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 380ms ease var(--cla-content-delay), transform 480ms var(--cla-ease) var(--cla-content-delay), visibility 0s;
+  pointer-events: auto;
+}
+
+.cla__content-index {
+  margin: 0 0 0.1rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.cla__name {
+  margin: 0;
+  font-family: var(--cla-font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4.6vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.cla__note {
+  margin: 0.35rem 0 0;
+  max-width: 22rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.88;
+}
+
+.cla__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--cla-overlay-ink);
+  color: oklch(0.28 0.02 60);
+  font-size: 0.76rem;
+  font-weight: 640;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: gap 240ms ease, background-color 240ms ease;
+}
+
+.cla__cta svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.cla__cta:hover {
+  gap: 0.68rem;
+  background: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop — horizontal accordion, constant total width and height
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 900px) {
+  .cla__accordion {
+    flex-direction: row;
+    height: var(--cla-height-desktop);
+  }
+
+  .cla__hit {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1rem 0.5rem;
+  }
+
+  .cla__hit-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    margin-top: 0.85rem;
+    font-size: 1.06rem;
+  }
+
+  .cla__hit-number {
+    writing-mode: horizontal-tb;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cla {
+    --cla-height-desktop: clamp(24rem, 34vw, 29rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — states switch instantly, everything stays usable
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cla *,
+  .cla *::before,
+  .cla *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

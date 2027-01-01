@@ -1,0 +1,632 @@
+/* ==========================================================================
+   FC-03 — Sticky Scroll Collection
+   Compact editorial buying guide with synchronized room imagery.
+   ========================================================================== */
+
+@font-face {
+  font-family: "FC Archivo";
+  src: url("assets/fonts/FCArchivo-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FC Marcellus";
+  src: url("assets/fonts/FCMarcellus-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.fc-sticky,
+.fc-sticky *,
+.fc-sticky *::before,
+.fc-sticky *::after {
+  box-sizing: border-box;
+}
+
+.fc-sticky {
+  --fc-sticky-canvas: oklch(0.94 0.018 91);
+  --fc-sticky-surface: oklch(0.978 0.012 94);
+  --fc-sticky-surface-deep: oklch(0.885 0.027 87);
+  --fc-sticky-ink: oklch(0.265 0.026 71);
+  --fc-sticky-muted: oklch(0.47 0.026 75);
+  --fc-sticky-faint: oklch(0.64 0.022 78);
+  --fc-sticky-line: oklch(0.82 0.022 85);
+  --fc-sticky-accent: oklch(0.42 0.065 142);
+  --fc-sticky-accent-dark: oklch(0.31 0.052 142);
+  --fc-sticky-focus: oklch(0.48 0.09 142);
+  --fc-sticky-radius: 15px;
+  width: 100%;
+  overflow: clip;
+  padding: clamp(1rem, 2.2vw, 2rem) clamp(0.875rem, 2.8vw, 2.5rem);
+  background:
+    linear-gradient(135deg, oklch(0.965 0.016 96), var(--fc-sticky-canvas) 56%, oklch(0.91 0.026 88));
+  color: var(--fc-sticky-ink);
+  font-family: "FC Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  container-type: inline-size;
+}
+
+.fc-sticky img {
+  display: block;
+  max-width: 100%;
+}
+
+.fc-sticky a {
+  color: inherit;
+}
+
+.fc-sticky button,
+.fc-sticky a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fc-sticky a:focus-visible,
+.fc-sticky button:focus-visible {
+  outline: 2px solid var(--fc-sticky-focus);
+  outline-offset: 3px;
+}
+
+/* Compact header */
+
+.fc-sticky__header {
+  width: min(100%, 92rem);
+  margin-inline: auto;
+  padding-block-end: 0.9rem;
+  border-bottom: 1px solid var(--fc-sticky-line);
+}
+
+.fc-sticky__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--fc-sticky-accent-dark);
+  font-size: 0.67rem;
+  font-weight: 780;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-sticky__eyebrow::before {
+  content: "";
+  width: 1.55rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.fc-sticky__eyebrow span + span {
+  color: var(--fc-sticky-faint);
+  font-weight: 650;
+  letter-spacing: 0.11em;
+}
+
+.fc-sticky__header-grid {
+  display: grid;
+  gap: 0.62rem;
+}
+
+.fc-sticky__heading {
+  max-width: 15ch;
+  margin: 0;
+  font-family: "FC Marcellus", Georgia, serif;
+  font-size: clamp(1.82rem, 7vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.fc-sticky__intro-copy {
+  display: grid;
+  gap: 0.66rem;
+  align-content: end;
+}
+
+.fc-sticky__intro-copy p {
+  max-width: 57ch;
+  margin: 0;
+  color: var(--fc-sticky-muted);
+  font-size: clamp(0.87rem, 2.8vw, 0.95rem);
+  line-height: 1.48;
+}
+
+.fc-sticky a.fc-sticky__collection-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1rem;
+  border: 1px solid var(--fc-sticky-accent-dark);
+  border-radius: 999px;
+  background: var(--fc-sticky-accent-dark);
+  color: var(--fc-sticky-surface);
+  font-size: 0.79rem;
+  font-weight: 790;
+  letter-spacing: 0.065em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.fc-sticky a.fc-sticky__collection-link:hover {
+  border-color: var(--fc-sticky-ink);
+  background: var(--fc-sticky-ink);
+  transform: translateY(-1px);
+}
+
+.fc-sticky a.fc-sticky__collection-link:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Layout */
+
+.fc-sticky__layout {
+  display: grid;
+  width: min(100%, 92rem);
+  gap: 0.85rem;
+  margin-inline: auto;
+  margin-block-start: clamp(0.9rem, 2vw, 1.25rem);
+}
+
+.fc-sticky__media-column {
+  min-width: 0;
+  align-self: stretch;
+}
+
+.fc-sticky__media-stick {
+  height: clamp(10.5rem, 43vw, 13rem);
+}
+
+.fc-sticky__scene-stack {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid oklch(0.76 0.025 84);
+  border-radius: var(--fc-sticky-radius);
+  background: var(--fc-sticky-surface-deep);
+  box-shadow: 0 16px 34px oklch(0.28 0.025 75 / 0.1);
+  isolation: isolate;
+}
+
+.fc-sticky__scene {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 520ms ease-out;
+}
+
+.fc-sticky__scene.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.fc-sticky[data-fc-animations="off"] .fc-sticky__scene {
+  transition: none;
+}
+
+.fc-sticky__scene picture,
+.fc-sticky__scene img {
+  width: 100%;
+  height: 100%;
+}
+
+.fc-sticky__scene img {
+  object-fit: cover;
+  object-position: 50% 36%;
+  transform: scale(1.025);
+}
+
+.fc-sticky__scene[data-fc-scene="reading"] img {
+  object-position: 50% 52%;
+}
+
+.fc-sticky__scene[data-fc-scene="lamp"] img {
+  object-position: 50% 48%;
+}
+
+.fc-sticky__scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  background: linear-gradient(to top, oklch(0.17 0.018 70 / 0.5), transparent);
+  pointer-events: none;
+}
+
+.fc-sticky__scene figcaption {
+  position: absolute;
+  inset: auto 0.72rem 0.72rem;
+  z-index: 2;
+  display: inline-flex;
+  width: fit-content;
+  max-width: calc(100% - 1.44rem);
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.58rem;
+  border: 1px solid oklch(1 0 0 / 0.22);
+  border-radius: 999px;
+  background: oklch(0.18 0.02 70 / 0.64);
+  color: oklch(0.96 0.014 92);
+  font-size: 0.64rem;
+  font-weight: 730;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  backdrop-filter: blur(7px);
+}
+
+.fc-sticky__scene figcaption span {
+  color: oklch(0.78 0.05 100);
+}
+
+/* Product list */
+
+.fc-sticky__products {
+  display: grid;
+  min-width: 0;
+  gap: 0.66rem;
+  align-content: start;
+}
+
+.fc-sticky__product {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--fc-sticky-line);
+  border-radius: var(--fc-sticky-radius);
+  background: var(--fc-sticky-surface);
+  box-shadow: 0 7px 18px oklch(0.28 0.025 75 / 0.045);
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out, background-color 180ms ease-out;
+}
+
+.fc-sticky__product:hover,
+.fc-sticky__product:focus-within {
+  border-color: oklch(0.6 0.05 130);
+  box-shadow: 0 14px 30px oklch(0.28 0.025 75 / 0.1);
+  transform: translateY(-2px);
+}
+
+.fc-sticky__product.is-active {
+  border-color: var(--fc-sticky-accent);
+  background: oklch(0.972 0.016 96);
+  box-shadow: 0 12px 28px oklch(0.3 0.04 140 / 0.1);
+}
+
+.fc-sticky__product:has(.fc-sticky__product-link:focus-visible) {
+  outline: 2px solid var(--fc-sticky-focus);
+  outline-offset: 3px;
+}
+
+.fc-sticky__product-link {
+  display: grid;
+  min-height: 8rem;
+  grid-template-columns: minmax(6.3rem, 34%) minmax(0, 1fr);
+  color: inherit;
+  text-decoration: none;
+}
+
+.fc-sticky__product-link:focus-visible {
+  outline: none;
+}
+
+.fc-sticky__product--large .fc-sticky__product-link {
+  min-height: 9.1rem;
+  grid-template-columns: minmax(7.4rem, 38%) minmax(0, 1fr);
+}
+
+.fc-sticky__image-frame {
+  position: relative;
+  display: block;
+  align-self: stretch;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--fc-sticky-surface-deep);
+}
+
+.fc-sticky__image-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid oklch(0.28 0.025 75 / 0.055);
+  pointer-events: none;
+}
+
+.fc-sticky__image-frame picture {
+  position: absolute;
+  inset: 0;
+}
+
+.fc-sticky__image-frame img {
+  width: 100%;
+  height: 100%;
+}
+
+.fc-sticky__image-frame img {
+  object-fit: cover;
+  transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fc-sticky__product:hover .fc-sticky__image-frame img,
+.fc-sticky__product:focus-within .fc-sticky__image-frame img {
+  transform: scale(1.045);
+}
+
+.fc-sticky__meta {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 0.22rem;
+  padding: 0.68rem 0.72rem;
+}
+
+.fc-sticky__index {
+  color: var(--fc-sticky-accent-dark);
+  font-size: 0.59rem;
+  font-weight: 820;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-sticky__product-name {
+  margin: 0;
+  font-family: "FC Marcellus", Georgia, serif;
+  font-size: clamp(1.03rem, 4.6vw, 1.28rem);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.1;
+}
+
+.fc-sticky__description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--fc-sticky-muted);
+  font-size: 0.72rem;
+  line-height: 1.38;
+}
+
+.fc-sticky__purchase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.34rem 0.48rem;
+  margin-block-start: 0.25rem;
+}
+
+.fc-sticky__price {
+  font-size: 0.86rem;
+  font-weight: 810;
+  letter-spacing: 0.01em;
+}
+
+.fc-sticky__compare {
+  color: var(--fc-sticky-faint);
+  font-size: 0.73rem;
+  font-weight: 560;
+}
+
+.fc-sticky__badge {
+  display: inline-flex;
+  min-height: 1.28rem;
+  align-items: center;
+  padding: 0.18rem 0.4rem;
+  border: 1px solid var(--fc-sticky-line);
+  border-radius: 999px;
+  background: var(--fc-sticky-canvas);
+  color: var(--fc-sticky-muted);
+  font-size: 0.56rem;
+  font-weight: 810;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fc-sticky__text-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  margin-inline-start: auto;
+  color: var(--fc-sticky-accent-dark);
+  font-size: 0.62rem;
+  font-weight: 830;
+  letter-spacing: 0.075em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fc-sticky__text-cta svg {
+  width: 0.78rem;
+  height: 0.78rem;
+  transition: transform 160ms ease-out;
+}
+
+.fc-sticky__product:hover .fc-sticky__text-cta svg,
+.fc-sticky__product:focus-within .fc-sticky__text-cta svg {
+  transform: translateX(2px);
+}
+
+/* Reveal enhancement: visible without JavaScript. */
+
+.fc-sticky--enhanced .fc-sticky__product {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fc-sticky--enhanced .fc-sticky__product.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 420ms ease-out, transform 420ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+}
+
+/* Tablet and desktop */
+
+@media (min-width: 640px) {
+  .fc-sticky__header-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(17rem, 0.74fr);
+    align-items: end;
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .fc-sticky__intro-copy {
+    justify-items: end;
+    text-align: end;
+  }
+
+  .fc-sticky__media-stick {
+    height: clamp(13rem, 32vw, 18rem);
+  }
+
+  .fc-sticky__products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fc-sticky__product--large {
+    grid-column: 1 / -1;
+  }
+
+  .fc-sticky__product-link,
+  .fc-sticky__product--large .fc-sticky__product-link {
+    grid-template-columns: minmax(6.1rem, 38%) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .fc-sticky {
+    padding-block: clamp(1.45rem, 2.5vw, 2.25rem);
+  }
+
+  .fc-sticky__intro-copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    text-align: start;
+    column-gap: 0.85rem;
+  }
+
+  .fc-sticky__intro-copy p {
+    font-size: 0.86rem;
+    line-height: 1.42;
+  }
+
+  .fc-sticky a.fc-sticky__collection-link {
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  .fc-sticky__heading {
+    max-width: 19ch;
+    font-size: clamp(2.05rem, 3vw, 2.9rem);
+  }
+
+  .fc-sticky__layout {
+    grid-template-columns: minmax(17.5rem, 0.72fr) minmax(0, 1fr);
+    gap: clamp(1.1rem, 2.1vw, 2rem);
+    align-items: start;
+  }
+
+  .fc-sticky[data-fc-media-position="right"] .fc-sticky__media-column {
+    order: 2;
+  }
+
+  .fc-sticky[data-fc-media-position="right"] .fc-sticky__products {
+    order: 1;
+  }
+
+  .fc-sticky__media-stick {
+    position: sticky;
+    top: 1rem;
+    height: clamp(20rem, 48dvh, 27rem);
+  }
+
+  .fc-sticky__scene-stack {
+    height: 100%;
+  }
+
+  .fc-sticky__products {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.62rem;
+  }
+
+  .fc-sticky__product--large {
+    grid-column: auto;
+  }
+
+  .fc-sticky__product-link {
+    min-height: 8rem;
+    grid-template-columns: clamp(5.8rem, 7vw, 6.8rem) minmax(0, 1fr);
+  }
+
+  .fc-sticky__product--large .fc-sticky__product-link {
+    min-height: 9.5rem;
+    grid-template-columns: clamp(6.9rem, 8.5vw, 8rem) minmax(0, 1fr);
+  }
+
+  .fc-sticky__meta {
+    padding: 0.66rem 0.78rem;
+  }
+
+  .fc-sticky__description {
+    -webkit-line-clamp: 1;
+  }
+
+  .fc-sticky__product--large .fc-sticky__description {
+    -webkit-line-clamp: 2;
+  }
+
+  .fc-sticky__scene img {
+    object-position: 50% 34%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .fc-sticky__layout {
+    grid-template-columns: minmax(24rem, 0.78fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .fc-sticky {
+    padding-inline: 0.65rem;
+  }
+
+  .fc-sticky__product-link,
+  .fc-sticky__product--large .fc-sticky__product-link {
+    grid-template-columns: minmax(5.8rem, 34%) minmax(0, 1fr);
+  }
+
+  .fc-sticky__meta {
+    padding-inline: 0.62rem;
+  }
+
+  .fc-sticky__text-cta {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-sticky *,
+  .fc-sticky *::before,
+  .fc-sticky *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .fc-sticky--enhanced .fc-sticky__product {
+    opacity: 1;
+    transform: none;
+  }
+}

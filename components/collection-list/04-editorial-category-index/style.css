@@ -1,0 +1,343 @@
+/* ==========================================================================
+   CL-04 — Editorial Interactive Category Index (collection list)
+   Typography-led navigation with synchronized image preview.
+   Scoped, dependency-free CSS.
+   ========================================================================== */
+
+@font-face {
+  font-family: "CL Archivo";
+  src: url("assets/fonts/FCArchivo-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CL Bodoni";
+  src: url("assets/fonts/FCBodoniModa-var.woff2") format("woff2-variations");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.cli,
+.cli *,
+.cli *::before,
+.cli *::after {
+  box-sizing: border-box;
+}
+
+.cli {
+  /* Color system — cool porcelain + clay accent */
+  --cli-canvas: oklch(0.955 0.007 155);
+  --cli-surface: oklch(0.982 0.005 150);
+  --cli-ink: oklch(0.27 0.025 232);
+  --cli-muted: oklch(0.48 0.02 225);
+  --cli-faint: oklch(0.63 0.017 215);
+  --cli-line: oklch(0.865 0.01 200);
+  --cli-accent: oklch(0.52 0.11 45);
+  --cli-focus: oklch(0.5 0.13 45);
+
+  /* Typography */
+  --cli-font-display: "CL Bodoni", Georgia, serif;
+  --cli-font-body: "CL Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Layout + motion — configurable */
+  --cli-section-pad-y: clamp(1.1rem, 2.2vw, 2rem);
+  --cli-section-pad-x: clamp(0.875rem, 2.8vw, 2.5rem);
+  --cli-radius: 14px;
+  --cli-preview-ratio: 4 / 5;
+  --cli-preview-width: 24rem;
+  --cli-gap: clamp(1.1rem, 3.4vw, 3rem);
+  --cli-speed: 480ms;
+  --cli-ease: cubic-bezier(0.22, 0.65, 0.18, 1);
+
+  width: 100%;
+  overflow: clip;
+  padding: var(--cli-section-pad-y) var(--cli-section-pad-x);
+  background:
+    linear-gradient(155deg, oklch(0.972 0.006 152) 0%, var(--cli-canvas) 58%, oklch(0.928 0.009 165) 100%);
+  color: var(--cli-ink);
+  font-family: var(--cli-font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.cli img {
+  display: block;
+  max-width: 100%;
+}
+
+.cli a {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cli a:focus-visible {
+  outline: 2px solid var(--cli-focus);
+  outline-offset: 3px;
+}
+
+.cli__inner {
+  width: min(100%, 82rem);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Intro
+   -------------------------------------------------------------------------- */
+
+.cli__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-bottom: clamp(0.8rem, 1.8vw, 1.3rem);
+}
+
+.cli__eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.66rem;
+  font-weight: 560;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--cli-accent);
+}
+
+.cli__heading {
+  margin: 0;
+  font-family: var(--cli-font-display);
+  font-weight: 480;
+  font-size: clamp(1.85rem, 5.4vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.cli__description {
+  margin: 0;
+  max-width: 22rem;
+  padding-bottom: 0.2rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.88rem);
+  line-height: 1.5;
+  color: var(--cli-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Layout — mobile first: preview on top, index below
+   -------------------------------------------------------------------------- */
+
+.cli__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cli-gap);
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   Index rows
+   -------------------------------------------------------------------------- */
+
+.cli__index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cli-row;
+  border-top: 1px solid var(--cli-line);
+}
+
+.cli__row {
+  border-bottom: 1px solid var(--cli-line);
+}
+
+.cli__row-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2.2vw, 1.4rem);
+  padding: clamp(0.7rem, 1.7vw, 1.05rem) clamp(0.15rem, 0.6vw, 0.5rem);
+  min-height: 44px;
+  text-decoration: none;
+  transition: padding-left 320ms var(--cli-ease);
+}
+
+.cli__numeral {
+  flex: none;
+  width: 2.1rem;
+  font-family: var(--cli-font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: var(--cli-faint);
+  transition: color 300ms ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.cli__row-text {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cli__name {
+  position: relative;
+  display: inline-block;
+  font-family: var(--cli-font-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  transition: color 300ms ease;
+}
+
+/* Animated navigation underline */
+.cli__name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 1px;
+  background: var(--cli-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--cli-speed) var(--cli-ease);
+}
+
+.cli__note {
+  display: block;
+  margin-top: 0.14rem;
+  font-size: clamp(0.72rem, 1.4vw, 0.8rem);
+  line-height: 1.4;
+  color: var(--cli-muted);
+  transition: color 300ms ease;
+}
+
+.cli__arrow {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--cli-faint);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 300ms ease, transform 340ms var(--cli-ease), color 300ms ease;
+}
+
+/* Active + hover states */
+.cli__row[data-active="true"] .cli__name::after,
+.cli__row-link:hover .cli__name::after {
+  transform: scaleX(1);
+}
+
+.cli__row[data-active="true"] .cli__numeral,
+.cli__row-link:hover .cli__numeral {
+  color: var(--cli-accent);
+}
+
+.cli__row[data-active="true"] .cli__arrow,
+.cli__row-link:hover .cli__arrow {
+  opacity: 1;
+  transform: none;
+  color: var(--cli-accent);
+}
+
+.cli__row[data-active="true"] .cli__row-link {
+  padding-left: clamp(0.45rem, 1.2vw, 0.9rem);
+}
+
+/* --------------------------------------------------------------------------
+   Preview panel — synchronized crossfade
+   -------------------------------------------------------------------------- */
+
+.cli__preview {
+  order: -1;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+
+.cli__preview-frame {
+  position: relative;
+  aspect-ratio: var(--cli-preview-ratio);
+  overflow: clip;
+  border-radius: var(--cli-radius);
+  background: oklch(0.88 0.012 190);
+  box-shadow: 0 20px 44px oklch(0.3 0.02 220 / 0.14);
+}
+
+.cli__preview-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.045);
+  transition: opacity var(--cli-speed) ease, transform calc(var(--cli-speed) * 1.5) var(--cli-ease);
+}
+
+.cli__preview-frame img[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cli__preview-caption {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.7rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: oklch(0.97 0.006 150 / 0.88);
+  color: var(--cli-ink);
+  font-size: 0.62rem;
+  font-weight: 580;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+/* --------------------------------------------------------------------------
+   Desktop — side-by-side, configurable preview position
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 900px) {
+  .cli__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--cli-preview-width));
+    align-items: start;
+  }
+
+  /* default: preview on the right */
+  .cli__preview {
+    order: 0;
+    position: sticky;
+    top: 1rem;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* configurable: preview on the left */
+  .cli[data-cli-position="left"] .cli__preview {
+    order: -1;
+  }
+
+  .cli[data-cli-position="left"] .cli__layout {
+    grid-template-columns: minmax(0, var(--cli-preview-width)) minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cli *,
+  .cli *::before,
+  .cli *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .cli__preview-frame img {
+    transform: none;
+  }
+}

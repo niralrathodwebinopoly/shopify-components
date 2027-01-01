@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Scroll Collection — Standalone Preview</title>
+  <meta name="description" content="Standalone preview of the Sticky Scroll Collection component.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; background: #e8e1d5; }
+    .preview-visually-hidden:not(:focus-within, :active) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="preview-visually-hidden">Sticky Scroll Collection component preview</h1>
+
+<!-- ==========================================================================
+     FC-03 STICKY SCROLL COLLECTION — copy this section, style.css, script.js,
+     and the assets folder to reuse the component.
+     Demonstration content is fictional and replaceable.
+     ========================================================================== -->
+<section class="fc-sticky" data-fc-sticky data-fc-component="sticky-scroll-collection" data-fc-media-position="left" data-fc-animations="on">
+  <header class="fc-sticky__header">
+    <p class="fc-sticky__eyebrow"><span data-fc-edit="eyebrow">Rooms for slow living</span> <span data-fc-edit="piece-count">05 pieces</span></p>
+    <div class="fc-sticky__header-grid">
+      <h2 class="fc-sticky__heading" data-fc-edit="collection-heading">The room edit, piece by piece.</h2>
+      <div class="fc-sticky__intro-copy">
+        <p data-fc-edit="collection-description">Five warm-minimal pieces in cane, oak, linen and low light, sequenced as a compact buying guide.</p>
+        <a class="fc-sticky__collection-link" href="/collections/rooms-for-slow-living" data-fc-collection-cta>Shop the edit</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="fc-sticky__layout">
+    <div class="fc-sticky__media-column">
+      <div class="fc-sticky__media-stick" data-fc-sticky-media>
+        <div class="fc-sticky__scene-stack">
+          <figure class="fc-sticky__scene is-active" data-fc-scene="sunlit">
+            <picture>
+              <source type="image/webp" srcset="assets/images/lifestyle-sunlit-480w.webp 480w, assets/images/lifestyle-sunlit-768w.webp 768w, assets/images/lifestyle-sunlit-1080w.webp 1080w, assets/images/lifestyle-sunlit-1440w.webp 1440w" sizes="(max-width: 899px) 96vw, (max-width: 1199px) 40vw, 38rem">
+              <img src="assets/images/lifestyle-sunlit-1080w.jpg" srcset="assets/images/lifestyle-sunlit-480w.jpg 480w, assets/images/lifestyle-sunlit-768w.jpg 768w, assets/images/lifestyle-sunlit-1080w.jpg 1080w, assets/images/lifestyle-sunlit-1440w.jpg 1440w" sizes="(max-width: 899px) 96vw, (max-width: 1199px) 40vw, 38rem" width="1080" height="1350" alt="Wooden folding chair in a shaft of sunlight" fetchpriority="high" decoding="async">
+            </picture>
+            <figcaption><span>01</span> Morning light</figcaption>
+          </figure>
+
+          <figure class="fc-sticky__scene" data-fc-scene="reading">
+            <picture>
+              <source type="image/webp" srcset="assets/images/lifestyle-reading-480w.webp 480w, assets/images/lifestyle-reading-768w.webp 768w, assets/images/lifestyle-reading-1080w.webp 1080w, assets/images/lifestyle-reading-1440w.webp 1440w" sizes="(max-width: 899px) 96vw, (max-width: 1199px) 40vw, 38rem">
+              <img src="assets/images/lifestyle-reading-1080w.jpg" srcset="assets/images/lifestyle-reading-480w.jpg 480w, assets/images/lifestyle-reading-768w.jpg 768w, assets/images/lifestyle-reading-1080w.jpg 1080w, assets/images/lifestyle-reading-1440w.jpg 1440w" sizes="(max-width: 899px) 96vw, (max-width: 1199px) 40vw, 38rem" width="1080" height="1350" alt="Warm reading corner with a leather chair, books and a lit lamp" loading="lazy" decoding="async">
+            </picture>
+            <figcaption><span>02</span> Reading corner</figcaption>
+          </figure>
+
+          <figure class="fc-sticky__scene" data-fc-scene="lamp">
+            <picture>
+              <source type="image/webp" srcset="assets/images/lifestyle-lamp-480w.webp 480w, assets/images/lifestyle-lamp-768w.webp 768w, assets/images/lifestyle-lamp-1080w.webp 1080w, assets/images/lifestyle-lamp-1440w.webp 1440w" sizes="(max-width: 899px) 96vw, (max-width: 1199px) 40vw, 38rem">
+              <img src="assets/images/lifestyle-lamp-1080w.jpg" srcset="assets/images/lifestyle-lamp-480w.jpg 480w, assets/images/lifestyle-lamp-768w.jpg 768w, assets/images/lifestyle-lamp-1080w.jpg 1080w, assets/images/lifestyle-lamp-1440w.jpg 1440w" sizes="(max-width: 899px) 96vw, (max-width: 1199px) 40vw, 38rem" width="1080" height="1350" alt="Floor lamp glowing in a dark quiet room corner" loading="lazy" decoding="async">
+            </picture>
+            <figcaption><span>03</span> Evening glow</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-sticky__products">
+      <article class="fc-sticky__product fc-sticky__product--large" data-fc-product data-fc-scene-target="sunlit" data-product-id="demo-cane-folding-chair" data-availability="available">
+        <a class="fc-sticky__product-link" href="/products/cane-folding-chair" data-fc-product-link data-fc-product-cta>
+          <span class="fc-sticky__image-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/images/product-chair-480w.webp 480w, assets/images/product-chair-768w.webp 768w, assets/images/product-chair-1080w.webp 1080w" sizes="(max-width: 639px) 35vw, (max-width: 899px) 36vw, (max-width: 1199px) 10vw, 8rem">
+              <img data-fc-product-image src="assets/images/product-chair-768w.jpg" srcset="assets/images/product-chair-480w.jpg 480w, assets/images/product-chair-768w.jpg 768w, assets/images/product-chair-1080w.jpg 1080w" sizes="(max-width: 639px) 35vw, (max-width: 899px) 36vw, (max-width: 1199px) 10vw, 8rem" width="768" height="960" alt="Wooden folding chair with a woven cane seat and back" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <div class="fc-sticky__meta">
+            <span class="fc-sticky__index">01 / Seating</span>
+            <h3 class="fc-sticky__product-name" data-fc-product-name>Cane folding chair</h3>
+            <p class="fc-sticky__description">A light wooden frame with a woven cane seat, shaped for flexible rooms.</p>
+            <span class="fc-sticky__purchase-row">
+              <data class="fc-sticky__price" value="260.00" data-fc-product-price>$260.00</data>
+              <span class="fc-sticky__text-cta">View product <svg focusable="false" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+        </a>
+      </article>
+
+      <article class="fc-sticky__product fc-sticky__product--split" data-fc-product data-fc-scene-target="sunlit" data-product-id="demo-oak-side-table" data-availability="available">
+        <a class="fc-sticky__product-link" href="/products/oak-side-table" data-fc-product-link data-fc-product-cta>
+          <span class="fc-sticky__image-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/images/product-side-table-480w.webp 480w, assets/images/product-side-table-768w.webp 768w, assets/images/product-side-table-1080w.webp 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem">
+              <img data-fc-product-image src="assets/images/product-side-table-768w.jpg" srcset="assets/images/product-side-table-480w.jpg 480w, assets/images/product-side-table-768w.jpg 768w, assets/images/product-side-table-1080w.jpg 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem" width="768" height="960" alt="Small round oak side table holding a vase and candle beside a bed" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <div class="fc-sticky__meta">
+            <span class="fc-sticky__index">02 / Tables</span>
+            <h3 class="fc-sticky__product-name" data-fc-product-name>Oak side table</h3>
+            <p class="fc-sticky__description">A compact round table for a lamp, a glass or the book left open overnight.</p>
+            <span class="fc-sticky__purchase-row">
+              <data class="fc-sticky__price" value="180.00" data-fc-product-price>$180.00</data>
+              <span class="fc-sticky__text-cta">View product <svg focusable="false" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+        </a>
+      </article>
+
+      <article class="fc-sticky__product fc-sticky__product--offset" data-fc-product data-fc-scene-target="lamp" data-product-id="demo-walnut-table-lamp" data-availability="available">
+        <a class="fc-sticky__product-link" href="/products/walnut-table-lamp" data-fc-product-link data-fc-product-cta>
+          <span class="fc-sticky__image-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/images/product-table-lamp-480w.webp 480w, assets/images/product-table-lamp-768w.webp 768w, assets/images/product-table-lamp-1080w.webp 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem">
+              <img data-fc-product-image src="assets/images/product-table-lamp-768w.jpg" srcset="assets/images/product-table-lamp-480w.jpg 480w, assets/images/product-table-lamp-768w.jpg 768w, assets/images/product-table-lamp-1080w.jpg 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem" width="768" height="960" alt="Wooden table lamp glowing on a dark side table" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <div class="fc-sticky__meta">
+            <span class="fc-sticky__index">03 / Lighting</span>
+            <h3 class="fc-sticky__product-name" data-fc-product-name>Walnut table lamp</h3>
+            <p class="fc-sticky__description">A low warm light with a turned wooden base and soft fabric shade.</p>
+            <span class="fc-sticky__purchase-row">
+              <data class="fc-sticky__price" value="145.00" data-fc-product-price>$145.00</data>
+              <del class="fc-sticky__compare" data-fc-product-compare>$175.00</del>
+              <span class="fc-sticky__text-cta">View product <svg focusable="false" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+        </a>
+      </article>
+
+      <article class="fc-sticky__product fc-sticky__product--compact" data-fc-product data-fc-scene-target="reading" data-product-id="demo-ring-ceramic-vase" data-availability="sold-out">
+        <a class="fc-sticky__product-link" href="/products/ring-ceramic-vase" data-fc-product-link data-fc-product-cta>
+          <span class="fc-sticky__image-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/images/product-vase-480w.webp 480w, assets/images/product-vase-768w.webp 768w, assets/images/product-vase-1080w.webp 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem">
+              <img data-fc-product-image src="assets/images/product-vase-768w.jpg" srcset="assets/images/product-vase-480w.jpg 480w, assets/images/product-vase-768w.jpg 768w, assets/images/product-vase-1080w.jpg 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem" width="768" height="960" alt="Round cream ceramic vase with a circular opening" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <div class="fc-sticky__meta">
+            <span class="fc-sticky__index">04 / Objects</span>
+            <h3 class="fc-sticky__product-name" data-fc-product-name>Ring ceramic vase</h3>
+            <p class="fc-sticky__description">A sculptural ceramic ring for stems, branches or an empty shelf.</p>
+            <span class="fc-sticky__purchase-row">
+              <data class="fc-sticky__price" value="86.00" data-fc-product-price>$86.00</data>
+              <span class="fc-sticky__badge" data-fc-product-badge>Sold out</span>
+              <span class="fc-sticky__text-cta">View product <svg focusable="false" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+        </a>
+      </article>
+
+      <article class="fc-sticky__product fc-sticky__product--wide" data-fc-product data-fc-scene-target="reading" data-product-id="demo-stonewashed-linen-cushion" data-availability="available">
+        <a class="fc-sticky__product-link" href="/products/stonewashed-linen-cushion" data-fc-product-link data-fc-product-cta>
+          <span class="fc-sticky__image-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/images/product-cushion-480w.webp 480w, assets/images/product-cushion-768w.webp 768w, assets/images/product-cushion-1080w.webp 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem">
+              <img data-fc-product-image src="assets/images/product-cushion-768w.jpg" srcset="assets/images/product-cushion-480w.jpg 480w, assets/images/product-cushion-768w.jpg 768w, assets/images/product-cushion-1080w.jpg 1080w" sizes="(max-width: 639px) 32vw, (max-width: 899px) 18vw, (max-width: 1199px) 9vw, 6.5rem" width="768" height="960" alt="Close view of a soft cream linen cushion" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <div class="fc-sticky__meta">
+            <span class="fc-sticky__index">05 / Textiles</span>
+            <h3 class="fc-sticky__product-name" data-fc-product-name>Stonewashed linen cushion</h3>
+            <p class="fc-sticky__description">A soft neutral layer for beds, benches and low reading chairs.</p>
+            <span class="fc-sticky__purchase-row">
+              <data class="fc-sticky__price" value="64.00" data-fc-product-price>$64.00</data>
+              <span class="fc-sticky__text-cta">View product <svg focusable="false" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

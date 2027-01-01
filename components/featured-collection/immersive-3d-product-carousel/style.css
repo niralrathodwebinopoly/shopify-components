@@ -1,0 +1,678 @@
+/* ==========================================================================
+   FC-02 — Immersive 3D Product Carousel
+   Compact premium product rail with restrained spatial enhancement.
+   ========================================================================== */
+
+@font-face {
+  font-family: "FC Archivo";
+  src: url("assets/fonts/FCArchivo-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FC Marcellus";
+  src: url("assets/fonts/FCMarcellus-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.fc-3d,
+.fc-3d *,
+.fc-3d *::before,
+.fc-3d *::after {
+  box-sizing: border-box;
+}
+
+.fc-3d {
+  --fc-3d-canvas: oklch(0.245 0.027 337);
+  --fc-3d-canvas-deep: oklch(0.195 0.022 333);
+  --fc-3d-panel: oklch(0.955 0.018 86);
+  --fc-3d-panel-soft: oklch(0.905 0.024 82);
+  --fc-3d-ink: oklch(0.25 0.026 55);
+  --fc-3d-muted: oklch(0.48 0.026 62);
+  --fc-3d-faint: oklch(0.7 0.026 70);
+  --fc-3d-on-dark: oklch(0.94 0.018 84);
+  --fc-3d-on-dark-muted: oklch(0.77 0.024 73);
+  --fc-3d-line-dark: oklch(0.42 0.028 338);
+  --fc-3d-line-card: oklch(0.82 0.022 80);
+  --fc-3d-accent: oklch(0.73 0.105 73);
+  --fc-3d-accent-dark: oklch(0.48 0.09 55);
+  --fc-3d-focus: oklch(0.8 0.13 80);
+  --fc-3d-radius: 18px;
+  --fc-depth-amount: 30;
+  --fc-rotation-amount: 4.5;
+  width: 100%;
+  overflow: clip;
+  padding: clamp(1rem, 2.2vw, 2rem) clamp(0.875rem, 2.8vw, 2.5rem);
+  background:
+    radial-gradient(circle at 78% 12%, oklch(0.34 0.045 337 / 0.58), transparent 34rem),
+    linear-gradient(145deg, var(--fc-3d-canvas-deep), var(--fc-3d-canvas) 58%, oklch(0.29 0.026 327));
+  color: var(--fc-3d-on-dark);
+  font-family: "FC Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  container-type: inline-size;
+}
+
+.fc-3d img {
+  display: block;
+  max-width: 100%;
+}
+
+.fc-3d a {
+  color: inherit;
+}
+
+.fc-3d button,
+.fc-3d a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fc-3d a:focus-visible,
+.fc-3d button:focus-visible {
+  outline: 2px solid var(--fc-3d-focus);
+  outline-offset: 3px;
+}
+
+.fc-3d__shell {
+  width: min(100%, 92rem);
+  margin-inline: auto;
+}
+
+/* Compact commercial header */
+
+.fc-3d__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.62rem;
+  padding-block-end: 0.9rem;
+  border-bottom: 1px solid var(--fc-3d-line-dark);
+}
+
+.fc-3d__title-group {
+  display: grid;
+  gap: 0.48rem;
+}
+
+.fc-3d__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--fc-3d-accent);
+  font-size: 0.67rem;
+  font-weight: 780;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-3d__eyebrow::before {
+  content: "";
+  width: 1.55rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.fc-3d__eyebrow span + span {
+  color: var(--fc-3d-on-dark-muted);
+  font-weight: 650;
+  letter-spacing: 0.11em;
+}
+
+.fc-3d__heading {
+  max-width: 14ch;
+  margin: 0;
+  font-family: "FC Marcellus", Georgia, serif;
+  font-size: clamp(1.82rem, 7vw, 2.65rem);
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+}
+
+.fc-3d__summary {
+  display: grid;
+  gap: 0.68rem;
+  align-content: end;
+}
+
+.fc-3d__summary p {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--fc-3d-on-dark-muted);
+  font-size: clamp(0.87rem, 2.8vw, 0.95rem);
+  line-height: 1.48;
+}
+
+.fc-3d a.fc-3d__collection-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1rem;
+  border: 1px solid oklch(0.8 0.07 78 / 0.62);
+  border-radius: 999px;
+  background: var(--fc-3d-on-dark);
+  color: var(--fc-3d-canvas-deep);
+  font-size: 0.79rem;
+  font-weight: 790;
+  letter-spacing: 0.065em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out;
+}
+
+.fc-3d a.fc-3d__collection-link:hover {
+  border-color: var(--fc-3d-accent);
+  background: var(--fc-3d-accent);
+  color: oklch(0.22 0.03 55);
+  transform: translateY(-1px);
+}
+
+.fc-3d a.fc-3d__collection-link:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Carousel rail */
+
+.fc-3d__stage {
+  position: relative;
+  margin-block-start: clamp(0.9rem, 2vw, 1.25rem);
+}
+
+.fc-3d__stage-word {
+  display: none;
+}
+
+.fc-3d__viewport {
+  --fc-slide-size: min(78vw, 18.5rem);
+  margin-inline: -0.125rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem calc(100% - var(--fc-slide-size)) 0.55rem 0.125rem;
+  overscroll-behavior-x: contain;
+  perspective: 62rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+.fc-3d__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.fc-3d__track {
+  display: flex;
+  width: max-content;
+  gap: 0.78rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+.fc-3d__slide {
+  flex: 0 0 var(--fc-slide-size);
+  min-width: 0;
+  scroll-snap-align: start;
+  transform-style: preserve-3d;
+  opacity: var(--fc-slide-opacity, 1);
+  transition: filter 180ms ease-out;
+}
+
+.fc-3d--depth-enabled .fc-3d__product {
+  will-change: transform;
+}
+
+.fc-3d__slide.is-active .fc-3d__product {
+  border-color: oklch(0.79 0.08 75 / 0.72);
+  box-shadow: 0 20px 42px oklch(0.08 0.01 330 / 0.34);
+}
+
+/* Product card anatomy */
+
+.fc-3d__product {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid oklch(0.8 0.025 78 / 0.72);
+  border-radius: var(--fc-3d-radius);
+  background: var(--fc-3d-panel);
+  color: var(--fc-3d-ink);
+  box-shadow: 0 12px 28px oklch(0.08 0.01 330 / 0.24);
+  transform: translateZ(var(--fc-depth, 0px)) rotateY(var(--fc-rotate, 0deg)) scale(var(--fc-scale, 1));
+  transform-origin: 50% 62%;
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, translate 180ms ease-out;
+}
+
+.fc-3d__product:hover,
+.fc-3d__product:focus-within {
+  border-color: var(--fc-3d-accent);
+  box-shadow: 0 18px 38px oklch(0.08 0.01 330 / 0.32);
+  translate: 0 -2px;
+}
+
+.fc-3d__product:has(.fc-3d__product-link:focus-visible) {
+  outline: 2px solid var(--fc-3d-focus);
+  outline-offset: 3px;
+}
+
+.fc-3d__product-link {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.fc-3d__product-link:focus-visible {
+  outline: none;
+}
+
+.fc-3d__card-action {
+  position: absolute;
+  inset-block-start: 0.58rem;
+  inset-inline-end: 0.58rem;
+  z-index: 2;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid oklch(0.78 0.026 78 / 0.7);
+  border-radius: 50%;
+  background: oklch(0.955 0.018 86 / 0.88);
+  color: var(--fc-3d-ink);
+  box-shadow: 0 5px 14px oklch(0.12 0.015 330 / 0.18);
+  transition: background-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out;
+  backdrop-filter: blur(6px);
+}
+
+.fc-3d__card-action svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.fc-3d__product:hover .fc-3d__card-action,
+.fc-3d__product:focus-within .fc-3d__card-action {
+  background: var(--fc-3d-ink);
+  color: var(--fc-3d-panel);
+  transform: translate(2px, -2px);
+}
+
+.fc-3d__visual {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.25;
+  background:
+    linear-gradient(145deg, oklch(0.89 0.022 82), oklch(0.79 0.027 72));
+}
+
+.fc-3d__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid oklch(0.24 0.025 55 / 0.07);
+  box-shadow: inset 0 -28px 44px oklch(0.24 0.025 55 / 0.09);
+  pointer-events: none;
+}
+
+.fc-3d__visual picture,
+.fc-3d__visual img {
+  width: 100%;
+  height: 100%;
+}
+
+.fc-3d__visual img {
+  object-fit: cover;
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fc-3d__product:hover .fc-3d__visual img,
+.fc-3d__product:focus-within .fc-3d__visual img {
+  transform: scale(1.045);
+}
+
+.fc-3d__product-meta {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: 0.24rem;
+  padding: 0.78rem 0.84rem 0.75rem;
+}
+
+.fc-3d__product-index {
+  color: var(--fc-3d-accent-dark);
+  font-size: 0.6rem;
+  font-weight: 820;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fc-3d__product-name {
+  margin: 0;
+  font-family: "FC Marcellus", Georgia, serif;
+  font-size: clamp(1.16rem, 5vw, 1.43rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.fc-3d__notes {
+  overflow: hidden;
+  color: var(--fc-3d-muted);
+  font-size: 0.73rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-3d__price,
+.fc-3d__price-row {
+  margin-block-start: 0.32rem;
+}
+
+.fc-3d__price {
+  font-size: 0.91rem;
+  font-weight: 810;
+  letter-spacing: 0.01em;
+}
+
+.fc-3d__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.fc-3d__badge {
+  display: inline-flex;
+  min-height: 1.35rem;
+  align-items: center;
+  padding: 0.2rem 0.42rem;
+  border: 1px solid var(--fc-3d-line-card);
+  border-radius: 999px;
+  background: oklch(0.94 0.017 86);
+  color: var(--fc-3d-muted);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Finish selectors remain real controls and sit outside the product link. */
+
+.fc-3d__swatches {
+  display: none;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.48rem;
+  padding: 0 0.78rem 0.78rem;
+}
+
+.fc-3d--enhanced .fc-3d__swatches {
+  display: grid;
+}
+
+.fc-3d__swatch {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.5rem;
+  border: 1px solid var(--fc-3d-line-card);
+  border-radius: 999px;
+  background: oklch(0.965 0.015 88);
+  color: var(--fc-3d-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 720;
+  letter-spacing: 0.02em;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+}
+
+.fc-3d__swatch:hover {
+  border-color: oklch(0.62 0.05 65);
+  color: var(--fc-3d-ink);
+}
+
+.fc-3d__swatch:active {
+  transform: scale(0.98);
+}
+
+.fc-3d__swatch.is-selected {
+  border-color: var(--fc-3d-accent-dark);
+  background: oklch(0.9 0.04 80);
+  color: var(--fc-3d-ink);
+  box-shadow: inset 0 0 0 1px var(--fc-3d-accent-dark);
+}
+
+.fc-3d__swatch-color {
+  width: 0.86rem;
+  height: 0.86rem;
+  flex: 0 0 auto;
+  border: 1px solid oklch(0.35 0.025 55 / 0.3);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px oklch(0.98 0.008 90 / 0.72);
+}
+
+.fc-3d__swatch-color--clear {
+  background: linear-gradient(135deg, oklch(0.94 0.015 88), oklch(0.78 0.04 76));
+}
+
+.fc-3d__swatch-color--smoked {
+  background: linear-gradient(135deg, oklch(0.55 0.028 62), oklch(0.26 0.025 55));
+}
+
+/* Controls */
+
+.fc-3d__controls {
+  display: none;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-block-start: 0.4rem;
+}
+
+.fc-3d--enhanced .fc-3d__controls {
+  display: grid;
+}
+
+.fc-3d__arrow {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--fc-3d-line-dark);
+  border-radius: 50%;
+  background: oklch(0.28 0.027 335 / 0.68);
+  color: var(--fc-3d-on-dark);
+  cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, opacity 160ms ease-out, transform 160ms ease-out;
+}
+
+.fc-3d__arrow svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.fc-3d__arrow:hover:not(:disabled) {
+  border-color: var(--fc-3d-accent);
+  background: var(--fc-3d-accent);
+  color: oklch(0.22 0.03 55);
+  transform: translateY(-1px);
+}
+
+.fc-3d__arrow:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.fc-3d__arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.fc-3d__markers {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+}
+
+.fc-3d__marker {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fc-3d__marker span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fc-3d__marker::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  border-radius: 999px;
+  background: oklch(0.78 0.025 76 / 0.34);
+  transform: translateY(-50%);
+  transition: background-color 160ms ease-out, height 160ms ease-out;
+}
+
+.fc-3d__marker:hover::before {
+  background: oklch(0.84 0.05 78 / 0.72);
+}
+
+.fc-3d__marker[aria-current="true"]::before {
+  height: 6px;
+  background: var(--fc-3d-accent);
+}
+
+.fc-3d__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tablet and desktop density */
+
+@media (min-width: 640px) {
+  .fc-3d__header {
+    grid-template-columns: minmax(0, 0.95fr) minmax(17rem, 0.72fr);
+    align-items: end;
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .fc-3d__summary {
+    justify-items: end;
+    text-align: end;
+  }
+
+  .fc-3d__viewport {
+    --fc-slide-size: 17.4rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .fc-3d {
+    padding-block: clamp(1.45rem, 2.5vw, 2.25rem);
+  }
+
+  .fc-3d__heading {
+    max-width: 18ch;
+    font-size: clamp(2.1rem, 3vw, 3rem);
+  }
+
+  .fc-3d__summary p {
+    font-size: 0.93rem;
+  }
+
+  .fc-3d__track {
+    gap: 0.95rem;
+  }
+
+  .fc-3d__viewport {
+    --fc-slide-size: clamp(15.6rem, 21.4vw, 18.8rem);
+  }
+
+  .fc-3d[data-fc-visible-count="3"] .fc-3d__viewport {
+    --fc-slide-size: clamp(18rem, 28vw, 23.5rem);
+  }
+
+  .fc-3d__visual {
+    aspect-ratio: 4 / 4.05;
+  }
+
+  .fc-3d__product-meta {
+    padding: 0.82rem 0.88rem 0.72rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .fc-3d__viewport {
+    --fc-slide-size: 18.4rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .fc-3d {
+    padding-inline: 0.65rem;
+  }
+
+  .fc-3d__viewport {
+    --fc-slide-size: min(80vw, 17.5rem);
+  }
+
+  .fc-3d__product-meta {
+    padding-inline: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-3d *,
+  .fc-3d *::before,
+  .fc-3d *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .fc-3d__slide {
+    opacity: 1 !important;
+  }
+
+  .fc-3d__product {
+    transform: none !important;
+  }
+}
