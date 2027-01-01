@@ -44,7 +44,7 @@
   font-family: var(--fpro-font-body);
   font-size: 16px;
   line-height: 1.5;
-  padding: clamp(1.25rem, 3.5vw, 3rem) clamp(1rem, 3.5vw, 3rem);
+  padding: clamp(.9rem, 2vw, 1.75rem) clamp(1rem, 3vw, 3rem);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -64,7 +64,7 @@
 
 /* ============ stage ============ */
 .fpro-stage-col { min-width: 0; }
-.fpro-stage-wrap { display: grid; gap: .8rem; }
+.fpro-stage-wrap { display: grid; gap: .55rem; }
 
 .fpro-stage {
   position: relative;
@@ -78,6 +78,13 @@
   outline: none;
   user-select: none;
   -webkit-user-select: none;
+}
+@media (min-width: 901px) {
+  .fpro-stage {
+    aspect-ratio: auto;
+    height: min(530px, calc(100vh - 12.5rem));
+    height: min(530px, calc(100dvh - 12.5rem));
+  }
 }
 .fpro-stage.is-dragging { cursor: grabbing; }
 .fpro-stage:focus-visible { box-shadow: 0 0 0 2px var(--fpro-accent); }
@@ -188,14 +195,14 @@
   margin: 0;
   font-family: var(--fpro-font-label);
   font-weight: 700;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
   letter-spacing: .02em;
   text-transform: uppercase;
   line-height: 1.05;
 }
 
 .fpro-price {
-  margin: .9rem 0 0;
+  margin: .65rem 0 0;
   font-family: var(--fpro-font-label);
   font-weight: 600;
   font-size: 1.35rem;
@@ -203,15 +210,15 @@
 }
 
 .fpro-desc {
-  margin: .9rem 0 0;
-  font-size: .92rem;
-  line-height: 1.65;
+  margin: .7rem 0 0;
+  font-size: .9rem;
+  line-height: 1.55;
   color: var(--fpro-ink-soft);
   max-width: 44ch;
 }
 
 .fpro-specs {
-  margin: 1.3rem 0 0;
+  margin: .95rem 0 0;
   padding: 0;
   display: grid;
 }
@@ -219,7 +226,7 @@
   display: grid;
   grid-template-columns: 80px 1fr;
   gap: .8rem;
-  padding: .5rem 0;
+  padding: .34rem 0;
   border-top: 1px solid var(--fpro-line);
   font-size: .85rem;
 }
@@ -245,7 +252,7 @@
   vertical-align: .1em;
 }
 
-.fpro-form { margin-top: 1.5rem; }
+.fpro-form { margin-top: 1.05rem; }
 
 .fpro-atc {
   width: 100%;
@@ -275,8 +282,8 @@
 .fpro-hook-note strong { color: var(--fpro-accent); font-weight: 600; }
 
 .fpro-frame-note {
-  margin: 1.1rem 0 0;
-  padding: .65rem .8rem;
+  margin: .8rem 0 0;
+  padding: .5rem .7rem;
   border: 1px dashed var(--fpro-accent);
   border-radius: var(--fpro-radius);
   font-size: .76rem;
@@ -285,12 +292,13 @@
 }
 
 .fpro-doubts {
-  margin: 1.4rem 0 0;
-  padding: .95rem 0 0;
+  margin: .9rem 0 0;
+  padding: .7rem 0 0;
   list-style: none;
   border-top: 1px solid var(--fpro-line);
-  display: grid;
-  gap: .4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.2rem;
 }
 .fpro-doubts li { font-size: .78rem; color: var(--fpro-ink-soft); }
 .fpro-doubts li::before {
@@ -301,8 +309,39 @@
 
 /* ============ responsive ============ */
 @media (max-width: 900px) {
-  .fpro-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-  .fpro-stage { aspect-ratio: 4 / 5; }
+  .fpro { padding: .9rem .875rem 1.1rem; }
+  .fpro-grid { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+  .fpro-stage { aspect-ratio: auto; height: clamp(240px, 34vh, 350px); height: clamp(240px, 34dvh, 350px); }
+  .fpro-ctl { width: 40px; height: 40px; }
+  .fpro-title { font-size: clamp(1.5rem, 5.6vw, 1.85rem); }
+  .fpro-eyebrow { margin-bottom: .35rem; }
+  .fpro-price { margin-top: .5rem; }
+  .fpro-desc { margin-top: .55rem; }
+  .fpro-specs { margin-top: .7rem; }
+  .fpro-form { margin-top: .9rem; }
+  .fpro-atc { min-height: 46px; }
+}
+
+
+/* small phones / very short viewports: maximum density */
+@media (max-width: 900px) and (max-height: 640px) {
+  .fpro { padding: .65rem .75rem .85rem; }
+  .fpro-grid { gap: .8rem; }
+  .fpro-stage { height: clamp(150px, 23vh, 210px); height: clamp(150px, 23dvh, 210px); }
+  .fpro-stage-wrap { gap: .4rem; }
+  .fpro-ctl { width: 38px; height: 38px; }
+  .fpro-status { font-size: .75rem; }
+  .fpro-eyebrow { font-size: .68rem; margin-bottom: .25rem; }
+  .fpro-title { font-size: 1.35rem; }
+  .fpro-price { margin-top: .35rem; font-size: 1.15rem; }
+  .fpro-desc { font-size: .84rem; line-height: 1.45; margin-top: .45rem; }
+  .fpro-specs { margin-top: .55rem; }
+  .fpro-specs div { padding: .24rem 0; font-size: .8rem; }
+  .fpro-form { margin-top: .7rem; }
+  .fpro-atc { min-height: 44px; }
+  .fpro-hook-note { font-size: .72rem; margin-top: .4rem; }
+  .fpro-frame-note { font-size: .7rem; margin-top: .55rem; padding: .4rem .6rem; }
+  .fpro-doubts { margin-top: .55rem; padding-top: .45rem; font-size: .72rem; }
 }
 
 /* ============ reduced motion ============ */
