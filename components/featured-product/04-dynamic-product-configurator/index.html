@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Product Configurator — Como Croc Tote</title>
+<meta name="description" content="Variant-driven product configurator with colour swatches, dynamic pricing, availability and cart integration hooks.">
+<link rel="preload" href="assets/fonts/FCMarcellus-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FCArchivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/tote-black-960w.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="fpcf" data-fpcf-root aria-labelledby="fpcf-title">
+
+  <!-- Canonical demo product record. ALL rendered facts derive from this object.
+       Replace with platform product JSON at integration time — see README. -->
+  <script type="application/json" data-fpcf-product>
+  {
+    "id": "como-tote-demo",
+    "title": "The Como Tote",
+    "vendor": "[PLACEHOLDER: merchant brand]",
+    "currency": "USD",
+    "description": "A structured croc-embossed tote with twin zip pockets and a flat shoulder strap, sized for a 14-inch laptop.",
+    "options": {
+      "color": [
+        { "value": "black", "label": "Nero Black", "swatch": "#26221f" },
+        { "value": "brown", "label": "Cognac Brown", "swatch": "#7c4b2c" }
+      ],
+      "size": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "large", "label": "Large" }
+      ]
+    },
+    "variants": [
+      { "id": "como-black-standard", "color": "black", "size": "standard", "price": 28900, "compareAt": null,  "available": true,  "image": "black" },
+      { "id": "como-black-large",    "color": "black", "size": "large",    "price": 32900, "compareAt": null,  "available": true,  "image": "black" },
+      { "id": "como-brown-standard", "color": "brown", "size": "standard", "price": 28900, "compareAt": 33900, "available": true,  "image": "brown" },
+      { "id": "como-brown-large",    "color": "brown", "size": "large",    "price": 32900, "compareAt": null,  "available": false, "image": "brown" }
+    ],
+    "images": {
+      "black": {
+        "src": "assets/images/tote-black-960w.webp",
+        "srcset": "assets/images/tote-black-640w.webp 640w, assets/images/tote-black-960w.webp 960w, assets/images/tote-black-1280w.webp 1280w",
+        "alt": "The Como Tote in Nero Black — croc-embossed structured tote with twin zip pockets, worn on the shoulder."
+      },
+      "brown": {
+        "src": "assets/images/tote-brown-960w.webp",
+        "srcset": "assets/images/tote-brown-640w.webp 640w, assets/images/tote-brown-960w.webp 960w, assets/images/tote-brown-1280w.webp 1280w",
+        "alt": "The Como Tote in Cognac Brown — croc-embossed structured tote with twin zip pockets, worn on the shoulder."
+      }
+    }
+  }
+  </script>
+
+  <div class="fpcf-grid">
+
+    <!-- ============ image stage ============ -->
+    <div class="fpcf-stage-col">
+      <figure class="fpcf-stage" data-fpcf-stage>
+        <img data-fpcf-image-a class="fpcf-img is-front"
+          src="assets/images/tote-black-960w.webp"
+          srcset="assets/images/tote-black-640w.webp 640w, assets/images/tote-black-960w.webp 960w, assets/images/tote-black-1280w.webp 1280w"
+          sizes="(max-width: 900px) 100vw, 52vw"
+          width="960" height="1200"
+          alt="The Como Tote in Nero Black — croc-embossed structured tote with twin zip pockets, worn on the shoulder."
+          fetchpriority="high">
+        <img data-fpcf-image-b class="fpcf-img"
+          src="assets/images/tote-brown-960w.webp"
+          srcset="assets/images/tote-brown-640w.webp 640w, assets/images/tote-brown-960w.webp 960w, assets/images/tote-brown-1280w.webp 1280w"
+          sizes="(max-width: 900px) 100vw, 52vw"
+          width="960" height="1200"
+          alt="The Como Tote in Cognac Brown — croc-embossed structured tote with twin zip pockets, worn on the shoulder."
+          loading="lazy" aria-hidden="true">
+        <figcaption class="fpcf-visually-hidden">Product photography updates when the colour selection changes.</figcaption>
+      </figure>
+
+      <figure class="fpcf-pair">
+        <img src="assets/images/tote-pair-768w.webp"
+          srcset="assets/images/tote-pair-480w.webp 480w, assets/images/tote-pair-768w.webp 768w"
+          sizes="(max-width: 900px) 100vw, 52vw"
+          width="768" height="768"
+          alt="The Como Tote in both colourways — Nero Black and Cognac Brown — side by side."
+          loading="lazy">
+        <figcaption class="fpcf-pair-cap">Both colourways, one silhouette.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ configuration panel ============ -->
+    <div class="fpcf-panel">
+      <p class="fpcf-eyebrow">Configure yours</p>
+      <h1 class="fpcf-title" id="fpcf-title" data-fpcf-title>The Como Tote</h1>
+      <p class="fpcf-desc" data-fpcf-desc></p>
+
+      <div class="fpcf-price-row">
+        <p class="fpcf-price" data-fpcf-price aria-live="polite">$289.00</p>
+        <p class="fpcf-compare" data-fpcf-compare hidden></p>
+        <p class="fpcf-save" data-fpcf-save hidden></p>
+      </div>
+
+      <p class="fpcf-availability" data-fpcf-availability role="status"></p>
+
+      <form class="fpcf-form" data-fpcf-form>
+        <fieldset class="fpcf-field">
+          <legend class="fpcf-legend">Colour — <span data-fpcf-color-label>Nero Black</span></legend>
+          <div class="fpcf-swatches" data-fpcf-swatches role="radiogroup" aria-label="Colour"></div>
+        </fieldset>
+
+        <fieldset class="fpcf-field">
+          <legend class="fpcf-legend">Size — <span data-fpcf-size-label>Standard</span></legend>
+          <div class="fpcf-sizes" data-fpcf-sizes role="radiogroup" aria-label="Size"></div>
+          <p class="fpcf-size-note">Standard fits a 13-inch laptop — Large fits a 14-inch. <span class="fpcf-demo-tag">demo copy</span></p>
+        </fieldset>
+
+        <div class="fpcf-buy-row">
+          <div class="fpcf-qty">
+            <button type="button" class="fpcf-qty-btn" data-fpcf-qty-minus aria-label="Decrease quantity">
+              <svg viewBox="0 0 12 12" width="12" height="12" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M2 6h8"/></svg>
+            </button>
+            <output class="fpcf-qty-out" data-fpcf-qty-out aria-live="polite" aria-label="Quantity">1</output>
+            <button type="button" class="fpcf-qty-btn" data-fpcf-qty-plus aria-label="Increase quantity">
+              <svg viewBox="0 0 12 12" width="12" height="12" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M6 2v8M2 6h8"/></svg>
+            </button>
+          </div>
+          <button type="submit" class="fpcf-atc" data-fpcf-atc>
+            <span data-fpcf-atc-label>Add to cart</span>
+          </button>
+        </div>
+
+        <p class="fpcf-hook-note" data-fpcf-hook-note role="status"></p>
+      </form>
+
+      <ul class="fpcf-doubts" role="list">
+        <li>[PLACEHOLDER: delivery time &amp; cost — merchant shipping policy]</li>
+        <li>[PLACEHOLDER: returns window — merchant returns policy]</li>
+        <li>[PLACEHOLDER: real review needed]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script src="script.js" defer></script>
+</body>
+</html>

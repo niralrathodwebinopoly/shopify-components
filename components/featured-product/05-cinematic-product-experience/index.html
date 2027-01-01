@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematic Product Experience — Velvette Hand Cream</title>
+<meta name="description" content="Cinematic featured-product experience with native HTML5 demonstration video, poster fallback and purchase integration hooks.">
+<link rel="preload" href="assets/fonts/FCMarcellus-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FCArchivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/poster-1280w.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="fpci" data-fpci-root aria-labelledby="fpci-title">
+
+  <!-- Canonical demo product record — replace at integration time. -->
+  <script type="application/json" data-fpci-product>
+  {
+    "id": "velvette-cream-demo",
+    "title": "Velvette Hand Cream",
+    "vendor": "[PLACEHOLDER: merchant brand]",
+    "price": 4200,
+    "currency": "USD",
+    "lede": "A fast-absorbing hand cream whipped with shea and oat, scented with white tea. Demo copy — replace with merchant copy.",
+    "benefits": [
+      "Absorbs in under a minute, no residue — demo copy",
+      "Shea butter and colloidal oat — demo copy",
+      "White tea scent, allergen-conscious — demo copy"
+    ],
+    "variants": [
+      { "id": "velvette-50",  "label": "50 ml",  "price": 4200, "available": true },
+      { "id": "velvette-100", "label": "100 ml", "price": 6800, "available": true }
+    ]
+  }
+  </script>
+
+  <div class="fpci-grid">
+
+    <!-- ============ cinema stage ============ -->
+    <div class="fpci-stage-col" data-fpci-reveal>
+      <figure class="fpci-stage" data-fpci-stage>
+        <video
+          data-fpci-video
+          class="fpci-video"
+          poster="assets/video/poster-1280w.webp"
+          preload="none"
+          playsinline
+          loop
+          muted
+          width="1280" height="675"
+          aria-label="Demonstration video — the cream being applied and absorbed into the back of the hand.">
+          <source src="assets/video/demo-application.mp4" type="video/mp4">
+        </video>
+        <noscript>
+          <img class="fpci-nojs" src="assets/video/poster-1280w.webp" width="1280" height="675" alt="The cream being applied and absorbed into the back of the hand — still frame from the demonstration video.">
+        </noscript>
+
+        <button type="button" class="fpci-playtoggle" data-fpci-toggle aria-label="Play demonstration video" aria-pressed="false">
+          <svg class="fpci-icon-play" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>
+          <svg class="fpci-icon-pause" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg>
+        </button>
+
+        <figcaption class="fpci-stage-cap">The texture, in motion — 27 seconds, no sound.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ info panel ============ -->
+    <div class="fpci-panel">
+      <p class="fpci-eyebrow" data-fpci-reveal>The Ritual — Nº 02</p>
+      <h1 class="fpci-title" id="fpci-title" data-fpci-title data-fpci-reveal>Velvette Hand Cream</h1>
+      <p class="fpci-lede" data-fpci-lede data-fpci-reveal></p>
+
+      <ul class="fpci-benefits" data-fpci-benefits role="list" data-fpci-reveal></ul>
+
+      <form class="fpci-form" data-fpci-form data-fpci-reveal>
+        <fieldset class="fpci-field">
+          <legend class="fpci-legend">Size</legend>
+          <div class="fpci-sizes" data-fpci-sizes role="radiogroup" aria-label="Size"></div>
+        </fieldset>
+
+        <div class="fpci-buy-row">
+          <p class="fpci-price" data-fpci-price aria-live="polite">$42.00</p>
+          <button type="submit" class="fpci-atc" data-fpci-atc>
+            <span data-fpci-atc-label>Add to cart</span>
+          </button>
+        </div>
+        <p class="fpci-hook-note" data-fpci-hook-note role="status"></p>
+      </form>
+
+      <ul class="fpci-doubts" role="list" data-fpci-reveal>
+        <li>[PLACEHOLDER: delivery time &amp; cost — merchant shipping policy]</li>
+        <li>[PLACEHOLDER: returns window — merchant returns policy]</li>
+        <li>[PLACEHOLDER: real review needed]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script src="script.js" defer></script>
+</body>
+</html>

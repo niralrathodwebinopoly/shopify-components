@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive 360° Showcase — Terra Loop Vase</title>
+<meta name="description" content="Image-sequence 360-degree product viewer with drag, touch, keyboard controls, zoom and progressive loading.">
+<link rel="preload" href="assets/fonts/FCSairaCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FCArchivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/frames/frame-00-480w.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="fpro" data-fpro-root aria-labelledby="fpro-title">
+
+  <!-- Canonical demo product record — replace at integration time. -->
+  <script type="application/json" data-fpro-product>
+  {
+    "id": "terra-loop-vase-demo",
+    "title": "Terra Loop Vase",
+    "price": 24000,
+    "currency": "USD",
+    "description": "A sculptural stoneware vase with a single loop handle, glazed in matte bone. Wheel-thrown and finished by hand. Demo copy — replace with merchant copy.",
+    "frameCount": 24,
+    "note": "Demonstration frames are a CGI turntable render standing in for a photographic 24-frame product shoot — see README before production use."
+  }
+  </script>
+
+  <div class="fpro-grid">
+
+    <!-- ============ 360 stage ============ -->
+    <div class="fpro-stage-col">
+      <div class="fpro-stage-wrap">
+        <div
+          class="fpro-stage"
+          data-fpro-stage
+          tabindex="0"
+          role="application"
+          aria-roledescription="360 degree product viewer"
+          aria-label="Terra Loop Vase, 360 degree viewer. Drag horizontally or use the left and right arrow keys to rotate. Use the zoom button to magnify."
+          aria-describedby="fpro-status">
+
+          <!-- no-JS baseline: static first frame -->
+          <img
+            class="fpro-frame-static"
+            data-fpro-static
+            src="assets/frames/frame-00-480w.webp"
+            width="480" height="600"
+            alt="Terra Loop Vase — matte bone-glazed stoneware vase with a single loop handle, front view."
+            fetchpriority="high"
+            draggable="false">
+
+          <!-- enhanced canvas (js) -->
+          <canvas class="fpro-canvas" data-fpro-canvas hidden aria-hidden="true"></canvas>
+
+          <div class="fpro-hint" data-fpro-hint aria-hidden="true">
+            <svg viewBox="0 0 24 14" width="22" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1 1 7l3 6M20 1l3 6-3 6"/></svg>
+            Drag to rotate
+          </div>
+
+          <div class="fpro-loader" data-fpro-loader aria-hidden="true">
+            <span class="fpro-loader-bar" data-fpro-loader-bar></span>
+          </div>
+        </div>
+
+        <!-- controls -->
+        <div class="fpro-controls">
+          <button type="button" class="fpro-ctl" data-fpro-prev aria-label="Rotate backward one frame">
+            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 4 7l5 5"/></svg>
+          </button>
+          <p class="fpro-status" id="fpro-status" data-fpro-status aria-live="polite">Frame 01 of 24</p>
+          <button type="button" class="fpro-ctl" data-fpro-next aria-label="Rotate forward one frame">
+            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 2 5 5-5 5"/></svg>
+          </button>
+          <button type="button" class="fpro-ctl fpro-zoom" data-fpro-zoom aria-pressed="false" aria-label="Zoom in on the product">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ product panel ============ -->
+    <div class="fpro-panel">
+      <p class="fpro-eyebrow">Studio Ceramics — Rotation 24F</p>
+      <h1 class="fpro-title" id="fpro-title" data-fpro-title>Terra Loop Vase</h1>
+      <p class="fpro-price" data-fpro-price>$240.00</p>
+      <p class="fpro-desc" data-fpro-desc></p>
+
+      <dl class="fpro-specs">
+        <div><dt>Height</dt><dd>24 cm <span class="fpro-demo-tag">demo</span></dd></div>
+        <div><dt>Glaze</dt><dd>Matte bone, food safe <span class="fpro-demo-tag">demo</span></dd></div>
+        <div><dt>Made</dt><dd>Wheel-thrown, small batch <span class="fpro-demo-tag">demo</span></dd></div>
+      </dl>
+
+      <form class="fpro-form" data-fpro-form>
+        <button type="submit" class="fpro-atc" data-fpro-atc>
+          <span data-fpro-atc-label>Add to cart</span>
+        </button>
+        <p class="fpro-hook-note" data-fpro-hook-note role="status"></p>
+      </form>
+
+      <p class="fpro-frame-note" data-fpro-frame-note hidden></p>
+
+      <ul class="fpro-doubts" role="list">
+        <li>[PLACEHOLDER: delivery time &amp; cost — merchant shipping policy]</li>
+        <li>[PLACEHOLDER: returns window — merchant returns policy]</li>
+        <li>[PLACEHOLDER: real review needed]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script src="script.js" defer></script>
+</body>
+</html>

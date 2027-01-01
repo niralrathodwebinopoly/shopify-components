@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Product Anatomy — Meridian Field Watch</title>
+<meta name="description" content="Precision-anatomy featured product with synchronized interactive hotspots and feature panels.">
+<link rel="preload" href="assets/fonts/FCSairaCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FCArchivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/product-hero-1080w.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="fpan" data-fpan-root aria-labelledby="fpan-title">
+
+  <!-- Canonical demo product record — replace at integration time. -->
+  <script type="application/json" data-fpan-product>
+  {
+    "id": "meridian-field-demo",
+    "title": "The Meridian Field Watch",
+    "price": 44500,
+    "currency": "USD",
+    "tagline": "A hand-wound field watch in brushed steel, built around a small-seconds movement and a double-domed crystal."
+  }
+  </script>
+
+  <header class="fpan-head">
+    <div class="fpan-head-text">
+      <p class="fpan-eyebrow">Instrument Nº 01 — Anatomy</p>
+      <h1 class="fpan-title" id="fpan-title">The Meridian Field Watch</h1>
+    </div>
+    <p class="fpan-tagline" data-fpan-tagline></p>
+  </header>
+
+  <div class="fpan-layout">
+
+    <!-- ============ figure with hotspots ============ -->
+    <figure class="fpan-figure" data-fpan-figure>
+      <img
+        class="fpan-hero"
+        src="assets/images/product-hero-1080w.webp"
+        srcset="assets/images/product-hero-768w.webp 768w,
+                assets/images/product-hero-1080w.webp 1080w,
+                assets/images/product-hero-1440w.webp 1440w,
+                assets/images/product-hero-1920w.webp 1920w"
+        sizes="(max-width: 860px) 100vw, 62vw"
+        width="1080" height="810"
+        alt="The Meridian field watch on a dark velvet stand — white dial with arabic numerals, small-seconds subdial, polished case and black leather strap."
+        fetchpriority="high">
+
+      <!-- Hotspots. Positions are configurable percentages of the image box.
+           data-x / data-y = center of the hotspot in percent. -->
+      <button type="button" class="fpan-hotspot" data-fpan-hotspot="crystal"  data-x="63" data-y="47" aria-expanded="false" aria-controls="fpan-panel">
+        <span class="fpan-hotspot-ring" aria-hidden="true"></span>
+        <span class="fpan-hotspot-dot" aria-hidden="true"></span>
+        <span class="fpan-hotspot-num" aria-hidden="true">01</span>
+        <span class="fpan-visually-hidden">Feature 1 — double-domed crystal</span>
+      </button>
+      <button type="button" class="fpan-hotspot" data-fpan-hotspot="movement" data-x="61" data-y="56" aria-expanded="false" aria-controls="fpan-panel">
+        <span class="fpan-hotspot-ring" aria-hidden="true"></span>
+        <span class="fpan-hotspot-dot" aria-hidden="true"></span>
+        <span class="fpan-hotspot-num" aria-hidden="true">02</span>
+        <span class="fpan-visually-hidden">Feature 2 — small-seconds movement</span>
+      </button>
+      <button type="button" class="fpan-hotspot" data-fpan-hotspot="crown"    data-x="80" data-y="50" aria-expanded="false" aria-controls="fpan-panel">
+        <span class="fpan-hotspot-ring" aria-hidden="true"></span>
+        <span class="fpan-hotspot-dot" aria-hidden="true"></span>
+        <span class="fpan-hotspot-num" aria-hidden="true">03</span>
+        <span class="fpan-visually-hidden">Feature 3 — signed crown</span>
+      </button>
+      <button type="button" class="fpan-hotspot" data-fpan-hotspot="case"     data-x="48" data-y="47" aria-expanded="false" aria-controls="fpan-panel">
+        <span class="fpan-hotspot-ring" aria-hidden="true"></span>
+        <span class="fpan-hotspot-dot" aria-hidden="true"></span>
+        <span class="fpan-hotspot-num" aria-hidden="true">04</span>
+        <span class="fpan-visually-hidden">Feature 4 — brushed steel case</span>
+      </button>
+      <button type="button" class="fpan-hotspot" data-fpan-hotspot="strap"    data-x="57" data-y="82" aria-expanded="false" aria-controls="fpan-panel">
+        <span class="fpan-hotspot-ring" aria-hidden="true"></span>
+        <span class="fpan-hotspot-dot" aria-hidden="true"></span>
+        <span class="fpan-hotspot-num" aria-hidden="true">05</span>
+        <span class="fpan-visually-hidden">Feature 5 — leather strap</span>
+      </button>
+    </figure>
+
+    <!-- ============ synchronized panel ============ -->
+    <div class="fpan-side">
+      <article class="fpan-panel" id="fpan-panel" data-fpan-panel tabindex="-1" aria-live="polite">
+        <p class="fpan-panel-index" data-fpan-panel-index>01 / 05</p>
+        <h2 class="fpan-panel-title" data-fpan-panel-title>Double-domed crystal</h2>
+        <p class="fpan-panel-body" data-fpan-panel-body></p>
+        <div class="fpan-panel-nav">
+          <button type="button" class="fpan-nav-btn" data-fpan-prev aria-label="Previous feature">
+            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 4 7l5 5"/></svg>
+          </button>
+          <button type="button" class="fpan-nav-btn" data-fpan-next aria-label="Next feature">
+            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 2 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Feature list — the same content as real text, always present.
+           On mobile this is the primary interface. -->
+      <ol class="fpan-list" data-fpan-list>
+        <li>
+          <button type="button" class="fpan-list-item" data-fpan-listbtn="crystal" aria-expanded="false">
+            <span class="fpan-list-num">01</span>
+            <span class="fpan-list-text">
+              <strong>Double-domed crystal</strong>
+              <span>Domed both faces to kill distortion at the edge of the dial. <em class="fpan-demo">demo copy</em></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fpan-list-item" data-fpan-listbtn="movement" aria-expanded="false">
+            <span class="fpan-list-num">02</span>
+            <span class="fpan-list-text">
+              <strong>Small-seconds movement</strong>
+              <span>Hand-wound calibre with the seconds on its own register at six. <em class="fpan-demo">demo copy</em></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fpan-list-item" data-fpan-listbtn="crown" aria-expanded="false">
+            <span class="fpan-list-num">03</span>
+            <span class="fpan-list-text">
+              <strong>Signed crown</strong>
+              <span>Oversized winding crown, machined for grip with gloves. <em class="fpan-demo">demo copy</em></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fpan-list-item" data-fpan-listbtn="case" aria-expanded="false">
+            <span class="fpan-list-num">04</span>
+            <span class="fpan-list-text">
+              <strong>Brushed steel case</strong>
+              <span>38 mm case, vertically brushed with a polished bezel edge. <em class="fpan-demo">demo copy</em></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fpan-list-item" data-fpan-listbtn="strap" aria-expanded="false">
+            <span class="fpan-list-num">05</span>
+            <span class="fpan-list-text">
+              <strong>Leather strap</strong>
+              <span>Vegetable-tanned strap, quick-release spring bars. <em class="fpan-demo">demo copy</em></span>
+            </span>
+          </button>
+        </li>
+      </ol>
+
+      <!-- purchase row -->
+      <div class="fpan-buy">
+        <p class="fpan-price" data-fpan-price>$445.00</p>
+        <form data-fpan-form class="fpan-buy-form">
+          <button type="submit" class="fpan-atc" data-fpan-atc><span data-fpan-atc-label>Add to cart</span></button>
+        </form>
+        <p class="fpan-hook-note" data-fpan-hook-note role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature content store — the single source the panel syncs from. -->
+  <script type="application/json" data-fpan-features>
+  {
+    "crystal":  { "index": 1, "title": "Double-domed crystal",  "body": "The crystal is domed on both faces, so the dial stays undistorted even at a steep angle — the curve you see from the side never bends the numerals. Demo copy; replace with merchant specifications." },
+    "movement": { "index": 2, "title": "Small-seconds movement", "body": "A hand-wound calibre places the seconds hand on its own register at six o'clock, keeping the centre of the dial calm and the case thin. Demo copy; replace with merchant specifications." },
+    "crown":    { "index": 3, "title": "Signed crown",          "body": "The winding crown is oversized and deeply knurled, machined to be operated with cold or gloved hands. Demo copy; replace with merchant specifications." },
+    "case":     { "index": 4, "title": "Brushed steel case",    "body": "The 38 mm case is vertically brushed to resist visible scratches, with a single polished bevel around the bezel catching the light. Demo copy; replace with merchant specifications." },
+    "strap":    { "index": 5, "title": "Leather strap",         "body": "Vegetable-tanned leather with quick-release spring bars, so the strap changes in seconds without tools. Demo copy; replace with merchant specifications." }
+  }
+  </script>
+</section>
+
+<script src="script.js" defer></script>
+</body>
+</html>

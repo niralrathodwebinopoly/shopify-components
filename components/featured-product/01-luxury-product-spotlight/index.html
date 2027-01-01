@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Product Spotlight — Aurelia Hobo Bag</title>
+<meta name="description" content="Premium editorial featured-product spotlight with image zoom, variant selection and cart integration hooks.">
+<link rel="preload" href="assets/fonts/FCBodoniModa-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FCArchivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/product-main-960w.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="fplx" data-fplx-root aria-labelledby="fplx-title">
+
+  <!-- Canonical demo product record. Replace with platform product JSON at integration time. -->
+  <script type="application/json" data-fplx-product>
+  {
+    "id": "aurelia-hobo-demo",
+    "title": "The Aurelia Hobo",
+    "vendor": "[PLACEHOLDER: merchant brand]",
+    "price": 38500,
+    "compareAtPrice": null,
+    "currency": "USD",
+    "description": "A sculptural hobo silhouette in full-grain Italian leather, cut slouchy and finished with hand-painted edges. The single wide strap sits flat on the shoulder; the interior fits a 13-inch laptop, and a magnetic closure keeps the line uninterrupted.",
+    "options": {
+      "color": [
+        { "value": "noir",  "label": "Noir",  "swatch": "#1c1a18" },
+        { "value": "espresso", "label": "Espresso", "swatch": "#4a3325", "available": false }
+      ],
+      "size": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" }
+      ]
+    },
+    "variants": [
+      { "id": "aurelia-noir-small",  "color": "noir",  "size": "small",  "price": 36500, "available": true },
+      { "id": "aurelia-noir-medium", "color": "noir",  "size": "medium", "price": 38500, "available": true },
+      { "id": "aurelia-espresso-small",  "color": "espresso", "size": "small",  "price": 36500, "available": false },
+      { "id": "aurelia-espresso-medium", "color": "espresso", "size": "medium", "price": 38500, "available": false }
+    ],
+    "mediaNote": "Demo photography shows the Noir colourway only. Espresso imagery is a merchant replacement point — see README."
+  }
+  </script>
+
+  <div class="fplx-grid">
+
+    <!-- ======================= Media column ======================= -->
+    <div class="fplx-media">
+      <figure class="fplx-stage" data-fplx-stage>
+        <div class="fplx-stage-inner" data-fplx-stage-inner>
+          <img
+            data-fplx-main-image
+            src="assets/images/product-main-960w.webp"
+            srcset="assets/images/product-main-640w.webp 640w,
+                    assets/images/product-main-960w.webp 960w,
+                    assets/images/product-main-1280w.webp 1280w,
+                    assets/images/product-main-1600w.webp 1600w"
+            sizes="(max-width: 768px) 100vw, 55vw"
+            width="960" height="1200"
+            alt="The Aurelia Hobo in Noir — black full-grain leather hobo bag with a single wide strap, photographed on a light studio background."
+            fetchpriority="high"
+            draggable="false">
+        </div>
+        <figcaption class="fplx-zoom-hint" data-fplx-zoom-hint aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>
+          Hover to zoom
+        </figcaption>
+      </figure>
+
+      <ul class="fplx-thumbs" data-fplx-thumbs role="list" aria-label="Product images">
+        <li>
+          <button type="button" class="fplx-thumb is-active" data-fplx-thumb
+            data-full="assets/images/product-main-960w.webp"
+            data-srcset="assets/images/product-main-640w.webp 640w, assets/images/product-main-960w.webp 960w, assets/images/product-main-1280w.webp 1280w, assets/images/product-main-1600w.webp 1600w"
+            data-alt="The Aurelia Hobo in Noir — black full-grain leather hobo bag with a single wide strap, photographed on a light studio background."
+            aria-pressed="true" aria-label="View main product image">
+            <img src="assets/images/product-main-640w.webp" width="640" height="800" alt="" loading="lazy" draggable="false">
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fplx-thumb" data-fplx-thumb
+            data-full="assets/images/detail-buckle-768w.webp"
+            data-srcset="assets/images/detail-buckle-480w.webp 480w, assets/images/detail-buckle-768w.webp 768w"
+            data-alt="Detail — the Aurelia Hobo's hand-finished strap buckle in brushed gunmetal."
+            aria-pressed="false" aria-label="View buckle detail">
+            <img src="assets/images/detail-buckle-480w.webp" width="480" height="480" alt="" loading="lazy" draggable="false">
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fplx-thumb" data-fplx-thumb
+            data-full="assets/images/detail-clasp-768w.webp"
+            data-srcset="assets/images/detail-clasp-480w.webp 480w, assets/images/detail-clasp-768w.webp 768w"
+            data-alt="Detail — polished clasp hardware where the strap meets the bag body."
+            aria-pressed="false" aria-label="View clasp detail">
+            <img src="assets/images/detail-clasp-480w.webp" width="480" height="480" alt="" loading="lazy" draggable="false">
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fplx-thumb" data-fplx-thumb
+            data-full="assets/images/detail-zip-768w.webp"
+            data-srcset="assets/images/detail-zip-480w.webp 480w, assets/images/detail-zip-768w.webp 768w"
+            data-alt="Detail — interior zip pocket and hand-painted leather edge."
+            aria-pressed="false" aria-label="View zip detail">
+            <img src="assets/images/detail-zip-480w.webp" width="480" height="480" alt="" loading="lazy" draggable="false">
+          </button>
+        </li>
+        <li>
+          <button type="button" class="fplx-thumb" data-fplx-thumb
+            data-full="assets/images/lifestyle-hanging-768w.webp"
+            data-srcset="assets/images/lifestyle-hanging-480w.webp 480w, assets/images/lifestyle-hanging-768w.webp 768w, assets/images/lifestyle-hanging-1080w.webp 1080w"
+            data-alt="The Aurelia Hobo hanging by its strap, showing the slouch of the leather in use."
+            aria-pressed="false" aria-label="View lifestyle image">
+            <img src="assets/images/lifestyle-hanging-480w.webp" width="480" height="600" alt="" loading="lazy" draggable="false">
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ======================= Purchase column ======================= -->
+    <div class="fplx-panel">
+      <p class="fplx-eyebrow">The Leather Edit — Nº 04</p>
+      <h1 class="fplx-title" id="fplx-title" data-fplx-title>The Aurelia Hobo</h1>
+
+      <div class="fplx-price-row">
+        <p class="fplx-price" data-fplx-price aria-live="polite">$385.00</p>
+        <p class="fplx-compare" data-fplx-compare hidden></p>
+      </div>
+
+      <p class="fplx-desc" data-fplx-description></p>
+
+      <form class="fplx-form" data-fplx-form>
+        <!-- Colour -->
+        <fieldset class="fplx-field">
+          <legend class="fplx-legend">Colour — <span data-fplx-color-label>Noir</span></legend>
+          <div class="fplx-swatches" data-fplx-swatches role="radiogroup" aria-label="Colour"></div>
+          <p class="fplx-media-note" data-fplx-media-note hidden></p>
+        </fieldset>
+
+        <!-- Size -->
+        <fieldset class="fplx-field">
+          <legend class="fplx-legend">Size — <span data-fplx-size-label>Medium</span></legend>
+          <div class="fplx-sizes" data-fplx-sizes role="radiogroup" aria-label="Size"></div>
+        </fieldset>
+
+        <!-- Quantity + ATC -->
+        <div class="fplx-buy-row">
+          <div class="fplx-qty" data-fplx-qty>
+            <button type="button" class="fplx-qty-btn" data-fplx-qty-minus aria-label="Decrease quantity">
+              <svg viewBox="0 0 12 12" width="12" height="12" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M2 6h8"/></svg>
+            </button>
+            <output class="fplx-qty-out" data-fplx-qty-out aria-live="polite" aria-label="Quantity">1</output>
+            <button type="button" class="fplx-qty-btn" data-fplx-qty-plus aria-label="Increase quantity">
+              <svg viewBox="0 0 12 12" width="12" height="12" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M6 2v8M2 6h8"/></svg>
+            </button>
+          </div>
+
+          <button type="submit" class="fplx-atc" data-fplx-atc>
+            <span data-fplx-atc-label>Add to cart</span>
+          </button>
+        </div>
+
+        <p class="fplx-hook-note" data-fplx-hook-note role="status"></p>
+      </form>
+
+      <!-- Doubt cluster — explicit placeholders, never invented -->
+      <ul class="fplx-doubts" role="list">
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5h9v6H2zM11 7h2.5l1 2v2h-3.5"/><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg>
+          <span>[PLACEHOLDER: delivery time &amp; cost — merchant shipping policy]</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 3v3h3"/></svg>
+          <span>[PLACEHOLDER: returns window — merchant returns policy]</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.2l.7-4L2.2 6.4l4-.6z"/></svg>
+          <span>[PLACEHOLDER: real review needed]</span>
+        </li>
+      </ul>
+
+      <!-- Feature notes — visible replaceable demo copy -->
+      <dl class="fplx-facts">
+        <div><dt>Material</dt><dd>Full-grain leather, hand-painted edges <span class="fplx-demo-tag">demo copy</span></dd></div>
+        <div><dt>Hardware</dt><dd>Brushed gunmetal <span class="fplx-demo-tag">demo copy</span></dd></div>
+        <div><dt>Fits</dt><dd>13-inch laptop, interior zip pocket <span class="fplx-demo-tag">demo copy</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script src="script.js" defer></script>
+</body>
+</html>
